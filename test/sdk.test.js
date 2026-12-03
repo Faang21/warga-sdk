@@ -13,6 +13,9 @@ import {
   QuantumGuardVaultAbi,
   WargaClient,
   WargaRpcError,
+  WargaEscrow,
+  WargaPool,
+  WargaKycBadge,
   formatWrg,
   parseWrg,
   isValidAddress,
@@ -28,11 +31,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 
 test("browser compatibility guard: src/ contains ZERO Node.js fs/path/url imports", () => {
-  const indexSrc = fs.readFileSync(path.join(ROOT, "src/index.js"), "utf8");
-  const abiSrc = fs.readFileSync(path.join(ROOT, "src/abis/index.js"), "utf8");
-  for (const forbidden of ["node:fs", "node:path", "node:url", "readFileSync", "from 'fs'", 'from "fs"']) {
-    assert.equal(indexSrc.includes(forbidden), false, `Forbidden Node builtin "${forbidden}" found in src/index.js`);
-    assert.equal(abiSrc.includes(forbidden), false, `Forbidden Node builtin "${forbidden}" found in src/abis/index.js`);
+  for (const rel of ["src/index.js", "src/abis/index.js", "src/helpers.js"]) {
+    const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    for (const forbidden of ["node:fs", "node:path", "node:url", "readFileSync", "from 'fs'", 'from "fs"']) {
+      assert.equal(src.includes(forbidden), false, `Forbidden Node builtin "${forbidden}" found in ${rel}`);
+    }
   }
   assert.ok(Array.isArray(WargaCoinAbi) && WargaCoinAbi.length > 10);
 });
@@ -45,6 +48,9 @@ test("dual ESM + CommonJS parity: dist/index.cjs matches src/index.js exports", 
   assert.equal(cjs.formatWrg(cjs.parseWrg("12.5")), "12.5");
   assert.equal(typeof cjs.WargaClient, "function");
   assert.equal(typeof cjs.WargaRpcError, "function");
+  assert.equal(typeof cjs.WargaEscrow, "function");
+  assert.equal(typeof cjs.WargaPool, "function");
+  assert.equal(typeof cjs.WargaKycBadge, "function");
   assert.equal(typeof cjs.computeQuantumAnchor, "function");
 });
 
@@ -198,4 +204,70 @@ test("live Warga Network Mainnet RPC & NIST FIPS 204 ML-DSA-65 integration test 
     () => client.rpc("admin_nodeInfo"),
     (err) => err instanceof WargaRpcError && err.code === -32601
   );
+});
+
+
+test("WargaClient auto-retries transient HTTP 503 errors and executes batchRpc()", async () => {
+  let attempts = 0;
+  const flakyFetch = async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (body.method === "eth_chainId" && attempts < 2) {
+      attempts++;
+      return { ok: false, status: 503, json: async () => ({}) };
+    }
+    const resMap = { eth_chainId: "0xd756a", eth_blockNumber: "0x1d1d2fd", eth_gasPrice: "0x3b9aca00" };
+    return { ok: true, status: 200, json: async () => ({ jsonrpc: "2.0", id: body.id, result: resMap[body.method] }) };
+  };
+
+  const client = new WargaClient({ fetch: flakyFetch, retries: 2, retryDelayMs: 5 });
+  assert.equal(await client.getChainId(), 882026);
+  assert.equal(attempts, 2);
+
+  const [cid, blk, gas] = await client.batchRpc([
+    { method: "eth_chainId" },
+    { method: "eth_blockNumber" },
+    { method: "eth_gasPrice" },
+  ]);
+  assert.equal(cid, "0xd756a");
+  assert.equal(blk, "0x1d1d2fd");
+  assert.equal(gas, "0x3b9aca00");
+});
+
+test("High-level wrappers (WargaEscrow, WargaPool, WargaKycBadge) & v2 ABI coverage", async () => {
+  // Verify v2 hardened functions exist in ABIs
+  const escFuncs = ABIS.MerchantEscrow.filter((e) => e.type === "function").map((e) => e.name);
+  assert.ok(escFuncs.includes("claim_expired_order") && escFuncs.includes("open_dispute") && escFuncs.includes("propose_operator"));
+
+  const idrFuncs = ABIS.IDRToken.filter((e) => e.type === "function").map((e) => e.name);
+  assert.ok(idrFuncs.includes("set_daily_mint_limit") && idrFuncs.includes("propose_owner"));
+
+  const poolFuncs = ABIS.WargaSwapV3Pool.filter((e) => e.type === "function").map((e) => e.name);
+  assert.ok(poolFuncs.includes("toggle_pause") && poolFuncs.includes("recover_stray_token"));
+
+  // Test WargaEscrow wrapper
+  const escrow = new WargaEscrow({
+    lock_order: async (id, m, amt) => ({ id, m, amt }),
+    claim_expired_order: async (id) => ({ claimed: id }),
+  });
+  const locked = await escrow.lockOrder("0x11", CONTRACTS.WrgVault, 100n);
+  assert.equal(locked.amt, 100n);
+  assert.equal((await escrow.claimExpiredOrder("0x11")).claimed, "0x11");
+
+  // Test WargaPool slippage calculation & quoteSwap
+  assert.equal(WargaPool.computeMinOut(10000n, 50), 9950n);
+  const pool = new WargaPool({ get_amount_out: async () => 10000n });
+  const q = await pool.quoteSwap(CONTRACTS.WargaCoin, 100n, 100);
+  assert.equal(q.amountOut, 10000n);
+  assert.equal(q.minAmountOut, 9900n);
+
+  // Test WargaKycBadge wrapper
+  const badge = new WargaKycBadge({
+    supportsInterface: async () => true,
+    locked: async () => true,
+    ownerOf: async () => CONTRACTS.WrgVault,
+    tokenURI: async () => "ipfs://kyc-1",
+  });
+  const v = await badge.verifyBadge(1);
+  assert.equal(v.isErc5192, true);
+  assert.equal(v.isLocked, true);
 });

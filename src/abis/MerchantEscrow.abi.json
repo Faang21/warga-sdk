@@ -21,6 +21,11 @@
                            "name":  "amount",
                            "type":  "uint256",
                            "indexed":  false
+                       },
+                       {
+                           "name":  "expires_at",
+                           "type":  "uint256",
+                           "indexed":  false
                        }
                    ],
         "anonymous":  false,
@@ -43,6 +48,11 @@
                            "name":  "amount",
                            "type":  "uint256",
                            "indexed":  false
+                       },
+                       {
+                           "name":  "released_by",
+                           "type":  "address",
+                           "indexed":  true
                        }
                    ],
         "anonymous":  false,
@@ -67,9 +77,70 @@
                            "indexed":  false
                        },
                        {
+                           "name":  "refunded_by",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
                            "name":  "reason",
                            "type":  "string",
                            "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "EscrowDisputed",
+        "inputs":  [
+                       {
+                           "name":  "order_id",
+                           "type":  "bytes32",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "opened_by",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "reason",
+                           "type":  "string",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "OperatorProposed",
+        "inputs":  [
+                       {
+                           "name":  "current_operator",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "pending_operator",
+                           "type":  "address",
+                           "indexed":  true
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "OperatorTransferred",
+        "inputs":  [
+                       {
+                           "name":  "previous_operator",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "new_operator",
+                           "type":  "address",
+                           "indexed":  true
                        }
                    ],
         "anonymous":  false,
@@ -91,6 +162,56 @@
                        {
                            "name":  "amount",
                            "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "lock_order_with_timeout",
+        "inputs":  [
+                       {
+                           "name":  "order_id",
+                           "type":  "bytes32"
+                       },
+                       {
+                           "name":  "merchant",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       },
+                       {
+                           "name":  "timeout_sec",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "open_dispute",
+        "inputs":  [
+                       {
+                           "name":  "order_id",
+                           "type":  "bytes32"
+                       },
+                       {
+                           "name":  "reason",
+                           "type":  "string"
                        }
                    ],
         "outputs":  [
@@ -139,6 +260,112 @@
                     ]
     },
     {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "claim_expired_order",
+        "inputs":  [
+                       {
+                           "name":  "order_id",
+                           "type":  "bytes32"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "propose_operator",
+        "inputs":  [
+                       {
+                           "name":  "new_operator",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "accept_operator",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "recover_stray_token",
+        "inputs":  [
+                       {
+                           "name":  "token",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "to",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "MIN_TIMEOUT",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "DEFAULT_TIMEOUT",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "MAX_TIMEOUT",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
         "stateMutability":  "view",
         "type":  "function",
         "name":  "orders",
@@ -166,11 +393,19 @@
                                                    "type":  "uint256"
                                                },
                                                {
+                                                   "name":  "expires_at",
+                                                   "type":  "uint256"
+                                               },
+                                               {
                                                    "name":  "is_active",
                                                    "type":  "bool"
                                                },
                                                {
                                                    "name":  "is_settled",
+                                                   "type":  "bool"
+                                               },
+                                               {
+                                                   "name":  "is_disputed",
                                                    "type":  "bool"
                                                }
                                            ]
@@ -195,6 +430,20 @@
         "stateMutability":  "view",
         "type":  "function",
         "name":  "operator",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "pending_operator",
         "inputs":  [
 
                    ],

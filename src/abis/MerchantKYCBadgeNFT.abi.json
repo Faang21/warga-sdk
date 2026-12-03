@@ -34,6 +34,35 @@
         "type":  "event"
     },
     {
+        "name":  "Unlocked",
+        "inputs":  [
+                       {
+                           "name":  "tokenId",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "OwnershipProposed",
+        "inputs":  [
+                       {
+                           "name":  "currentOwner",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "pendingOwner",
+                           "type":  "address",
+                           "indexed":  true
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
         "name":  "MerchantKYCBadgeMinted",
         "inputs":  [
                        {
@@ -431,6 +460,31 @@
                     ]
     },
     {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "proposeOwnership",
+        "inputs":  [
+                       {
+                           "name":  "new_owner",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "acceptOwnership",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
         "stateMutability":  "view",
         "type":  "function",
         "name":  "name",
@@ -462,6 +516,20 @@
         "stateMutability":  "view",
         "type":  "function",
         "name":  "owner",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "pending_owner",
         "inputs":  [
 
                    ],

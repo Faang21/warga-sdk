@@ -83,6 +83,40 @@
         "type":  "event"
     },
     {
+        "name":  "DailyMintLimitUpdated",
+        "inputs":  [
+                       {
+                           "name":  "previousLimit",
+                           "type":  "uint256",
+                           "indexed":  false
+                       },
+                       {
+                           "name":  "newLimit",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "CustodianProposed",
+        "inputs":  [
+                       {
+                           "name":  "currentCustodian",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "pendingCustodian",
+                           "type":  "address",
+                           "indexed":  true
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
         "name":  "CustodianUpdated",
         "inputs":  [
                        {
@@ -94,6 +128,18 @@
                            "name":  "newCustodian",
                            "type":  "address",
                            "indexed":  true
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "EmergencyPauseToggled",
+        "inputs":  [
+                       {
+                           "name":  "paused",
+                           "type":  "bool",
+                           "indexed":  false
                        }
                    ],
         "anonymous":  false,
@@ -207,12 +253,37 @@
     {
         "stateMutability":  "nonpayable",
         "type":  "function",
-        "name":  "set_owner",
+        "name":  "set_daily_mint_limit",
+        "inputs":  [
+                       {
+                           "name":  "new_limit",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "propose_owner",
         "inputs":  [
                        {
                            "name":  "_new_owner",
                            "type":  "address"
                        }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "accept_owner",
+        "inputs":  [
+
                    ],
         "outputs":  [
 
@@ -227,6 +298,34 @@
                    ],
         "outputs":  [
 
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "DAY_SECONDS",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "DEFAULT_DAILY_MINT_LIMIT",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
                     ]
     },
     {
@@ -340,6 +439,20 @@
     {
         "stateMutability":  "view",
         "type":  "function",
+        "name":  "pending_owner",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
         "name":  "paused",
         "inputs":  [
 
@@ -348,6 +461,48 @@
                         {
                             "name":  "",
                             "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "daily_mint_limit",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "mint_window_start",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "minted_in_window",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
                         }
                     ]
     },

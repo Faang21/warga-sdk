@@ -113,6 +113,52 @@
         "type":  "event"
     },
     {
+        "name":  "PoolPauseToggled",
+        "inputs":  [
+                       {
+                           "name":  "paused",
+                           "type":  "bool",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "OwnerProposed",
+        "inputs":  [
+                       {
+                           "name":  "currentOwner",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "pendingOwner",
+                           "type":  "address",
+                           "indexed":  true
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "OwnerTransferred",
+        "inputs":  [
+                       {
+                           "name":  "previousOwner",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "newOwner",
+                           "type":  "address",
+                           "indexed":  true
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
         "stateMutability":  "view",
         "type":  "function",
         "name":  "get_reserves",
@@ -255,6 +301,64 @@
                     ]
     },
     {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "toggle_pause",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "propose_owner",
+        "inputs":  [
+                       {
+                           "name":  "new_owner",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "accept_owner",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "recover_stray_token",
+        "inputs":  [
+                       {
+                           "name":  "token",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "to",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
         "stateMutability":  "view",
         "type":  "function",
         "name":  "FEE_BPS",
@@ -380,6 +484,48 @@
                         {
                             "name":  "",
                             "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "owner",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "pending_owner",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "paused",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
                         }
                     ]
     },

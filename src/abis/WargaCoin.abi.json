@@ -73,6 +73,23 @@
         "type":  "event"
     },
     {
+        "name":  "GovernanceProposed",
+        "inputs":  [
+                       {
+                           "name":  "currentGovernance",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "pendingGovernance",
+                           "type":  "address",
+                           "indexed":  true
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
         "name":  "GovernanceUpdated",
         "inputs":  [
                        {
@@ -176,12 +193,23 @@
     {
         "stateMutability":  "nonpayable",
         "type":  "function",
-        "name":  "set_governance_multisig",
+        "name":  "propose_governance_multisig",
         "inputs":  [
                        {
                            "name":  "_new_governance",
                            "type":  "address"
                        }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "accept_governance_multisig",
+        "inputs":  [
+
                    ],
         "outputs":  [
 
@@ -366,6 +394,20 @@
         "stateMutability":  "view",
         "type":  "function",
         "name":  "governance_multisig",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "pending_governance_multisig",
         "inputs":  [
 
                    ],

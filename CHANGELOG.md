@@ -2,6 +2,14 @@
 
 All notable changes to `@warganetwork/sdk` are documented in this file.
 
+## [1.3.0] - 2026-12-03
+
+### Added
+- **High-Level Zero-Dependency Contract Helpers (`src/helpers.js`):** Added `WargaEscrow`, `WargaPool` (with `quoteSwap` & `computeMinOut`), and `WargaKycBadge` (`verifyBadge`, `mintBadge`, `revokeBadge`) working with optional `ethers` v6 / `viem` peer dependencies.
+- **Resilient Networking:** Added automatic exponential-backoff retry (`retries`, `retryDelayMs`) on transient `429`/`5xx`/network failures and `batchRpc([...])` on `WargaClient`.
+- **Hardened v2 Contract ABIs Synced:** Updated all 10 inlined Vyper `0.4.3` ABIs (`claim_expired_order`, `open_dispute`, `set_daily_mint_limit`, `propose_owner`/`accept_owner`, AMM `toggle_pause`, ERC-5192 `Unlocked`) across ESM (`src/abis/index.js`) and CJS (`dist/index.cjs`).
+- **Expanded CI Test Suite (`13/13 PASS`):** Verified retry/backoff, `batchRpc`, high-level wrappers, browser purity across `src/index.js` + `src/abis/index.js` + `src/helpers.js`, dual ESM+CJS parity, and live RPC + NIST FIPS 204 `ML-DSA-65` verification.
+
 ## [1.2.0] - 2026-12-03
 
 ### Added

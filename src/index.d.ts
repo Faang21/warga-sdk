@@ -63,6 +63,8 @@ export interface WargaClientOptions {
   apiBaseUrl?: string;
   testnet?: boolean;
   timeoutMs?: number;
+  retries?: number;
+  retryDelayMs?: number;
   fetch?: typeof globalThis.fetch;
 }
 
@@ -81,8 +83,11 @@ export declare class WargaClient {
   rpcUrl: string;
   apiBaseUrl: string;
   timeoutMs: number;
+  retries: number;
+  retryDelayMs: number;
   constructor(options?: WargaClientOptions);
   rpc<T = unknown>(method: string, params?: unknown[]): Promise<T>;
+  batchRpc(calls: ReadonlyArray<{ method: string; params?: unknown[] }>): Promise<unknown[]>;
   getChainId(): Promise<number>;
   getBlockNumber(): Promise<number>;
   getGasPrice(): Promise<bigint>;
@@ -93,4 +98,36 @@ export declare class WargaClient {
   getPqcAttestation(): Promise<Record<string, unknown>>;
   verifyMLDSA65(message: string, signatureHex: string, publicKeyHex?: string | null): Promise<Record<string, unknown>>;
   scanTransaction(txPayload: Record<string, unknown>): Promise<Record<string, unknown>>;
+}
+
+export declare class WargaEscrow {
+  contract: any;
+  constructor(contract: any);
+  static create(ethersContractCtor: any, signerOrProvider: any, address?: string): WargaEscrow;
+  lockOrder(orderId: string, merchant: string, amountWei: bigint): Promise<any>;
+  lockOrderWithTimeout(orderId: string, merchant: string, amountWei: bigint, timeoutSeconds: number): Promise<any>;
+  openDispute(orderId: string, reason: string): Promise<any>;
+  releaseEscrow(orderId: string): Promise<any>;
+  refundEscrow(orderId: string, reason: string): Promise<any>;
+  claimExpiredOrder(orderId: string): Promise<any>;
+  getOrder(orderId: string): Promise<any>;
+}
+
+export declare class WargaPool {
+  contract: any;
+  constructor(contract: any);
+  static create(ethersContractCtor: any, signerOrProvider: any, address?: string): WargaPool;
+  static computeMinOut(quotedOutWei: bigint | string | number, slippageBps?: number): bigint;
+  getReserves(): Promise<[bigint, bigint]>;
+  quoteSwap(tokenIn: string, amountInWei: bigint, slippageBps?: number): Promise<{ amountOut: bigint; minAmountOut: bigint }>;
+  swap(tokenIn: string, amountInWei: bigint, minAmountOutWei: bigint, recipient: string): Promise<any>;
+}
+
+export declare class WargaKycBadge {
+  contract: any;
+  constructor(contract: any);
+  static create(ethersContractCtor: any, signerOrProvider: any, address?: string): WargaKycBadge;
+  verifyBadge(tokenId: bigint | number): Promise<{ isErc5192: boolean; isLocked: boolean; owner: string; uri: string }>;
+  mintBadge(recipient: string, storeId: string, storeName: string, kycHash: string, metadataUri: string): Promise<any>;
+  revokeBadge(tokenId: bigint | number): Promise<any>;
 }

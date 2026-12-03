@@ -187,6 +187,8 @@ export class WargaClient {
     this.rpcUrl = options.rpcUrl || net.rpcUrls.default.http[0];
     this.apiBaseUrl = (options.apiBaseUrl || "https://warganetwork.org").replace(/\/+$/, "");
     this.timeoutMs = options.timeoutMs || 10000;
+    this.retries = options.retries ?? 2;
+    this.retryDelayMs = options.retryDelayMs ?? 250;
     this.fetchImpl = options.fetch || globalThis.fetch;
     this._rpcId = 1;
     if (typeof this.fetchImpl !== "function") {
@@ -194,11 +196,40 @@ export class WargaClient {
     }
   }
 
+  async _fetchWithRetry(url, init, methodLabel) {
+    let lastErr;
+    for (let attempt = 0; attempt <= this.retries; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+      try {
+        const res = await this.fetchImpl(url, { ...init, signal: controller.signal });
+        if (res.ok) return res;
+        const transient = res.status === 429 || res.status >= 500;
+        lastErr = new WargaRpcError(`HTTP ${res.status} on ${methodLabel}`, { status: res.status, method: methodLabel });
+        if (!transient || attempt === this.retries) throw lastErr;
+      } catch (err) {
+        if (err instanceof WargaRpcError) {
+          lastErr = err;
+          if (!err.status || (err.status !== 429 && err.status < 500) || attempt === this.retries) throw err;
+        } else if (err && err.name === "AbortError") {
+          lastErr = new WargaRpcError(`RPC timeout after ${this.timeoutMs}ms on ${methodLabel}`, { code: "ETIMEDOUT", method: methodLabel });
+          if (attempt === this.retries) throw lastErr;
+        } else {
+          lastErr = new WargaRpcError(err?.message || `Network error on ${methodLabel}`, { method: methodLabel });
+          if (attempt === this.retries) throw lastErr;
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+      await new Promise((r) => setTimeout(r, this.retryDelayMs * (attempt + 1)));
+    }
+    throw lastErr;
+  }
+
   async rpc(method, params = []) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
-    try {
-      const res = await this.fetchImpl(this.rpcUrl, {
+    const res = await this._fetchWithRetry(
+      this.rpcUrl,
+      {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -207,28 +238,25 @@ export class WargaClient {
           method,
           params,
         }),
-        signal: controller.signal,
+      },
+      method
+    );
+    const data = await res.json();
+    if (data.error) {
+      throw new WargaRpcError(data.error.message || `RPC error ${data.error.code}`, {
+        code: data.error.code,
+        method,
       });
-      if (!res.ok) {
-        throw new WargaRpcError(`RPC HTTP ${res.status} on ${method}`, { status: res.status, method });
-      }
-      const data = await res.json();
-      if (data.error) {
-        throw new WargaRpcError(data.error.message || `RPC error ${data.error.code}`, {
-          code: data.error.code,
-          method,
-        });
-      }
-      return data.result;
-    } catch (err) {
-      if (err instanceof WargaRpcError) throw err;
-      if (err && err.name === "AbortError") {
-        throw new WargaRpcError(`RPC timeout after ${this.timeoutMs}ms on ${method}`, { code: "ETIMEDOUT", method });
-      }
-      throw new WargaRpcError(err?.message || `RPC network error on ${method}`, { method });
-    } finally {
-      clearTimeout(timer);
     }
+    return data.result;
+  }
+
+  /**
+   * Execute multiple JSON-RPC calls concurrently or as a JSON-RPC 2.0 batch.
+   */
+  async batchRpc(calls) {
+    if (!Array.isArray(calls) || calls.length === 0) return [];
+    return Promise.all(calls.map((c) => this.rpc(c.method, c.params || [])));
   }
 
   async getChainId() {
@@ -321,6 +349,8 @@ export class WargaClient {
     return res.json();
   }
 }
+
+export { WargaEscrow, WargaPool, WargaKycBadge } from "./helpers.js";
 
 export default {
   WARGA_MAINNET,

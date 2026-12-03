@@ -22,10 +22,36 @@ Both ESM (`import`) and CommonJS (`require`) work out of the box:
 
 ```js
 // ESM / Modern Browser / TypeScript
-import { WargaClient, CONTRACTS, ABIS, WargaRpcError } from "@warganetwork/sdk";
+import {
+  WargaClient,
+  WargaEscrow,
+  WargaPool,
+  WargaKycBadge,
+  CONTRACTS,
+  ABIS,
+  WargaRpcError,
+} from "@warganetwork/sdk";
 
 // CommonJS (Node.js)
-const { WargaClient, CONTRACTS, ABIS } = require("@warganetwork/sdk");
+const { WargaClient, WargaEscrow, WargaPool, CONTRACTS, ABIS } = require("@warganetwork/sdk");
+```
+
+### High-Level Contract Helpers (`WargaEscrow`, `WargaPool`, `WargaKycBadge`)
+
+```js
+import { ethers } from "ethers";
+import { WargaEscrow, WargaPool, WargaKycBadge, parseWrg } from "@warganetwork/sdk";
+
+const escrow = WargaEscrow.create(ethers.Contract, signer);
+await escrow.lockOrder(ethers.id("ORD-001"), merchantAddr, parseWrg("50000"));
+// If undisputed & past expiry, buyer reclaims funds directly:
+// await escrow.claimExpiredOrder(ethers.id("ORD-001"));
+
+const pool = WargaPool.create(ethers.Contract, provider);
+const { amountOut, minAmountOut } = await pool.quoteSwap(CONTRACTS.WargaCoin, parseWrg("100"), 50);
+
+const badge = WargaKycBadge.create(ethers.Contract, provider);
+const { isErc5192, isLocked, owner } = await badge.verifyBadge(1);
 ```
 
 ## Quick Start & Structured Error Handling
