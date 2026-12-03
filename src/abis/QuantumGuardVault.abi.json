@@ -1,0 +1,326 @@
+[
+    {
+        "name":  "Deposit",
+        "inputs":  [
+                       {
+                           "name":  "sender",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "WithdrawalCommitted",
+        "inputs":  [
+                       {
+                           "name":  "commit_hash",
+                           "type":  "bytes32",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "committer",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "commit_block",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "QuantumWithdrawalExecuted",
+        "inputs":  [
+                       {
+                           "name":  "nonce",
+                           "type":  "uint256",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "recipient",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "token",
+                           "type":  "address",
+                           "indexed":  false
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256",
+                           "indexed":  false
+                       },
+                       {
+                           "name":  "new_pq_anchor",
+                           "type":  "bytes32",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "QuantumAnchorRotated",
+        "inputs":  [
+                       {
+                           "name":  "nonce",
+                           "type":  "uint256",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "new_pq_anchor",
+                           "type":  "bytes32",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "stateMutability":  "payable",
+        "type":  "fallback"
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "compute_commit_hash",
+        "inputs":  [
+                       {
+                           "name":  "secret_preimage",
+                           "type":  "bytes"
+                       },
+                       {
+                           "name":  "next_pq_anchor",
+                           "type":  "bytes32"
+                       },
+                       {
+                           "name":  "recipient",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "token",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       },
+                       {
+                           "name":  "committer",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "vault_nonce",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bytes32"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "commit_withdrawal",
+        "inputs":  [
+                       {
+                           "name":  "commit_hash",
+                           "type":  "bytes32"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "reveal_and_execute",
+        "inputs":  [
+                       {
+                           "name":  "secret_preimage",
+                           "type":  "bytes"
+                       },
+                       {
+                           "name":  "next_pq_anchor",
+                           "type":  "bytes32"
+                       },
+                       {
+                           "name":  "recipient",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "token",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "rotate_anchor",
+        "inputs":  [
+                       {
+                           "name":  "secret_preimage",
+                           "type":  "bytes"
+                       },
+                       {
+                           "name":  "next_pq_anchor",
+                           "type":  "bytes32"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "toggle_pause",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "owner",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "current_pq_anchor",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bytes32"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "min_commit_blocks",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "nonce",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "paused",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "pending_commits",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "bytes32"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "tuple",
+                            "components":  [
+                                               {
+                                                   "name":  "committer",
+                                                   "type":  "address"
+                                               },
+                                               {
+                                                   "name":  "commit_block",
+                                                   "type":  "uint256"
+                                               },
+                                               {
+                                                   "name":  "consumed",
+                                                   "type":  "bool"
+                                               }
+                                           ]
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "constructor",
+        "inputs":  [
+                       {
+                           "name":  "_initial_pq_anchor",
+                           "type":  "bytes32"
+                       },
+                       {
+                           "name":  "_min_commit_blocks",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    }
+]

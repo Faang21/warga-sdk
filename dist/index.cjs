@@ -22,6 +22,8 @@ const JPYTokenAbi = Object.freeze([{"name":"Transfer","inputs":[{"name":"sender"
 
 const WargaSwapV3PoolAbi = Object.freeze([{"name":"LiquidityAdded","inputs":[{"name":"provider","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount0","type":"uint256","indexed":false},{"name":"amount1","type":"uint256","indexed":false},{"name":"liquidity","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"LiquidityRemoved","inputs":[{"name":"provider","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount0","type":"uint256","indexed":false},{"name":"amount1","type":"uint256","indexed":false},{"name":"liquidity","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Swap","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"tokenIn","type":"address","indexed":true},{"name":"amountIn","type":"uint256","indexed":false},{"name":"amountOut","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Sync","inputs":[{"name":"reserve0","type":"uint256","indexed":false},{"name":"reserve1","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"stateMutability":"view","type":"function","name":"get_reserves","inputs":[],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"get_amount_out","inputs":[{"name":"token_in","type":"address"},{"name":"amount_in","type":"uint256"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"add_liquidity","inputs":[{"name":"amount0_desired","type":"uint256"},{"name":"amount1_desired","type":"uint256"},{"name":"amount0_min","type":"uint256"},{"name":"amount1_min","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"remove_liquidity","inputs":[{"name":"liquidity","type":"uint256"},{"name":"amount0_min","type":"uint256"},{"name":"amount1_min","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"swap","inputs":[{"name":"token_in","type":"address"},{"name":"amount_in","type":"uint256"},{"name":"min_amount_out","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"FEE_BPS","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"BPS_DENOM","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"MINIMUM_LIQUIDITY","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"token0","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"token1","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"reserve0","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"reserve1","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"total_supply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"lp_balance","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_token0","type":"address"},{"name":"_token1","type":"address"}],"outputs":[]}]);
 
+const QuantumGuardVaultAbi = Object.freeze([{"name":"Deposit","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"WithdrawalCommitted","inputs":[{"name":"commit_hash","type":"bytes32","indexed":true},{"name":"committer","type":"address","indexed":true},{"name":"commit_block","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"QuantumWithdrawalExecuted","inputs":[{"name":"nonce","type":"uint256","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"token","type":"address","indexed":false},{"name":"amount","type":"uint256","indexed":false},{"name":"new_pq_anchor","type":"bytes32","indexed":false}],"anonymous":false,"type":"event"},{"name":"QuantumAnchorRotated","inputs":[{"name":"nonce","type":"uint256","indexed":true},{"name":"new_pq_anchor","type":"bytes32","indexed":false}],"anonymous":false,"type":"event"},{"stateMutability":"payable","type":"fallback"},{"stateMutability":"view","type":"function","name":"compute_commit_hash","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"},{"name":"recipient","type":"address"},{"name":"token","type":"address"},{"name":"amount","type":"uint256"},{"name":"committer","type":"address"},{"name":"vault_nonce","type":"uint256"}],"outputs":[{"name":"","type":"bytes32"}]},{"stateMutability":"nonpayable","type":"function","name":"commit_withdrawal","inputs":[{"name":"commit_hash","type":"bytes32"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"reveal_and_execute","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"},{"name":"recipient","type":"address"},{"name":"token","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"rotate_anchor","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"view","type":"function","name":"owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"current_pq_anchor","inputs":[],"outputs":[{"name":"","type":"bytes32"}]},{"stateMutability":"view","type":"function","name":"min_commit_blocks","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"nonce","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"pending_commits","inputs":[{"name":"arg0","type":"bytes32"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"committer","type":"address"},{"name":"commit_block","type":"uint256"},{"name":"consumed","type":"bool"}]}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_initial_pq_anchor","type":"bytes32"},{"name":"_min_commit_blocks","type":"uint256"}],"outputs":[]}]);
+
 const ABIS = Object.freeze({
   WargaCoin: WargaCoinAbi,
   WrgVault: WrgVaultAbi,
@@ -32,6 +34,7 @@ const ABIS = Object.freeze({
   USDTToken: USDTTokenAbi,
   JPYToken: JPYTokenAbi,
   WargaSwapV3Pool: WargaSwapV3PoolAbi,
+  QuantumGuardVault: QuantumGuardVaultAbi,
 });
 
 
@@ -159,6 +162,34 @@ function isValidAddress(address) {
 }
 
 /**
+ * Browser-native (WebCrypto SHA-256) helper to compute a QuantumGuardVault.vy anchor
+ * from a 32-byte+ secret preimage (string, 0x-hex, or Uint8Array). Zero Node.js imports!
+ */
+async function computeQuantumAnchor(secretPreimage) {
+  if (!globalThis.crypto?.subtle) {
+    throw new Error("WebCrypto crypto.subtle is unavailable in this runtime.");
+  }
+  let bytes;
+  if (secretPreimage instanceof Uint8Array) {
+    bytes = secretPreimage;
+  } else if (typeof secretPreimage === "string" && /^0x[0-9a-fA-F]+$/.test(secretPreimage)) {
+    const clean = secretPreimage.slice(2);
+    if (clean.length % 2 !== 0) throw new Error("Invalid hex preimage length");
+    bytes = new Uint8Array(clean.length / 2);
+    for (let i = 0; i < bytes.length; i++) {
+      bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+    }
+  } else {
+    bytes = new TextEncoder().encode(String(secretPreimage));
+  }
+  if (bytes.length < 32) {
+    throw new Error("Quantum preimage must be at least 32 bytes (256-bit entropy)");
+  }
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+  return "0x" + Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
  * Pure zero-dependency JSON-RPC & Explorer REST client for Warga Network Layer-1.
  * Browser-native (zero Node.js built-ins), works in Chrome/Safari/Firefox, Edge Workers, Deno, Bun, and Node >= 18.
  */
@@ -258,6 +289,38 @@ class WargaClient {
     return res.json();
   }
 
+  async getPqcPubKey() {
+    const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/pubkey`);
+    if (!res.ok) {
+      throw new WargaRpcError(`PQC pubkey HTTP ${res.status}`, { status: res.status });
+    }
+    return res.json();
+  }
+
+  async getPqcAttestation() {
+    const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/attestation`);
+    if (!res.ok) {
+      throw new WargaRpcError(`PQC attestation HTTP ${res.status}`, { status: res.status });
+    }
+    return res.json();
+  }
+
+  async verifyMLDSA65(message, signatureHex, publicKeyHex = null) {
+    const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/verify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message,
+        signature_hex: signatureHex,
+        ...(publicKeyHex ? { public_key_hex: publicKeyHex } : {}),
+      }),
+    });
+    if (!res.ok) {
+      throw new WargaRpcError(`ML-DSA-65 verify HTTP ${res.status}`, { status: res.status });
+    }
+    return res.json();
+  }
+
   async scanTransaction(txPayload) {
     const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/scan-tx`, {
       method: "POST",
@@ -273,4 +336,4 @@ class WargaClient {
 
 
 
-module.exports = { WARGA_MAINNET, WARGA_TESTNET, CONTRACTS, ABIS, WargaCoinAbi, WrgVaultAbi, MerchantEscrowAbi, ValidatorRegistryAbi, MerchantKYCBadgeNFTAbi, IDRTokenAbi, USDTTokenAbi, JPYTokenAbi, WargaSwapV3PoolAbi, WargaClient, WargaRpcError, formatWrg, parseWrg, isValidAddress };
+module.exports = { WARGA_MAINNET, WARGA_TESTNET, CONTRACTS, ABIS, WargaCoinAbi, WrgVaultAbi, MerchantEscrowAbi, ValidatorRegistryAbi, MerchantKYCBadgeNFTAbi, IDRTokenAbi, USDTTokenAbi, JPYTokenAbi, WargaSwapV3PoolAbi, QuantumGuardVaultAbi, WargaClient, WargaRpcError, formatWrg, parseWrg, isValidAddress, computeQuantumAnchor };

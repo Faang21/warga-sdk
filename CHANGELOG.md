@@ -2,6 +2,13 @@
 
 All notable changes to `@warganetwork/sdk` are documented in this file.
 
+## [1.2.0] - 2026-12-03
+
+### Added
+- **Real NIST FIPS 204 (`ML-DSA-65` / Dilithium3) Client Methods:** Added `getPqcPubKey()`, `getPqcAttestation()`, and `verifyMLDSA65()` on `WargaClient`, plus standalone browser/Node `@noble/post-quantum` example in `examples/quantum/mldsa65-sign-and-verify.js`.
+- **On-Chain Shor-Resistant Vault Support:** Embedded `QuantumGuardVaultAbi` (10th Vyper `0.4.3` ABI) in `src/abis/index.js` & `dist/index.cjs` + pure WebCrypto browser-native `computeQuantumAnchor()` helper (zero `node:*` imports).
+- **Expanded OpenAPI & Live CI Tests (`11/11 PASS`):** Documented `/api/pqc/pubkey`, `/api/pqc/attestation`, and `/api/pqc/verify` in `openapi/warga-public-api.yaml` and verified live NIST FIPS 204 `ML-DSA-65` signatures in `npm run test:live`.
+
 ## [1.1.0] - 2026-12-03
 
 ### Fixed

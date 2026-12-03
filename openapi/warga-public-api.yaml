@@ -190,3 +190,44 @@ paths:
                         type: array
                         items:
                           type: string
+
+  /api/pqc/pubkey:
+    get:
+      summary: Live NIST FIPS 204 (ML-DSA-65) Authority Public Key (1,952 bytes)
+      operationId: getPqcPubKey
+      tags: [Post-Quantum]
+      responses:
+        "200":
+          description: ML-DSA-65 public key metadata and hex string
+
+  /api/pqc/attestation:
+    get:
+      summary: Live NIST FIPS 204 (ML-DSA-65) Signed Chain Attestation (3,309-byte signature)
+      operationId: getPqcAttestation
+      tags: [Post-Quantum]
+      responses:
+        "200":
+          description: Freshly signed ML-DSA-65 attestation payload
+
+  /api/pqc/verify:
+    post:
+      summary: Verify a NIST FIPS 204 (ML-DSA-65) Lattice Signature
+      operationId: verifyMLDSA65
+      tags: [Post-Quantum]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message, signature_hex]
+              properties:
+                message:
+                  type: string
+                signature_hex:
+                  type: string
+                public_key_hex:
+                  type: string
+      responses:
+        "200":
+          description: Boolean cryptographic verification result

@@ -10,11 +10,13 @@ import {
   CONTRACTS,
   ABIS,
   WargaCoinAbi,
+  QuantumGuardVaultAbi,
   WargaClient,
   WargaRpcError,
   formatWrg,
   parseWrg,
   isValidAddress,
+  computeQuantumAnchor,
 } from "../src/index.js";
 import hardhatConfig from "../examples/hardhat/hardhat.config.js";
 import {
@@ -39,10 +41,11 @@ test("dual ESM + CommonJS parity: dist/index.cjs matches src/index.js exports", 
   const cjs = require(path.join(ROOT, "dist/index.cjs"));
   assert.equal(cjs.WARGA_MAINNET.id, WARGA_MAINNET.id);
   assert.equal(cjs.CONTRACTS.WargaCoin, CONTRACTS.WargaCoin);
-  assert.equal(Object.keys(cjs.ABIS).length, 9);
+  assert.equal(Object.keys(cjs.ABIS).length, 10);
   assert.equal(cjs.formatWrg(cjs.parseWrg("12.5")), "12.5");
   assert.equal(typeof cjs.WargaClient, "function");
   assert.equal(typeof cjs.WargaRpcError, "function");
+  assert.equal(typeof cjs.computeQuantumAnchor, "function");
 });
 
 test("network constants match Warga Network L1 Mainnet (882026) and Testnet (2027)", () => {
@@ -154,7 +157,20 @@ test("Merchant HMAC-SHA256 webhook verifier accepts valid signatures and rejects
   assert.equal(verifyWebhookSignature(payload, "deadbeef", secret), false);
 });
 
-test("live Warga Network Mainnet RPC integration test (enabled via WARGA_LIVE_TEST=1)", { skip: process.env.WARGA_LIVE_TEST !== "1" }, async () => {
+test("browser-native WebCrypto computeQuantumAnchor & QuantumGuardVault ABI integrity", async () => {
+  assert.ok(Array.isArray(QuantumGuardVaultAbi) && QuantumGuardVaultAbi.length >= 10);
+  const funcs = QuantumGuardVaultAbi.filter((e) => e.type === "function").map((e) => e.name);
+  assert.ok(funcs.includes("commit_withdrawal"));
+  assert.ok(funcs.includes("reveal_and_execute"));
+  assert.ok(funcs.includes("rotate_anchor"));
+
+  const preimage = "0x" + "11".repeat(32);
+  const anchor = await computeQuantumAnchor(preimage);
+  assert.match(anchor, /^0x[0-9a-f]{64}$/);
+  await assert.rejects(() => computeQuantumAnchor("too-short"), /at least 32 bytes/);
+});
+
+test("live Warga Network Mainnet RPC & NIST FIPS 204 ML-DSA-65 integration test (WARGA_LIVE_TEST=1)", { skip: process.env.WARGA_LIVE_TEST !== "1" }, async () => {
   const client = new WargaClient({ timeoutMs: 8000 });
   const chainId = await client.getChainId();
   assert.equal(chainId, 882026);
@@ -164,6 +180,19 @@ test("live Warga Network Mainnet RPC integration test (enabled via WARGA_LIVE_TE
 
   const pqc = await client.getPqcStatus();
   assert.equal(pqc.success, true);
+
+  const pk = await client.getPqcPubKey();
+  assert.equal(pk.algorithm, "ML-DSA-65");
+  assert.equal(pk.publicKeyBytes, 1952);
+
+  const att = await client.getPqcAttestation();
+  assert.equal(att.signatureBytes, 3309);
+  assert.equal(att.verified_self, true);
+
+  const vOk = await client.verifyMLDSA65(att.message, att.signatureHex, pk.publicKeyHex);
+  assert.equal(vOk.valid, true);
+  const vBad = await client.verifyMLDSA65(att.message + "TAMPERED", att.signatureHex, pk.publicKeyHex);
+  assert.equal(vBad.valid, false);
 
   await assert.rejects(
     () => client.rpc("admin_nodeInfo"),

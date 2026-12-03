@@ -9,6 +9,7 @@ import {
   USDTTokenAbi,
   JPYTokenAbi,
   WargaSwapV3PoolAbi,
+  QuantumGuardVaultAbi,
 } from "./abis/index.js";
 
 export {
@@ -22,6 +23,7 @@ export {
   USDTTokenAbi,
   JPYTokenAbi,
   WargaSwapV3PoolAbi,
+  QuantumGuardVaultAbi,
 };
 
 /**
@@ -148,6 +150,34 @@ export function isValidAddress(address) {
 }
 
 /**
+ * Browser-native (WebCrypto SHA-256) helper to compute a QuantumGuardVault.vy anchor
+ * from a 32-byte+ secret preimage (string, 0x-hex, or Uint8Array). Zero Node.js imports!
+ */
+export async function computeQuantumAnchor(secretPreimage) {
+  if (!globalThis.crypto?.subtle) {
+    throw new Error("WebCrypto crypto.subtle is unavailable in this runtime.");
+  }
+  let bytes;
+  if (secretPreimage instanceof Uint8Array) {
+    bytes = secretPreimage;
+  } else if (typeof secretPreimage === "string" && /^0x[0-9a-fA-F]+$/.test(secretPreimage)) {
+    const clean = secretPreimage.slice(2);
+    if (clean.length % 2 !== 0) throw new Error("Invalid hex preimage length");
+    bytes = new Uint8Array(clean.length / 2);
+    for (let i = 0; i < bytes.length; i++) {
+      bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+    }
+  } else {
+    bytes = new TextEncoder().encode(String(secretPreimage));
+  }
+  if (bytes.length < 32) {
+    throw new Error("Quantum preimage must be at least 32 bytes (256-bit entropy)");
+  }
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+  return "0x" + Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
  * Pure zero-dependency JSON-RPC & Explorer REST client for Warga Network Layer-1.
  * Browser-native (zero Node.js built-ins), works in Chrome/Safari/Firefox, Edge Workers, Deno, Bun, and Node >= 18.
  */
@@ -247,6 +277,38 @@ export class WargaClient {
     return res.json();
   }
 
+  async getPqcPubKey() {
+    const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/pubkey`);
+    if (!res.ok) {
+      throw new WargaRpcError(`PQC pubkey HTTP ${res.status}`, { status: res.status });
+    }
+    return res.json();
+  }
+
+  async getPqcAttestation() {
+    const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/attestation`);
+    if (!res.ok) {
+      throw new WargaRpcError(`PQC attestation HTTP ${res.status}`, { status: res.status });
+    }
+    return res.json();
+  }
+
+  async verifyMLDSA65(message, signatureHex, publicKeyHex = null) {
+    const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/verify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message,
+        signature_hex: signatureHex,
+        ...(publicKeyHex ? { public_key_hex: publicKeyHex } : {}),
+      }),
+    });
+    if (!res.ok) {
+      throw new WargaRpcError(`ML-DSA-65 verify HTTP ${res.status}`, { status: res.status });
+    }
+    return res.json();
+  }
+
   async scanTransaction(txPayload) {
     const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/scan-tx`, {
       method: "POST",
@@ -270,4 +332,5 @@ export default {
   formatWrg,
   parseWrg,
   isValidAddress,
+  computeQuantumAnchor,
 };

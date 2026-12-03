@@ -135,7 +135,8 @@ const [isErc5192, isLocked] = await Promise.all([
 ## Developer Resources Included
 
 - **Uniswap-Standard TokenList:** [`tokenlist/warga.tokenlist.json`](tokenlist/warga.tokenlist.json) (`WRG`, `IDR`, `USDT`, `JPY` — `Chain ID 882026`, `18` decimals)
-- **OpenAPI 3.0.3 Public API Spec (Postman / Swagger ready):** [`openapi/warga-public-api.yaml`](openapi/warga-public-api.yaml)
+- **OpenAPI 3.0.3 Public API Spec (Postman / Swagger ready, 8 live endpoints incl. NIST FIPS 204 ML-DSA-65):** [`openapi/warga-public-api.yaml`](openapi/warga-public-api.yaml)
+- **Post-Quantum NIST FIPS 204 (`ML-DSA-65`) + `QuantumGuardVault` Example:** [`examples/quantum/mldsa65-sign-and-verify.js`](examples/quantum/mldsa65-sign-and-verify.js)
 - **Examples:** [`examples/escrow/`](examples/escrow/lock-and-release.js), [`examples/swap/`](examples/swap/quote-and-swap.js), [`examples/kyc-badge/`](examples/kyc-badge/check-and-mint-badge.js), [`examples/hardhat/`](examples/hardhat/hardhat.config.js), [`examples/foundry/`](examples/foundry/foundry.toml), [`examples/merchant-webhook/`](examples/merchant-webhook/verify-webhook.js)
 - **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
 

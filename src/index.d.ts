@@ -45,8 +45,11 @@ export declare const IDRTokenAbi: readonly AbiEntry[];
 export declare const USDTTokenAbi: readonly AbiEntry[];
 export declare const JPYTokenAbi: readonly AbiEntry[];
 export declare const WargaSwapV3PoolAbi: readonly AbiEntry[];
+export declare const QuantumGuardVaultAbi: readonly AbiEntry[];
 
-export declare const ABIS: Readonly<Record<keyof typeof CONTRACTS, readonly AbiEntry[]>>;
+export declare const ABIS: Readonly<
+  Record<keyof typeof CONTRACTS | "QuantumGuardVault", readonly AbiEntry[]>
+>;
 
 export declare class WargaRpcError extends Error {
   code: number | string | null;
@@ -72,6 +75,7 @@ export interface BalanceResult {
 export declare function formatWrg(wei: bigint | string | number, maxDecimals?: number): string;
 export declare function parseWrg(amount: string | number): bigint;
 export declare function isValidAddress(address: string): boolean;
+export declare function computeQuantumAnchor(secretPreimage: string | Uint8Array): Promise<string>;
 
 export declare class WargaClient {
   rpcUrl: string;
@@ -85,5 +89,8 @@ export declare class WargaClient {
   getBalance(address: string, blockTag?: string): Promise<BalanceResult>;
   lookupWallet(query: string): Promise<Record<string, unknown>>;
   getPqcStatus(): Promise<Record<string, unknown>>;
+  getPqcPubKey(): Promise<Record<string, unknown>>;
+  getPqcAttestation(): Promise<Record<string, unknown>>;
+  verifyMLDSA65(message: string, signatureHex: string, publicKeyHex?: string | null): Promise<Record<string, unknown>>;
   scanTransaction(txPayload: Record<string, unknown>): Promise<Record<string, unknown>>;
 }

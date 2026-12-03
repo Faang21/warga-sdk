@@ -17,12 +17,12 @@ const cjsIdx = idxSrc
   .replace(/^export\s+\{[\s\S]*?\};\s*/m, "")
   .replace(/^export const /gm, "const ")
   .replace(/^export function /gm, "function ")
+  .replace(/^export async function /gm, "async function ")
   .replace(/^export class /gm, "class ")
   .replace(/^export default\s+\{[\s\S]*?\};\s*$/m, "");
 
 const cjsOut = `"use strict";
 // Auto-generated CommonJS bundle for @warganetwork/sdk (dual ESM + CJS support)
-// Zero Node.js fs/path runtime dependencies.
 
 ${cjsAbis}
 
@@ -42,11 +42,13 @@ module.exports = {
   USDTTokenAbi,
   JPYTokenAbi,
   WargaSwapV3PoolAbi,
+  QuantumGuardVaultAbi,
   WargaClient,
   WargaRpcError,
   formatWrg,
   parseWrg,
   isValidAddress,
+  computeQuantumAnchor,
 };
 `;
 
