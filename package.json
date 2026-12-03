@@ -67,7 +67,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Faang21/warga-sdk.git"
+    "url": "git+https://github.com/Faang21/warga-sdk.git"
   },
   "homepage": "https://warganetwork.org/developer",
   "bugs": {

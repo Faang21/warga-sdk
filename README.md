@@ -5,6 +5,7 @@
 # `@warganetwork/sdk` — Official Warga Network Layer-1 & WargaPay Web3 SDK
 
 [![Warga SDK CI](https://github.com/Faang21/warga-sdk/actions/workflows/sdk-ci.yml/badge.svg)](https://github.com/Faang21/warga-sdk/actions/workflows/sdk-ci.yml)
+[![npm version](https://img.shields.io/npm/v/@warganetwork/sdk.svg)](https://www.npmjs.com/package/@warganetwork/sdk)
 
 **Browser-native**, zero-dependency JavaScript / TypeScript client SDK (**dual ESM + CommonJS**, tree-shakeable inlined ABIs — **zero `node:fs` / `node:path` imports**) and verified **Vyper `0.4.3`** contract ABIs for **Warga Network Layer-1** (`Chain ID: 882026`, RPC: `https://warganetwork.org/rpc`) and **UMKM Rumahan Digital**.
 
@@ -12,10 +13,10 @@ Works natively in **modern browsers**, **Cloudflare Workers / Edge runtimes**, *
 
 ## Installation
 
-Install directly from GitHub:
+Install from the official [npm registry](https://www.npmjs.com/package/@warganetwork/sdk):
 
 ```bash
-npm install github:Faang21/warga-sdk
+npm install @warganetwork/sdk
 ```
 
 Both ESM (`import`) and CommonJS (`require`) work out of the box:
@@ -101,7 +102,7 @@ const amount = parseWrg("50000"); // 50,000 IDR (18 decimals)
 
 await (await idr.approve(CONTRACTS.MerchantEscrow, amount)).wait(1);
 await (await escrow.lock_order(orderId, merchantAddress, amount)).wait(1);
-// Full end-to-end lock & operator release script: examples/escrow/lock-and-release.js
+// Full end-to-end lock & buyer release script: examples/escrow/lock-and-release.js
 ```
 
 ### 2. Quote & Swap on `WargaSwapV3Pool.vy` (Constant Product $x \cdot y = k$ + Slippage Guard)
@@ -157,6 +158,8 @@ const [isErc5192, isLocked] = await Promise.all([
 | `IDRToken` | `0x4044b274536c7e4d371cfe47f9c3dd4d7811b26c` | [IDRToken.vy](https://github.com/Faang21/warga-contracts/blob/main/IDRToken.vy) |
 | `USDTToken` | `0x99ed79a6435be307d025d61831c8688b2a7ff7cb` | [USDTToken.vy](https://github.com/Faang21/warga-contracts/blob/main/USDTToken.vy) |
 | `JPYToken` | `0xbae92c718537c5e4eb8b230bc060af4a43450536` | [JPYToken.vy](https://github.com/Faang21/warga-contracts/blob/main/JPYToken.vy) |
+
+> **Network Scope Note:** The addresses above are live genesis-deployed contracts on **Warga Network L1 (Chain ID `882026`)** (verifiable via `eth_getCode` against `https://warganetwork.org/rpc`). **Arbitrum One** deployment addresses will be published here only after independent third-party audit completion of `warga-contracts` `v2.0.0-rc1` (and will use native Arbitrum USDC/USDT instead of custodial fiat wrappers).
 
 ## Developer Resources Included
 
