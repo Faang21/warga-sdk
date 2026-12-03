@@ -1,0 +1,239 @@
+[
+    {
+        "name":  "ValidatorRegistered",
+        "inputs":  [
+                       {
+                           "name":  "val_id",
+                           "type":  "bytes32",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "node_pubkey",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "voting_signer",
+                           "type":  "address",
+                           "indexed":  false
+                       },
+                       {
+                           "name":  "treasury_authority",
+                           "type":  "address",
+                           "indexed":  false
+                       },
+                       {
+                           "name":  "tier",
+                           "type":  "string",
+                           "indexed":  false
+                       },
+                       {
+                           "name":  "stake_weight",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "ValidatorSlashed",
+        "inputs":  [
+                       {
+                           "name":  "val_id",
+                           "type":  "bytes32",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "slasher",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "penalty_weight",
+                           "type":  "uint256",
+                           "indexed":  false
+                       },
+                       {
+                           "name":  "reason",
+                           "type":  "string",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "register_validator",
+        "inputs":  [
+                       {
+                           "name":  "val_id",
+                           "type":  "bytes32"
+                       },
+                       {
+                           "name":  "node_pubkey",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "voting_signer",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "treasury_authority",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "tier",
+                           "type":  "string"
+                       },
+                       {
+                           "name":  "region",
+                           "type":  "string"
+                       },
+                       {
+                           "name":  "stake_weight",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "slash_validator",
+        "inputs":  [
+                       {
+                           "name":  "val_id",
+                           "type":  "bytes32"
+                       },
+                       {
+                           "name":  "penalty",
+                           "type":  "uint256"
+                       },
+                       {
+                           "name":  "reason",
+                           "type":  "string"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "validators",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "bytes32"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "tuple",
+                            "components":  [
+                                               {
+                                                   "name":  "node_pubkey",
+                                                   "type":  "address"
+                                               },
+                                               {
+                                                   "name":  "voting_signer",
+                                                   "type":  "address"
+                                               },
+                                               {
+                                                   "name":  "treasury_authority",
+                                                   "type":  "address"
+                                               },
+                                               {
+                                                   "name":  "tier",
+                                                   "type":  "string"
+                                               },
+                                               {
+                                                   "name":  "region",
+                                                   "type":  "string"
+                                               },
+                                               {
+                                                   "name":  "stake_weight",
+                                                   "type":  "uint256"
+                                               },
+                                               {
+                                                   "name":  "slashing_count",
+                                                   "type":  "uint256"
+                                               },
+                                               {
+                                                   "name":  "is_active",
+                                                   "type":  "bool"
+                                               },
+                                               {
+                                                   "name":  "is_jailed",
+                                                   "type":  "bool"
+                                               }
+                                           ]
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "validator_keys",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bytes32"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "total_active_weight",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "governance",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "constructor",
+        "inputs":  [
+                       {
+                           "name":  "_governance",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    }
+]

@@ -1,0 +1,436 @@
+[
+    {
+        "name":  "Transfer",
+        "inputs":  [
+                       {
+                           "name":  "sender",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "receiver",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "value",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "Approval",
+        "inputs":  [
+                       {
+                           "name":  "owner",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "spender",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "value",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "FeeBurned",
+        "inputs":  [
+                       {
+                           "name":  "burner",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "EmergencyPauseToggled",
+        "inputs":  [
+                       {
+                           "name":  "paused",
+                           "type":  "bool",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "GovernanceUpdated",
+        "inputs":  [
+                       {
+                           "name":  "previousGovernance",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "newGovernance",
+                           "type":  "address",
+                           "indexed":  true
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "transfer",
+        "inputs":  [
+                       {
+                           "name":  "to",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "transferFrom",
+        "inputs":  [
+                       {
+                           "name":  "src",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "dst",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "approve",
+        "inputs":  [
+                       {
+                           "name":  "spender",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "burn",
+        "inputs":  [
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "set_governance_multisig",
+        "inputs":  [
+                       {
+                           "name":  "_new_governance",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "toggle_pause",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "name",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "string"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "symbol",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "string"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "decimals",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint8"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "totalSupply",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "MAX_SUPPLY",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "POC_ECOSYSTEM_ALLOC",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "TREASURY_LP_ALLOC",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "VALIDATOR_STAKING_ALLOC",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "CORE_STRATEGIC_ALLOC",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "balanceOf",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "allowance",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "arg1",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "governance_multisig",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "paused",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "total_burned",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "constructor",
+        "inputs":  [
+                       {
+                           "name":  "_poc_ecosystem_vault",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "_treasury_lp_vault",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "_validator_treasury",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "_core_strategic_vault",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "_governance_multisig",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    }
+]

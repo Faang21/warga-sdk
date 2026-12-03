@@ -1,0 +1,48 @@
+{
+  "name": "@warganetwork/sdk",
+  "version": "1.0.0",
+  "description": "Official zero-dependency JavaScript/TypeScript client SDK and verified Vyper 0.4.3 contract ABIs for Warga Network Layer-1 (Chain ID 882026) and WargaPay Web3.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/sdk.test.js"
+  },
+  "keywords": [
+    "warga-network",
+    "wargapay",
+    "ethereum",
+    "evm",
+    "vyper",
+    "arbitrum",
+    "web3",
+    "sdk",
+    "umkm",
+    "indonesia"
+  ],
+  "author": "PT UMKM RUMAHAN DIGITAL",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Faang21/warga-sdk.git"
+  },
+  "homepage": "https://warganetwork.org/developer",
+  "bugs": {
+    "url": "https://github.com/Faang21/warga-sdk/issues"
+  }
+}

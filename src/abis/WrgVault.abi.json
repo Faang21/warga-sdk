@@ -1,0 +1,299 @@
+[
+    {
+        "name":  "Deposit",
+        "inputs":  [
+                       {
+                           "name":  "sender",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "token",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "ProposalCreated",
+        "inputs":  [
+                       {
+                           "name":  "proposal_id",
+                           "type":  "uint256",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "target",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "token",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256",
+                           "indexed":  false
+                       },
+                       {
+                           "name":  "description",
+                           "type":  "string",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "ProposalSigned",
+        "inputs":  [
+                       {
+                           "name":  "proposal_id",
+                           "type":  "uint256",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "signer",
+                           "type":  "address",
+                           "indexed":  true
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "ProposalExecuted",
+        "inputs":  [
+                       {
+                           "name":  "proposal_id",
+                           "type":  "uint256",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "target",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "stateMutability":  "payable",
+        "type":  "fallback"
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "propose_transfer",
+        "inputs":  [
+                       {
+                           "name":  "target",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "token",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       },
+                       {
+                           "name":  "description",
+                           "type":  "string"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "confirm_proposal",
+        "inputs":  [
+                       {
+                           "name":  "proposal_id",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "execute_proposal",
+        "inputs":  [
+                       {
+                           "name":  "proposal_id",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "is_signer",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "signers",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "threshold",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "proposals",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "tuple",
+                            "components":  [
+                                               {
+                                                   "name":  "target",
+                                                   "type":  "address"
+                                               },
+                                               {
+                                                   "name":  "token",
+                                                   "type":  "address"
+                                               },
+                                               {
+                                                   "name":  "amount",
+                                                   "type":  "uint256"
+                                               },
+                                               {
+                                                   "name":  "description",
+                                                   "type":  "string"
+                                               },
+                                               {
+                                                   "name":  "confirmations",
+                                                   "type":  "uint256"
+                                               },
+                                               {
+                                                   "name":  "executed",
+                                                   "type":  "bool"
+                                               }
+                                           ]
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "proposal_signed",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "uint256"
+                       },
+                       {
+                           "name":  "arg1",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "proposal_count",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "constructor",
+        "inputs":  [
+                       {
+                           "name":  "_signers",
+                           "type":  "address[]"
+                       },
+                       {
+                           "name":  "_threshold",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    }
+]

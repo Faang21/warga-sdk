@@ -1,0 +1,375 @@
+[
+    {
+        "name":  "Transfer",
+        "inputs":  [
+                       {
+                           "name":  "sender",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "receiver",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "value",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "Approval",
+        "inputs":  [
+                       {
+                           "name":  "owner",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "spender",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "value",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "MintApproved",
+        "inputs":  [
+                       {
+                           "name":  "caller",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "recipient",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "BurnApproved",
+        "inputs":  [
+                       {
+                           "name":  "burner",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "CustodianUpdated",
+        "inputs":  [
+                       {
+                           "name":  "previousCustodian",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "newCustodian",
+                           "type":  "address",
+                           "indexed":  true
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "transfer",
+        "inputs":  [
+                       {
+                           "name":  "dst",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "transferFrom",
+        "inputs":  [
+                       {
+                           "name":  "src",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "dst",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "approve",
+        "inputs":  [
+                       {
+                           "name":  "spender",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "mint",
+        "inputs":  [
+                       {
+                           "name":  "to",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "burn",
+        "inputs":  [
+                       {
+                           "name":  "amount",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "set_owner",
+        "inputs":  [
+                       {
+                           "name":  "_new_owner",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "toggle_pause",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "name",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "string"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "symbol",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "string"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "decimals",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint8"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "totalSupply",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "balanceOf",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "allowance",
+        "inputs":  [
+                       {
+                           "name":  "arg0",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "arg1",
+                           "type":  "address"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "owner",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "address"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
+        "name":  "paused",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "constructor",
+        "inputs":  [
+                       {
+                           "name":  "_initial_owner",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "_initial_recipient",
+                           "type":  "address"
+                       },
+                       {
+                           "name":  "_initial_supply",
+                           "type":  "uint256"
+                       }
+                   ],
+        "outputs":  [
+
+                    ]
+    }
+]
