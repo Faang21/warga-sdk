@@ -1,24 +1,40 @@
 {
   "name": "@warganetwork/sdk",
-  "version": "1.0.0",
-  "description": "Official zero-dependency JavaScript/TypeScript client SDK and verified Vyper 0.4.3 contract ABIs for Warga Network Layer-1 (Chain ID 882026) and WargaPay Web3.",
+  "version": "1.1.0",
+  "description": "Browser-native, zero-dependency JS/TS client SDK (ESM + CJS) and verified Vyper 0.4.3 contract ABIs for Warga Network Layer-1 (Chain ID 882026) and WargaPay Web3.",
   "type": "module",
-  "main": "./src/index.js",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "browser": "./src/index.js",
+  "types": "./src/index.d.ts",
   "exports": {
     ".": {
       "types": "./src/index.d.ts",
-      "import": "./src/index.js"
-    }
+      "browser": "./src/index.js",
+      "import": "./src/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./abis": {
+      "import": "./src/abis/index.js"
+    },
+    "./tokenlist": "./tokenlist/warga.tokenlist.json"
   },
-  "types": "./src/index.d.ts",
   "files": [
     "src/",
+    "dist/",
     "assets/",
+    "tokenlist/",
+    "openapi/",
+    "examples/",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/sdk.test.js"
+    "build": "node scripts/build-cjs.mjs",
+    "test": "node --test test/sdk.test.js",
+    "test:live": "WARGA_LIVE_TEST=1 node --test test/sdk.test.js"
   },
   "keywords": [
     "warga-network",
@@ -29,6 +45,7 @@
     "arbitrum",
     "web3",
     "sdk",
+    "browser",
     "umkm",
     "indonesia"
   ],

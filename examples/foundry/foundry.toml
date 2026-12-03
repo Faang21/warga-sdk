@@ -1,0 +1,10 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+evm_version = "cancun"
+
+[rpc_endpoints]
+warga_mainnet = "https://warganetwork.org/rpc"
+warga_testnet = "https://warganetwork.org/rpc/testnet"
+arbitrum_one = "https://arb1.arbitrum.io/rpc"

@@ -19,6 +19,8 @@ export interface WargaChainConfig {
   readonly testnet?: boolean;
 }
 
+export type AbiEntry = Readonly<Record<string, unknown>>;
+
 export declare const WARGA_MAINNET: WargaChainConfig;
 export declare const WARGA_TESTNET: WargaChainConfig;
 
@@ -34,7 +36,24 @@ export declare const CONTRACTS: Readonly<{
   WargaSwapV3Pool: string;
 }>;
 
-export declare const ABIS: Readonly<Record<keyof typeof CONTRACTS, ReadonlyArray<Record<string, unknown>>>>;
+export declare const WargaCoinAbi: readonly AbiEntry[];
+export declare const WrgVaultAbi: readonly AbiEntry[];
+export declare const MerchantEscrowAbi: readonly AbiEntry[];
+export declare const ValidatorRegistryAbi: readonly AbiEntry[];
+export declare const MerchantKYCBadgeNFTAbi: readonly AbiEntry[];
+export declare const IDRTokenAbi: readonly AbiEntry[];
+export declare const USDTTokenAbi: readonly AbiEntry[];
+export declare const JPYTokenAbi: readonly AbiEntry[];
+export declare const WargaSwapV3PoolAbi: readonly AbiEntry[];
+
+export declare const ABIS: Readonly<Record<keyof typeof CONTRACTS, readonly AbiEntry[]>>;
+
+export declare class WargaRpcError extends Error {
+  code: number | string | null;
+  method: string | null;
+  status: number | null;
+  constructor(message: string, opts?: { code?: number | string | null; method?: string | null; status?: number | null });
+}
 
 export interface WargaClientOptions {
   rpcUrl?: string;

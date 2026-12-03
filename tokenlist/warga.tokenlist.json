@@ -1,0 +1,55 @@
+{
+  "name": "Warga Network Official Token List",
+  "timestamp": "2026-12-03T07:00:00.000Z",
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "logoURI": "https://warganetwork.org/wrg-256.png",
+  "keywords": [
+    "warga-network",
+    "umkm",
+    "indonesia",
+    "vyper",
+    "l1"
+  ],
+  "tokens": [
+    {
+      "chainId": 882026,
+      "address": "0x71c7656ec7ab88b098defb751b7401b5f6d8976f",
+      "name": "Warga Coin",
+      "symbol": "WRG",
+      "decimals": 18,
+      "logoURI": "https://warganetwork.org/wrg-256.png",
+      "tags": ["native-wrapper", "fixed-genesis-supply"]
+    },
+    {
+      "chainId": 882026,
+      "address": "0x4044b274536c7e4d371cfe47f9c3dd4d7811b26c",
+      "name": "Warga Rupiah",
+      "symbol": "IDR",
+      "decimals": 18,
+      "logoURI": "https://warganetwork.org/wrg-256.png",
+      "tags": ["custodial-settlement"]
+    },
+    {
+      "chainId": 882026,
+      "address": "0x99ed79a6435be307d025d61831c8688b2a7ff7cb",
+      "name": "Warga USD Settlement",
+      "symbol": "USDT",
+      "decimals": 18,
+      "logoURI": "https://warganetwork.org/wrg-256.png",
+      "tags": ["custodial-settlement"]
+    },
+    {
+      "chainId": 882026,
+      "address": "0xbae92c718537c5e4eb8b230bc060af4a43450536",
+      "name": "Warga Yen Settlement",
+      "symbol": "JPY",
+      "decimals": 18,
+      "logoURI": "https://warganetwork.org/wrg-256.png",
+      "tags": ["custodial-settlement"]
+    }
+  ]
+}

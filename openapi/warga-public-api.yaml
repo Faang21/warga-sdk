@@ -1,0 +1,192 @@
+openapi: 3.0.3
+info:
+  title: Warga Network Layer-1 Public API & JSON-RPC Specification
+  version: 1.0.0
+  description: >
+    Verified public endpoints for Warga Network Layer-1 (Chain ID 882026),
+    WargaScan Explorer, and Anti-Scam / Hash-Based Quantum Commitment telemetry.
+    Import this file directly into Postman, Insomnia, or Swagger UI.
+  contact:
+    name: PT UMKM RUMAHAN DIGITAL
+    url: https://warganetwork.org/developer
+  license:
+    name: MIT
+    url: https://github.com/Faang21/warga-sdk/blob/main/LICENSE
+
+servers:
+  - url: https://warganetwork.org
+    description: Warga Network Production Gateway (Chain ID 882026)
+
+paths:
+  /rpc:
+    post:
+      summary: EVM JSON-RPC 2.0 Endpoint (Chain ID 882026)
+      operationId: jsonRpcCall
+      tags: [JSON-RPC]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [jsonrpc, id, method]
+              properties:
+                jsonrpc:
+                  type: string
+                  example: "2.0"
+                id:
+                  type: integer
+                  example: 1
+                method:
+                  type: string
+                  enum:
+                    - eth_chainId
+                    - eth_blockNumber
+                    - eth_gasPrice
+                    - eth_getBalance
+                    - eth_getTransactionCount
+                    - eth_call
+                    - eth_estimateGas
+                    - eth_sendRawTransaction
+                  example: eth_blockNumber
+                params:
+                  type: array
+                  items: {}
+                  example: []
+      responses:
+        "200":
+          description: JSON-RPC 2.0 result or error object
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  jsonrpc:
+                    type: string
+                    example: "2.0"
+                  id:
+                    type: integer
+                  result:
+                    nullable: true
+                  error:
+                    type: object
+                    nullable: true
+
+  /api/warganetwork/explorer/overview:
+    get:
+      summary: Live Explorer Overview (Latest Blocks, Stats & Transactions)
+      operationId: getExplorerOverview
+      tags: [Explorer]
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+      responses:
+        "200":
+          description: Explorer summary payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+
+  /api/warganetwork/explorer/lookup:
+    get:
+      summary: Lookup Wallet Address, Transaction Hash, or Block Number
+      operationId: explorerLookup
+      tags: [Explorer]
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: 0x address, 0x tx hash, or numeric block height
+          schema:
+            type: string
+            example: "0x2cba461c86d314195b5d8e99c93d551fd4f74435"
+      responses:
+        "200":
+          description: Lookup result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+
+  /api/pqc/status:
+    get:
+      summary: Backend Hash-Based Quantum Commitment & Vault Status
+      operationId: getPqcStatus
+      tags: [Security]
+      responses:
+        "200":
+          description: Security telemetry status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  quantum_active:
+                    type: boolean
+                  scheme:
+                    type: string
+                  components:
+                    type: object
+
+  /api/pqc/scan-tx:
+    post:
+      summary: Anti-Scam & Drainer Heuristic Transaction Scanner
+      operationId: scanTransaction
+      tags: [Security]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                to:
+                  type: string
+                  example: "0x71c7656ec7ab88b098defb751b7401b5f6d8976f"
+                data:
+                  type: string
+                  description: Hex-encoded calldata to inspect for unlimited approve or setApprovalForAll drainers
+                  example: "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      responses:
+        "200":
+          description: Risk analysis response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  analysis:
+                    type: object
+                    properties:
+                      isSafe:
+                        type: boolean
+                      riskLevel:
+                        type: string
+                        enum: [LOW, MEDIUM, HIGH, CRITICAL]
+                      drainerDetected:
+                        type: boolean
+                      reasons:
+                        type: array
+                        items:
+                          type: string

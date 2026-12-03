@@ -1,16 +1,31 @@
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import {
+  ABIS,
+  WargaCoinAbi,
+  WrgVaultAbi,
+  MerchantEscrowAbi,
+  ValidatorRegistryAbi,
+  MerchantKYCBadgeNFTAbi,
+  IDRTokenAbi,
+  USDTTokenAbi,
+  JPYTokenAbi,
+  WargaSwapV3PoolAbi,
+} from "./abis/index.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ABI_DIR = path.join(__dirname, "abis");
-
-function loadAbi(filename) {
-  return JSON.parse(fs.readFileSync(path.join(ABI_DIR, filename), "utf8"));
-}
+export {
+  ABIS,
+  WargaCoinAbi,
+  WrgVaultAbi,
+  MerchantEscrowAbi,
+  ValidatorRegistryAbi,
+  MerchantKYCBadgeNFTAbi,
+  IDRTokenAbi,
+  USDTTokenAbi,
+  JPYTokenAbi,
+  WargaSwapV3PoolAbi,
+};
 
 /**
- * Warga Network Layer-1 Mainnet configuration (compatible with ethers v6 & viem).
+ * Warga Network Layer-1 Mainnet configuration (compatible with browsers, ethers v6, & viem).
  */
 export const WARGA_MAINNET = Object.freeze({
   id: 882026,
@@ -80,19 +95,17 @@ export const CONTRACTS = Object.freeze({
 });
 
 /**
- * Official compiled Vyper 0.4.3 ABIs for all 9 Warga Network smart contracts.
+ * Structured error thrown by WargaClient on RPC / HTTP / timeout failures.
  */
-export const ABIS = Object.freeze({
-  WargaCoin: loadAbi("WargaCoin.abi.json"),
-  WrgVault: loadAbi("WrgVault.abi.json"),
-  MerchantEscrow: loadAbi("MerchantEscrow.abi.json"),
-  ValidatorRegistry: loadAbi("ValidatorRegistry.abi.json"),
-  MerchantKYCBadgeNFT: loadAbi("MerchantKYCBadgeNFT.abi.json"),
-  IDRToken: loadAbi("IDRToken.abi.json"),
-  USDTToken: loadAbi("USDTToken.abi.json"),
-  JPYToken: loadAbi("JPYToken.abi.json"),
-  WargaSwapV3Pool: loadAbi("WargaSwapV3Pool.abi.json"),
-});
+export class WargaRpcError extends Error {
+  constructor(message, { code = null, method = null, status = null } = {}) {
+    super(message);
+    this.name = "WargaRpcError";
+    this.code = code;
+    this.method = method;
+    this.status = status;
+  }
+}
 
 const WEI_PER_WRG = 10n ** 18n;
 
@@ -135,7 +148,8 @@ export function isValidAddress(address) {
 }
 
 /**
- * Zero-dependency JSON-RPC & Explorer REST client for Warga Network Layer-1.
+ * Pure zero-dependency JSON-RPC & Explorer REST client for Warga Network Layer-1.
+ * Browser-native (zero Node.js built-ins), works in Chrome/Safari/Firefox, Edge Workers, Deno, Bun, and Node >= 18.
  */
 export class WargaClient {
   constructor(options = {}) {
@@ -146,7 +160,7 @@ export class WargaClient {
     this.fetchImpl = options.fetch || globalThis.fetch;
     this._rpcId = 1;
     if (typeof this.fetchImpl !== "function") {
-      throw new Error("Fetch API is unavailable. Use Node.js >= 18 or pass options.fetch.");
+      throw new Error("Fetch API is unavailable. Use a modern browser, Node.js >= 18, or pass options.fetch.");
     }
   }
 
@@ -166,15 +180,22 @@ export class WargaClient {
         signal: controller.signal,
       });
       if (!res.ok) {
-        throw new Error(`RPC HTTP ${res.status} on ${method}`);
+        throw new WargaRpcError(`RPC HTTP ${res.status} on ${method}`, { status: res.status, method });
       }
       const data = await res.json();
       if (data.error) {
-        const err = new Error(data.error.message || `RPC error ${data.error.code}`);
-        err.code = data.error.code;
-        throw err;
+        throw new WargaRpcError(data.error.message || `RPC error ${data.error.code}`, {
+          code: data.error.code,
+          method,
+        });
       }
       return data.result;
+    } catch (err) {
+      if (err instanceof WargaRpcError) throw err;
+      if (err && err.name === "AbortError") {
+        throw new WargaRpcError(`RPC timeout after ${this.timeoutMs}ms on ${method}`, { code: "ETIMEDOUT", method });
+      }
+      throw new WargaRpcError(err?.message || `RPC network error on ${method}`, { method });
     } finally {
       clearTimeout(timer);
     }
@@ -213,7 +234,7 @@ export class WargaClient {
       `${this.apiBaseUrl}/api/warganetwork/explorer/lookup?q=${encodeURIComponent(query)}`
     );
     if (!res.ok) {
-      throw new Error(`Explorer lookup HTTP ${res.status}`);
+      throw new WargaRpcError(`Explorer lookup HTTP ${res.status}`, { status: res.status });
     }
     return res.json();
   }
@@ -221,7 +242,7 @@ export class WargaClient {
   async getPqcStatus() {
     const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/status`);
     if (!res.ok) {
-      throw new Error(`PQC status HTTP ${res.status}`);
+      throw new WargaRpcError(`PQC status HTTP ${res.status}`, { status: res.status });
     }
     return res.json();
   }
@@ -233,7 +254,7 @@ export class WargaClient {
       body: JSON.stringify(txPayload || {}),
     });
     if (!res.ok) {
-      throw new Error(`Tx scan HTTP ${res.status}`);
+      throw new WargaRpcError(`Tx scan HTTP ${res.status}`, { status: res.status });
     }
     return res.json();
   }
@@ -245,6 +266,7 @@ export default {
   CONTRACTS,
   ABIS,
   WargaClient,
+  WargaRpcError,
   formatWrg,
   parseWrg,
   isValidAddress,

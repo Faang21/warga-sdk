@@ -6,9 +6,9 @@
 
 [![Warga SDK CI](https://github.com/Faang21/warga-sdk/actions/workflows/sdk-ci.yml/badge.svg)](https://github.com/Faang21/warga-sdk/actions/workflows/sdk-ci.yml)
 
-Zero-dependency JavaScript / TypeScript client SDK and verified **Vyper `0.4.3`** contract ABIs for **Warga Network Layer-1** (`Chain ID: 882026`, RPC: `https://warganetwork.org/rpc`) and **UMKM Rumahan Digital**.
+**Browser-native**, zero-dependency JavaScript / TypeScript client SDK (**dual ESM + CommonJS**, tree-shakeable inlined ABIs — **zero `node:fs` / `node:path` imports**) and verified **Vyper `0.4.3`** contract ABIs for **Warga Network Layer-1** (`Chain ID: 882026`, RPC: `https://warganetwork.org/rpc`) and **UMKM Rumahan Digital**.
 
-Works natively with plain Node.js (`>= 18`), modern browsers, **`ethers` v6**, and **`viem`**.
+Works natively in **modern browsers**, **Cloudflare Workers / Edge runtimes**, **Deno**, **Bun**, **Node.js `>= 18`**, **`ethers` v6**, and **`viem`**.
 
 ## Installation
 
@@ -18,66 +18,104 @@ Install directly from GitHub:
 npm install github:Faang21/warga-sdk
 ```
 
-Or once published to npm:
-
-```bash
-npm install @warganetwork/sdk
-```
-
-## Quick Start (Zero-Dependency `WargaClient`)
+Both ESM (`import`) and CommonJS (`require`) work out of the box:
 
 ```js
-import { WargaClient, CONTRACTS, ABIS, WARGA_MAINNET } from "@warganetwork/sdk";
+// ESM / Modern Browser / TypeScript
+import { WargaClient, CONTRACTS, ABIS, WargaRpcError } from "@warganetwork/sdk";
 
-const client = new WargaClient();
-
-console.log("Chain ID:", await client.getChainId()); // 882026
-console.log("Latest Block:", await client.getBlockNumber());
-
-const balance = await client.getBalance("0x2cba461c86d314195b5d8e99c93d551fd4f74435");
-console.log("WRG Balance:", balance.wrg);
-
-// Anti-drainer heuristic scan before signing
-const scan = await client.scanTransaction({
-  to: CONTRACTS.WargaCoin,
-  data: "0x095ea7b3...",
-});
-console.log("Tx Risk Level:", scan);
+// CommonJS (Node.js)
+const { WargaClient, CONTRACTS, ABIS } = require("@warganetwork/sdk");
 ```
 
-## Using with `ethers` v6
+## Quick Start & Structured Error Handling
+
+```js
+import { WargaClient, CONTRACTS, WargaRpcError } from "@warganetwork/sdk";
+
+const client = new WargaClient({ timeoutMs: 8000 });
+
+try {
+  console.log("Chain ID:", await client.getChainId()); // 882026
+  console.log("Latest Block:", await client.getBlockNumber());
+
+  const balance = await client.getBalance("0x2cba461c86d314195b5d8e99c93d551fd4f74435");
+  console.log("WRG Balance:", balance.wrg);
+
+  // Anti-drainer heuristic scan before signing
+  const scan = await client.scanTransaction({
+    to: CONTRACTS.WargaCoin,
+    data: "0x095ea7b3...",
+  });
+  console.log("Tx Risk Analysis:", scan.analysis);
+} catch (err) {
+  if (err instanceof WargaRpcError) {
+    console.error(`RPC Error [${err.code ?? err.status}] on ${err.method}:`, err.message);
+  } else {
+    throw err;
+  }
+}
+```
+
+## Real-World Integration Examples
+
+### 1. Lock & Release `MerchantEscrow.vy` (`ethers` v6)
 
 ```js
 import { ethers } from "ethers";
-import { WARGA_MAINNET, CONTRACTS, ABIS } from "@warganetwork/sdk";
+import { WARGA_MAINNET, CONTRACTS, ABIS, parseWrg } from "@warganetwork/sdk";
 
-const provider = new ethers.JsonRpcProvider(WARGA_MAINNET.rpcUrls.default.http[0], {
-  name: WARGA_MAINNET.name,
-  chainId: WARGA_MAINNET.id,
-});
+const provider = new ethers.JsonRpcProvider(WARGA_MAINNET.rpcUrls.default.http[0], WARGA_MAINNET.id);
+const buyer = new ethers.Wallet(process.env.BUYER_PRIVATE_KEY, provider);
+const idr = new ethers.Contract(CONTRACTS.IDRToken, ABIS.IDRToken, buyer);
+const escrow = new ethers.Contract(CONTRACTS.MerchantEscrow, ABIS.MerchantEscrow, buyer);
 
-const wrg = new ethers.Contract(CONTRACTS.WargaCoin, ABIS.WargaCoin, provider);
-const totalSupply = await wrg.totalSupply();
-console.log("Fixed Genesis Supply:", ethers.formatEther(totalSupply), "WRG");
+const orderId = ethers.id("ORD-UMKM-2026-001");
+const amount = parseWrg("50000"); // 50,000 IDR (18 decimals)
+
+await (await idr.approve(CONTRACTS.MerchantEscrow, amount)).wait(1);
+await (await escrow.lock_order(orderId, merchantAddress, amount)).wait(1);
+// Full end-to-end lock & operator release script: examples/escrow/lock-and-release.js
 ```
 
-## Using with `viem`
+### 2. Quote & Swap on `WargaSwapV3Pool.vy` (Constant Product $x \cdot y = k$ + Slippage Guard)
+
+```js
+import { ethers } from "ethers";
+import { WARGA_MAINNET, CONTRACTS, ABIS, parseWrg } from "@warganetwork/sdk";
+
+const pool = new ethers.Contract(CONTRACTS.WargaSwapV3Pool, ABIS.WargaSwapV3Pool, signer);
+const amountIn = parseWrg("100");
+const quotedOut = await pool.get_amount_out(CONTRACTS.WargaCoin, amountIn);
+const minOut = (quotedOut * 9950n) / 10000n; // 0.50% slippage guard
+
+await (await pool.swap(CONTRACTS.WargaCoin, amountIn, minOut, signer.address)).wait(1);
+// Full swap script: examples/swap/quote-and-swap.js
+```
+
+### 3. Verify ERC-5192 Soulbound `MerchantKYCBadgeNFT.vy` (`viem`)
 
 ```js
 import { createPublicClient, http } from "viem";
-import { WARGA_MAINNET, CONTRACTS, ABIS } from "@warganetwork/sdk";
+import { WARGA_MAINNET, CONTRACTS, MerchantKYCBadgeNFTAbi } from "@warganetwork/sdk";
 
-const publicClient = createPublicClient({
-  chain: WARGA_MAINNET,
-  transport: http(),
-});
+const publicClient = createPublicClient({ chain: WARGA_MAINNET, transport: http() });
 
-const locked = await publicClient.readContract({
-  address: CONTRACTS.MerchantKYCBadgeNFT,
-  abi: ABIS.MerchantKYCBadgeNFT,
-  functionName: "supportsInterface",
-  args: ["0xb45a3c0e"], // ERC-5192 Soulbound
-});
+const [isErc5192, isLocked] = await Promise.all([
+  publicClient.readContract({
+    address: CONTRACTS.MerchantKYCBadgeNFT,
+    abi: MerchantKYCBadgeNFTAbi,
+    functionName: "supportsInterface",
+    args: ["0xb45a3c0e"],
+  }),
+  publicClient.readContract({
+    address: CONTRACTS.MerchantKYCBadgeNFT,
+    abi: MerchantKYCBadgeNFTAbi,
+    functionName: "locked",
+    args: [1n],
+  }),
+]);
+// Full verify & minter script: examples/kyc-badge/check-and-mint-badge.js
 ```
 
 ## Verified Contract Addresses (`Chain ID 882026`)
@@ -94,16 +132,30 @@ const locked = await publicClient.readContract({
 | `USDTToken` | `0x99ed79a6435be307d025d61831c8688b2a7ff7cb` | [USDTToken.vy](https://github.com/Faang21/warga-contracts/blob/main/USDTToken.vy) |
 | `JPYToken` | `0xbae92c718537c5e4eb8b230bc060af4a43450536` | [JPYToken.vy](https://github.com/Faang21/warga-contracts/blob/main/JPYToken.vy) |
 
-## Run Tests
+## Developer Resources Included
+
+- **Uniswap-Standard TokenList:** [`tokenlist/warga.tokenlist.json`](tokenlist/warga.tokenlist.json) (`WRG`, `IDR`, `USDT`, `JPY` — `Chain ID 882026`, `18` decimals)
+- **OpenAPI 3.0.3 Public API Spec (Postman / Swagger ready):** [`openapi/warga-public-api.yaml`](openapi/warga-public-api.yaml)
+- **Examples:** [`examples/escrow/`](examples/escrow/lock-and-release.js), [`examples/swap/`](examples/swap/quote-and-swap.js), [`examples/kyc-badge/`](examples/kyc-badge/check-and-mint-badge.js), [`examples/hardhat/`](examples/hardhat/hardhat.config.js), [`examples/foundry/`](examples/foundry/foundry.toml), [`examples/merchant-webhook/`](examples/merchant-webhook/verify-webhook.js)
+- **Version History:** [`CHANGELOG.md`](CHANGELOG.md)
+
+## Build & Run Tests
 
 ```bash
+# Rebuild CommonJS bundle (dist/index.cjs)
+npm run build
+
+# Run offline unit, browser-purity, ESM/CJS parity, TokenList & OpenAPI tests
 npm test
+
+# Run full suite INCLUDING live RPC integration test against https://warganetwork.org/rpc
+npm run test:live
 ```
 
 ## Security & Audit
 
 - Smart Contract Suite & Titanoboa 10k Invariant CI: https://github.com/Faang21/warga-contracts
-- Security Audit Report: https://github.com/Faang21/warga-contracts/blob/main/SECURITY_AUDIT.md
+- Sanitized Security Audit Report: https://github.com/Faang21/warga-contracts/blob/main/SECURITY_AUDIT.md
 - Developer Portal: https://warganetwork.org/developer
 
 ## License
