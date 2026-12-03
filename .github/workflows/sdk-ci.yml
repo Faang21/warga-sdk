@@ -9,7 +9,7 @@ on:
 
 jobs:
   test-sdk:
-    name: Node ${{ matrix.node-version }} SDK & ABI Verification
+    name: Node ${{ matrix.node-version }} Build, Browser-Purity, CJS/ESM & Live RPC Tests
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -24,5 +24,8 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: Run SDK Unit & ABI Integrity Tests
-        run: npm test
+      - name: Build CommonJS Bundle & Verify Reproducibility
+        run: npm run build
+
+      - name: Run Full SDK Unit, Browser-Purity, ESM/CJS & Live RPC Integration Tests
+        run: npm run test:live
