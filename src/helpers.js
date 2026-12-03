@@ -40,6 +40,10 @@ export class WargaEscrow {
     return this.contract.claim_expired_order(orderId);
   }
 
+  async resolveDispute(orderId, releaseToMerchant, resolutionNote) {
+    return this.contract.resolve_dispute(orderId, releaseToMerchant, resolutionNote);
+  }
+
   async getOrder(orderId) {
     return this.contract.orders(orderId);
   }

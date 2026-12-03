@@ -58,6 +58,7 @@ module.exports = {
   parseWrg,
   isValidAddress,
   computeQuantumAnchor,
+  scanTransactionLocal,
 };
 `;
 

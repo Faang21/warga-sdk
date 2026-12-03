@@ -32,7 +32,34 @@
         "type":  "event"
     },
     {
-        "name":  "EscrowReleased",
+        "name":  "EscrowReleasedByBuyer",
+        "inputs":  [
+                       {
+                           "name":  "order_id",
+                           "type":  "bytes32",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "buyer",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "merchant",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "EscrowRefundedByMerchant",
         "inputs":  [
                        {
                            "name":  "order_id",
@@ -45,21 +72,26 @@
                            "indexed":  true
                        },
                        {
+                           "name":  "buyer",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
                            "name":  "amount",
                            "type":  "uint256",
                            "indexed":  false
                        },
                        {
-                           "name":  "released_by",
-                           "type":  "address",
-                           "indexed":  true
+                           "name":  "reason",
+                           "type":  "string",
+                           "indexed":  false
                        }
                    ],
         "anonymous":  false,
         "type":  "event"
     },
     {
-        "name":  "EscrowRefunded",
+        "name":  "EscrowExpiredClaimed",
         "inputs":  [
                        {
                            "name":  "order_id",
@@ -74,16 +106,6 @@
                        {
                            "name":  "amount",
                            "type":  "uint256",
-                           "indexed":  false
-                       },
-                       {
-                           "name":  "refunded_by",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "reason",
-                           "type":  "string",
                            "indexed":  false
                        }
                    ],
@@ -104,7 +126,49 @@
                            "indexed":  true
                        },
                        {
+                           "name":  "disputed_at",
+                           "type":  "uint256",
+                           "indexed":  false
+                       },
+                       {
                            "name":  "reason",
+                           "type":  "string",
+                           "indexed":  false
+                       }
+                   ],
+        "anonymous":  false,
+        "type":  "event"
+    },
+    {
+        "name":  "DisputeResolvedByOperator",
+        "inputs":  [
+                       {
+                           "name":  "order_id",
+                           "type":  "bytes32",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "operator",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "recipient",
+                           "type":  "address",
+                           "indexed":  true
+                       },
+                       {
+                           "name":  "amount",
+                           "type":  "uint256",
+                           "indexed":  false
+                       },
+                       {
+                           "name":  "released_to_merchant",
+                           "type":  "bool",
+                           "indexed":  false
+                       },
+                       {
+                           "name":  "resolution_note",
                            "type":  "string",
                            "indexed":  false
                        }
@@ -203,27 +267,6 @@
     {
         "stateMutability":  "nonpayable",
         "type":  "function",
-        "name":  "open_dispute",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32"
-                       },
-                       {
-                           "name":  "reason",
-                           "type":  "string"
-                       }
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "bool"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
         "name":  "release_escrow",
         "inputs":  [
                        {
@@ -267,6 +310,52 @@
                        {
                            "name":  "order_id",
                            "type":  "bytes32"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "open_dispute",
+        "inputs":  [
+                       {
+                           "name":  "order_id",
+                           "type":  "bytes32"
+                       },
+                       {
+                           "name":  "reason",
+                           "type":  "string"
+                       }
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "bool"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "nonpayable",
+        "type":  "function",
+        "name":  "resolve_dispute",
+        "inputs":  [
+                       {
+                           "name":  "order_id",
+                           "type":  "bytes32"
+                       },
+                       {
+                           "name":  "release_to_merchant",
+                           "type":  "bool"
+                       },
+                       {
+                           "name":  "resolution_note",
+                           "type":  "string"
                        }
                    ],
         "outputs":  [
@@ -368,6 +457,20 @@
     {
         "stateMutability":  "view",
         "type":  "function",
+        "name":  "DISPUTE_TIMELOCK",
+        "inputs":  [
+
+                   ],
+        "outputs":  [
+                        {
+                            "name":  "",
+                            "type":  "uint256"
+                        }
+                    ]
+    },
+    {
+        "stateMutability":  "view",
+        "type":  "function",
         "name":  "orders",
         "inputs":  [
                        {
@@ -394,6 +497,10 @@
                                                },
                                                {
                                                    "name":  "expires_at",
+                                                   "type":  "uint256"
+                                               },
+                                               {
+                                                   "name":  "disputed_at",
                                                    "type":  "uint256"
                                                },
                                                {

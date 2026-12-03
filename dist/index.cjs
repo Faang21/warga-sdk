@@ -1,14 +1,14 @@
 "use strict";
-// Auto-generated CommonJS bundle for @warganetwork/sdk v1.3.0
+// Auto-generated CommonJS bundle for @warganetwork/sdk v1.4.0
 
-// Auto-generated pure-JS browser-compatible ABI bundle (Vyper 0.4.3+commit.bff19ea2 — Hardened v2)
+// Auto-generated pure-JS browser-compatible ABI bundle (Vyper 0.4.3+commit.bff19ea2 — v2.0.0-rc1)
 // Pure JavaScript ESM exports — works natively in browsers, Edge runtimes, and Node.js.
 
 const WargaCoinAbi = Object.freeze([{"name":"Transfer","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"receiver","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Approval","inputs":[{"name":"owner","type":"address","indexed":true},{"name":"spender","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"FeeBurned","inputs":[{"name":"burner","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"EmergencyPauseToggled","inputs":[{"name":"paused","type":"bool","indexed":false}],"anonymous":false,"type":"event"},{"name":"GovernanceProposed","inputs":[{"name":"currentGovernance","type":"address","indexed":true},{"name":"pendingGovernance","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"GovernanceUpdated","inputs":[{"name":"previousGovernance","type":"address","indexed":true},{"name":"newGovernance","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"stateMutability":"nonpayable","type":"function","name":"transfer","inputs":[{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"transferFrom","inputs":[{"name":"src","type":"address"},{"name":"dst","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"approve","inputs":[{"name":"spender","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"burn","inputs":[{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"propose_governance_multisig","inputs":[{"name":"_new_governance","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_governance_multisig","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"view","type":"function","name":"name","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"symbol","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"decimals","inputs":[],"outputs":[{"name":"","type":"uint8"}]},{"stateMutability":"view","type":"function","name":"totalSupply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"MAX_SUPPLY","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"POC_ECOSYSTEM_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"TREASURY_LP_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"VALIDATOR_STAKING_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"CORE_STRATEGIC_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"balanceOf","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"allowance","inputs":[{"name":"arg0","type":"address"},{"name":"arg1","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"governance_multisig","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_governance_multisig","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"total_burned","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_poc_ecosystem_vault","type":"address"},{"name":"_treasury_lp_vault","type":"address"},{"name":"_validator_treasury","type":"address"},{"name":"_core_strategic_vault","type":"address"},{"name":"_governance_multisig","type":"address"}],"outputs":[]}]);
 
 const WrgVaultAbi = Object.freeze([{"name":"Deposit","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"token","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"ProposalCreated","inputs":[{"name":"proposal_id","type":"uint256","indexed":true},{"name":"target","type":"address","indexed":true},{"name":"token","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false},{"name":"description","type":"string","indexed":false}],"anonymous":false,"type":"event"},{"name":"ProposalSigned","inputs":[{"name":"proposal_id","type":"uint256","indexed":true},{"name":"signer","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"ProposalExecuted","inputs":[{"name":"proposal_id","type":"uint256","indexed":true},{"name":"target","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"stateMutability":"payable","type":"fallback"},{"stateMutability":"nonpayable","type":"function","name":"propose_transfer","inputs":[{"name":"target","type":"address"},{"name":"token","type":"address"},{"name":"amount","type":"uint256"},{"name":"description","type":"string"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"confirm_proposal","inputs":[{"name":"proposal_id","type":"uint256"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"execute_proposal","inputs":[{"name":"proposal_id","type":"uint256"}],"outputs":[]},{"stateMutability":"view","type":"function","name":"is_signer","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"signers","inputs":[{"name":"arg0","type":"uint256"}],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"threshold","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"proposals","inputs":[{"name":"arg0","type":"uint256"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"target","type":"address"},{"name":"token","type":"address"},{"name":"amount","type":"uint256"},{"name":"description","type":"string"},{"name":"confirmations","type":"uint256"},{"name":"executed","type":"bool"}]}]},{"stateMutability":"view","type":"function","name":"proposal_signed","inputs":[{"name":"arg0","type":"uint256"},{"name":"arg1","type":"address"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"proposal_count","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_signers","type":"address[]"},{"name":"_threshold","type":"uint256"}],"outputs":[]}]);
 
-const MerchantEscrowAbi = Object.freeze([{"name":"EscrowLocked","inputs":[{"name":"order_id","type":"bytes32","indexed":true},{"name":"buyer","type":"address","indexed":true},{"name":"merchant","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false},{"name":"expires_at","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"EscrowReleased","inputs":[{"name":"order_id","type":"bytes32","indexed":true},{"name":"merchant","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false},{"name":"released_by","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"EscrowRefunded","inputs":[{"name":"order_id","type":"bytes32","indexed":true},{"name":"buyer","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false},{"name":"refunded_by","type":"address","indexed":true},{"name":"reason","type":"string","indexed":false}],"anonymous":false,"type":"event"},{"name":"EscrowDisputed","inputs":[{"name":"order_id","type":"bytes32","indexed":true},{"name":"opened_by","type":"address","indexed":true},{"name":"reason","type":"string","indexed":false}],"anonymous":false,"type":"event"},{"name":"OperatorProposed","inputs":[{"name":"current_operator","type":"address","indexed":true},{"name":"pending_operator","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"OperatorTransferred","inputs":[{"name":"previous_operator","type":"address","indexed":true},{"name":"new_operator","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"stateMutability":"nonpayable","type":"function","name":"lock_order","inputs":[{"name":"order_id","type":"bytes32"},{"name":"merchant","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"lock_order_with_timeout","inputs":[{"name":"order_id","type":"bytes32"},{"name":"merchant","type":"address"},{"name":"amount","type":"uint256"},{"name":"timeout_sec","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"open_dispute","inputs":[{"name":"order_id","type":"bytes32"},{"name":"reason","type":"string"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"release_escrow","inputs":[{"name":"order_id","type":"bytes32"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"refund_escrow","inputs":[{"name":"order_id","type":"bytes32"},{"name":"reason","type":"string"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"claim_expired_order","inputs":[{"name":"order_id","type":"bytes32"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"propose_operator","inputs":[{"name":"new_operator","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_operator","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"recover_stray_token","inputs":[{"name":"token","type":"address"},{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[]},{"stateMutability":"view","type":"function","name":"MIN_TIMEOUT","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"DEFAULT_TIMEOUT","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"MAX_TIMEOUT","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"orders","inputs":[{"name":"arg0","type":"bytes32"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"buyer","type":"address"},{"name":"merchant","type":"address"},{"name":"amount","type":"uint256"},{"name":"expires_at","type":"uint256"},{"name":"is_active","type":"bool"},{"name":"is_settled","type":"bool"},{"name":"is_disputed","type":"bool"}]}]},{"stateMutability":"view","type":"function","name":"settlement_token","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"operator","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_operator","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_token","type":"address"},{"name":"_operator","type":"address"}],"outputs":[]}]);
+const MerchantEscrowAbi = Object.freeze([{"name":"EscrowLocked","inputs":[{"name":"order_id","type":"bytes32","indexed":true},{"name":"buyer","type":"address","indexed":true},{"name":"merchant","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false},{"name":"expires_at","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"EscrowReleasedByBuyer","inputs":[{"name":"order_id","type":"bytes32","indexed":true},{"name":"buyer","type":"address","indexed":true},{"name":"merchant","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"EscrowRefundedByMerchant","inputs":[{"name":"order_id","type":"bytes32","indexed":true},{"name":"merchant","type":"address","indexed":true},{"name":"buyer","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false},{"name":"reason","type":"string","indexed":false}],"anonymous":false,"type":"event"},{"name":"EscrowExpiredClaimed","inputs":[{"name":"order_id","type":"bytes32","indexed":true},{"name":"buyer","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"EscrowDisputed","inputs":[{"name":"order_id","type":"bytes32","indexed":true},{"name":"opened_by","type":"address","indexed":true},{"name":"disputed_at","type":"uint256","indexed":false},{"name":"reason","type":"string","indexed":false}],"anonymous":false,"type":"event"},{"name":"DisputeResolvedByOperator","inputs":[{"name":"order_id","type":"bytes32","indexed":true},{"name":"operator","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false},{"name":"released_to_merchant","type":"bool","indexed":false},{"name":"resolution_note","type":"string","indexed":false}],"anonymous":false,"type":"event"},{"name":"OperatorProposed","inputs":[{"name":"current_operator","type":"address","indexed":true},{"name":"pending_operator","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"OperatorTransferred","inputs":[{"name":"previous_operator","type":"address","indexed":true},{"name":"new_operator","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"stateMutability":"nonpayable","type":"function","name":"lock_order","inputs":[{"name":"order_id","type":"bytes32"},{"name":"merchant","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"lock_order_with_timeout","inputs":[{"name":"order_id","type":"bytes32"},{"name":"merchant","type":"address"},{"name":"amount","type":"uint256"},{"name":"timeout_sec","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"release_escrow","inputs":[{"name":"order_id","type":"bytes32"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"refund_escrow","inputs":[{"name":"order_id","type":"bytes32"},{"name":"reason","type":"string"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"claim_expired_order","inputs":[{"name":"order_id","type":"bytes32"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"open_dispute","inputs":[{"name":"order_id","type":"bytes32"},{"name":"reason","type":"string"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"resolve_dispute","inputs":[{"name":"order_id","type":"bytes32"},{"name":"release_to_merchant","type":"bool"},{"name":"resolution_note","type":"string"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"propose_operator","inputs":[{"name":"new_operator","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_operator","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"recover_stray_token","inputs":[{"name":"token","type":"address"},{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[]},{"stateMutability":"view","type":"function","name":"MIN_TIMEOUT","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"DEFAULT_TIMEOUT","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"MAX_TIMEOUT","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"DISPUTE_TIMELOCK","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"orders","inputs":[{"name":"arg0","type":"bytes32"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"buyer","type":"address"},{"name":"merchant","type":"address"},{"name":"amount","type":"uint256"},{"name":"expires_at","type":"uint256"},{"name":"disputed_at","type":"uint256"},{"name":"is_active","type":"bool"},{"name":"is_settled","type":"bool"},{"name":"is_disputed","type":"bool"}]}]},{"stateMutability":"view","type":"function","name":"settlement_token","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"operator","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_operator","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_token","type":"address"},{"name":"_operator","type":"address"}],"outputs":[]}]);
 
 const ValidatorRegistryAbi = Object.freeze([{"name":"ValidatorRegistered","inputs":[{"name":"val_id","type":"bytes32","indexed":true},{"name":"node_pubkey","type":"address","indexed":true},{"name":"voting_signer","type":"address","indexed":false},{"name":"treasury_authority","type":"address","indexed":false},{"name":"tier","type":"string","indexed":false},{"name":"stake_weight","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"ValidatorSlashed","inputs":[{"name":"val_id","type":"bytes32","indexed":true},{"name":"slasher","type":"address","indexed":true},{"name":"penalty_weight","type":"uint256","indexed":false},{"name":"reason","type":"string","indexed":false}],"anonymous":false,"type":"event"},{"stateMutability":"nonpayable","type":"function","name":"register_validator","inputs":[{"name":"val_id","type":"bytes32"},{"name":"node_pubkey","type":"address"},{"name":"voting_signer","type":"address"},{"name":"treasury_authority","type":"address"},{"name":"tier","type":"string"},{"name":"region","type":"string"},{"name":"stake_weight","type":"uint256"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"slash_validator","inputs":[{"name":"val_id","type":"bytes32"},{"name":"penalty","type":"uint256"},{"name":"reason","type":"string"}],"outputs":[]},{"stateMutability":"view","type":"function","name":"validators","inputs":[{"name":"arg0","type":"bytes32"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"node_pubkey","type":"address"},{"name":"voting_signer","type":"address"},{"name":"treasury_authority","type":"address"},{"name":"tier","type":"string"},{"name":"region","type":"string"},{"name":"stake_weight","type":"uint256"},{"name":"slashing_count","type":"uint256"},{"name":"is_active","type":"bool"},{"name":"is_jailed","type":"bool"}]}]},{"stateMutability":"view","type":"function","name":"validator_keys","inputs":[{"name":"arg0","type":"uint256"}],"outputs":[{"name":"","type":"bytes32"}]},{"stateMutability":"view","type":"function","name":"total_active_weight","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"governance","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_governance","type":"address"}],"outputs":[]}]);
 
@@ -20,7 +20,7 @@ const USDTTokenAbi = Object.freeze([{"name":"Transfer","inputs":[{"name":"sender
 
 const JPYTokenAbi = Object.freeze([{"name":"Transfer","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"receiver","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Approval","inputs":[{"name":"owner","type":"address","indexed":true},{"name":"spender","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"MintApproved","inputs":[{"name":"caller","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"BurnApproved","inputs":[{"name":"burner","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"DailyMintLimitUpdated","inputs":[{"name":"previousLimit","type":"uint256","indexed":false},{"name":"newLimit","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"CustodianProposed","inputs":[{"name":"currentCustodian","type":"address","indexed":true},{"name":"pendingCustodian","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"CustodianUpdated","inputs":[{"name":"previousCustodian","type":"address","indexed":true},{"name":"newCustodian","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"EmergencyPauseToggled","inputs":[{"name":"paused","type":"bool","indexed":false}],"anonymous":false,"type":"event"},{"stateMutability":"nonpayable","type":"function","name":"transfer","inputs":[{"name":"dst","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"transferFrom","inputs":[{"name":"src","type":"address"},{"name":"dst","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"approve","inputs":[{"name":"spender","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"mint","inputs":[{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"burn","inputs":[{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"set_daily_mint_limit","inputs":[{"name":"new_limit","type":"uint256"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"propose_owner","inputs":[{"name":"_new_owner","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_owner","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"view","type":"function","name":"DAY_SECONDS","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"DEFAULT_DAILY_MINT_LIMIT","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"name","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"symbol","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"decimals","inputs":[],"outputs":[{"name":"","type":"uint8"}]},{"stateMutability":"view","type":"function","name":"totalSupply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"balanceOf","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"allowance","inputs":[{"name":"arg0","type":"address"},{"name":"arg1","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"daily_mint_limit","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"mint_window_start","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"minted_in_window","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_initial_owner","type":"address"},{"name":"_initial_recipient","type":"address"},{"name":"_initial_supply","type":"uint256"}],"outputs":[]}]);
 
-const WargaSwapV3PoolAbi = Object.freeze([{"name":"LiquidityAdded","inputs":[{"name":"provider","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount0","type":"uint256","indexed":false},{"name":"amount1","type":"uint256","indexed":false},{"name":"liquidity","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"LiquidityRemoved","inputs":[{"name":"provider","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount0","type":"uint256","indexed":false},{"name":"amount1","type":"uint256","indexed":false},{"name":"liquidity","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Swap","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"tokenIn","type":"address","indexed":true},{"name":"amountIn","type":"uint256","indexed":false},{"name":"amountOut","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Sync","inputs":[{"name":"reserve0","type":"uint256","indexed":false},{"name":"reserve1","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"PoolPauseToggled","inputs":[{"name":"paused","type":"bool","indexed":false}],"anonymous":false,"type":"event"},{"name":"OwnerProposed","inputs":[{"name":"currentOwner","type":"address","indexed":true},{"name":"pendingOwner","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"OwnerTransferred","inputs":[{"name":"previousOwner","type":"address","indexed":true},{"name":"newOwner","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"stateMutability":"view","type":"function","name":"get_reserves","inputs":[],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"get_amount_out","inputs":[{"name":"token_in","type":"address"},{"name":"amount_in","type":"uint256"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"add_liquidity","inputs":[{"name":"amount0_desired","type":"uint256"},{"name":"amount1_desired","type":"uint256"},{"name":"amount0_min","type":"uint256"},{"name":"amount1_min","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"remove_liquidity","inputs":[{"name":"liquidity","type":"uint256"},{"name":"amount0_min","type":"uint256"},{"name":"amount1_min","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"swap","inputs":[{"name":"token_in","type":"address"},{"name":"amount_in","type":"uint256"},{"name":"min_amount_out","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"propose_owner","inputs":[{"name":"new_owner","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_owner","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"recover_stray_token","inputs":[{"name":"token","type":"address"},{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[]},{"stateMutability":"view","type":"function","name":"FEE_BPS","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"BPS_DENOM","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"MINIMUM_LIQUIDITY","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"token0","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"token1","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"reserve0","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"reserve1","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"total_supply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"lp_balance","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_token0","type":"address"},{"name":"_token1","type":"address"}],"outputs":[]}]);
+const WargaSwapV3PoolAbi = Object.freeze([{"name":"Transfer","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"receiver","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Approval","inputs":[{"name":"owner","type":"address","indexed":true},{"name":"spender","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"LiquidityAdded","inputs":[{"name":"provider","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount0","type":"uint256","indexed":false},{"name":"amount1","type":"uint256","indexed":false},{"name":"liquidity","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"LiquidityRemoved","inputs":[{"name":"provider","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount0","type":"uint256","indexed":false},{"name":"amount1","type":"uint256","indexed":false},{"name":"liquidity","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Swap","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"tokenIn","type":"address","indexed":true},{"name":"amountIn","type":"uint256","indexed":false},{"name":"amountOut","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Sync","inputs":[{"name":"reserve0","type":"uint256","indexed":false},{"name":"reserve1","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"PoolPauseToggled","inputs":[{"name":"paused","type":"bool","indexed":false}],"anonymous":false,"type":"event"},{"name":"OwnerProposed","inputs":[{"name":"currentOwner","type":"address","indexed":true},{"name":"pendingOwner","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"OwnerTransferred","inputs":[{"name":"previousOwner","type":"address","indexed":true},{"name":"newOwner","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"stateMutability":"nonpayable","type":"function","name":"transfer","inputs":[{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"approve","inputs":[{"name":"spender","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"transferFrom","inputs":[{"name":"src","type":"address"},{"name":"dst","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"lp_balance","inputs":[{"name":"account","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"total_supply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"get_reserves","inputs":[],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"get_amount_out","inputs":[{"name":"token_in","type":"address"},{"name":"amount_in","type":"uint256"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"add_liquidity","inputs":[{"name":"amount0_desired","type":"uint256"},{"name":"amount1_desired","type":"uint256"},{"name":"amount0_min","type":"uint256"},{"name":"amount1_min","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"remove_liquidity","inputs":[{"name":"liquidity","type":"uint256"},{"name":"amount0_min","type":"uint256"},{"name":"amount1_min","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"swap","inputs":[{"name":"token_in","type":"address"},{"name":"amount_in","type":"uint256"},{"name":"min_amount_out","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"propose_owner","inputs":[{"name":"new_owner","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_owner","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"recover_stray_token","inputs":[{"name":"token","type":"address"},{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[]},{"stateMutability":"view","type":"function","name":"FEE_BPS","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"BPS_DENOM","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"MINIMUM_LIQUIDITY","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"DEAD_ADDRESS","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"name","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"symbol","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"decimals","inputs":[],"outputs":[{"name":"","type":"uint8"}]},{"stateMutability":"view","type":"function","name":"totalSupply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"balanceOf","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"allowance","inputs":[{"name":"arg0","type":"address"},{"name":"arg1","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"token0","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"token1","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"reserve0","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"reserve1","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_token0","type":"address"},{"name":"_token1","type":"address"}],"outputs":[]}]);
 
 const QuantumGuardVaultAbi = Object.freeze([{"name":"Deposit","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"WithdrawalCommitted","inputs":[{"name":"commit_hash","type":"bytes32","indexed":true},{"name":"committer","type":"address","indexed":true},{"name":"commit_block","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"QuantumWithdrawalExecuted","inputs":[{"name":"nonce","type":"uint256","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"token","type":"address","indexed":false},{"name":"amount","type":"uint256","indexed":false},{"name":"new_pq_anchor","type":"bytes32","indexed":false}],"anonymous":false,"type":"event"},{"name":"QuantumAnchorRotated","inputs":[{"name":"nonce","type":"uint256","indexed":true},{"name":"new_pq_anchor","type":"bytes32","indexed":false}],"anonymous":false,"type":"event"},{"stateMutability":"payable","type":"fallback"},{"stateMutability":"view","type":"function","name":"compute_commit_hash","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"},{"name":"recipient","type":"address"},{"name":"token","type":"address"},{"name":"amount","type":"uint256"},{"name":"committer","type":"address"},{"name":"vault_nonce","type":"uint256"}],"outputs":[{"name":"","type":"bytes32"}]},{"stateMutability":"nonpayable","type":"function","name":"commit_withdrawal","inputs":[{"name":"commit_hash","type":"bytes32"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"reveal_and_execute","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"},{"name":"recipient","type":"address"},{"name":"token","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"rotate_anchor","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"view","type":"function","name":"owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"current_pq_anchor","inputs":[],"outputs":[{"name":"","type":"bytes32"}]},{"stateMutability":"view","type":"function","name":"min_commit_blocks","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"nonce","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"pending_commits","inputs":[{"name":"arg0","type":"bytes32"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"committer","type":"address"},{"name":"commit_block","type":"uint256"},{"name":"consumed","type":"bool"}]}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_initial_pq_anchor","type":"bytes32"},{"name":"_min_commit_blocks","type":"uint256"}],"outputs":[]}]);
 
@@ -190,6 +190,72 @@ async function computeQuantumAnchor(secretPreimage) {
 }
 
 /**
+ * Pure offline, zero-dependency transaction drainer / phishing heuristic scanner.
+ * Runs 100% locally in browser or Node.js with strict input schema validation (no backend required).
+ */
+function scanTransactionLocal(tx) {
+  if (!tx || typeof tx !== "object") {
+    throw new Error("Transaction payload must be a non-null object");
+  }
+  if (tx.to !== undefined && tx.to !== null && !isValidAddress(tx.to)) {
+    throw new Error(`Invalid transaction recipient address: ${tx.to}`);
+  }
+  const rawData = String(tx.data ?? tx.input ?? "0x").trim();
+  if (!/^0x[0-9a-fA-F]*$/.test(rawData) || rawData.length % 2 !== 0) {
+    throw new Error("Invalid hex calldata in transaction payload");
+  }
+
+  const data = rawData.toLowerCase();
+  const reasons = [];
+  let riskLevel = "LOW";
+  let drainerDetected = false;
+
+  // 1. Unlimited ERC-20 approve(address,uint256) selector: 0x095ea7b3
+  if (data.startsWith("0x095ea7b3") && data.length >= 138) {
+    const amountHex = data.slice(74, 138);
+    if (/^f{10,}/i.test(amountHex) || amountHex.includes("ffffffffffffffffffff")) {
+      riskLevel = "HIGH";
+      drainerDetected = true;
+      reasons.push("Unlimited ERC-20 allowance approval detected (approve max uint256)");
+    }
+  }
+
+  // 2. Full NFT collection control setApprovalForAll(address,bool) selector: 0xa22cb465
+  if (data.startsWith("0xa22cb465") && data.length >= 138) {
+    const approvedWord = data.slice(74, 138);
+    if (!/^0+$/.test(approvedWord)) {
+      riskLevel = "CRITICAL";
+      drainerDetected = true;
+      reasons.push("Full NFT collection operator approval detected (setApprovalForAll=true)");
+    }
+  }
+
+  // 3. Gasless ERC-2612 permit(...) selector: 0xd5054bfd
+  if (data.startsWith("0xd5054bfd")) {
+    if (riskLevel === "LOW") riskLevel = "MEDIUM";
+    reasons.push("ERC-2612 gasless permit signature detected — verify spender & deadline carefully");
+  }
+
+  // 4. Known phishing domain keyword patterns
+  const origin = String(tx.origin ?? tx.domain ?? "").toLowerCase();
+  for (const kw of ["free-airdrop", "claim-gift", "bonus-wrg-drain", "login-metamask-verify", "recovery-phrase"]) {
+    if (origin.includes(kw)) {
+      riskLevel = "CRITICAL";
+      drainerDetected = true;
+      reasons.push(`Suspicious phishing origin pattern detected: ${kw}`);
+    }
+  }
+
+  return {
+    isSafe: !drainerDetected,
+    riskLevel,
+    drainerDetected,
+    reasons,
+    source: "local-offline",
+  };
+}
+
+/**
  * Pure zero-dependency JSON-RPC & Explorer REST client for Warga Network Layer-1.
  * Browser-native (zero Node.js built-ins), works in Chrome/Safari/Firefox, Edge Workers, Deno, Bun, and Node >= 18.
  */
@@ -197,6 +263,11 @@ class WargaClient {
   constructor(options = {}) {
     const net = options.testnet ? WARGA_TESTNET : WARGA_MAINNET;
     this.rpcUrl = options.rpcUrl || net.rpcUrls.default.http[0];
+    this.fallbackRpcUrls = Array.isArray(options.fallbackRpcUrls)
+      ? options.fallbackRpcUrls.filter(Boolean)
+      : options.testnet
+        ? []
+        : ["https://warganetwork.org/rpc2", "https://umkmrumahan.com/rpc"];
     this.apiBaseUrl = (options.apiBaseUrl || "https://warganetwork.org").replace(/\/+$/, "");
     this.timeoutMs = options.timeoutMs || 10000;
     this.retries = options.retries ?? 2;
@@ -239,36 +310,118 @@ class WargaClient {
   }
 
   async rpc(method, params = []) {
-    const res = await this._fetchWithRetry(
-      this.rpcUrl,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          jsonrpc: "2.0",
-          id: this._rpcId++,
-          method,
-          params,
-        }),
-      },
-      method
-    );
-    const data = await res.json();
-    if (data.error) {
-      throw new WargaRpcError(data.error.message || `RPC error ${data.error.code}`, {
-        code: data.error.code,
-        method,
-      });
+    const endpoints = [this.rpcUrl, ...this.fallbackRpcUrls.filter((u) => u !== this.rpcUrl)];
+    const payload = JSON.stringify({
+      jsonrpc: "2.0",
+      id: this._rpcId++,
+      method,
+      params,
+    });
+
+    let lastErr;
+    for (let i = 0; i < endpoints.length; i++) {
+      try {
+        const res = await this._fetchWithRetry(
+          endpoints[i],
+          { method: "POST", headers: { "Content-Type": "application/json" }, body: payload },
+          method
+        );
+        const data = await res.json();
+        if (data.error) {
+          throw new WargaRpcError(data.error.message || `RPC error ${data.error.code}`, {
+            code: data.error.code,
+            method,
+          });
+        }
+        return data.result;
+      } catch (err) {
+        lastErr = err;
+        // Deterministic JSON-RPC application error (e.g., -32601, revert) should NOT fail over
+        if (err instanceof WargaRpcError && typeof err.code === "number") {
+          throw err;
+        }
+      }
     }
-    return data.result;
+    throw lastErr;
   }
 
   /**
-   * Execute multiple JSON-RPC calls concurrently or as a JSON-RPC 2.0 batch.
+   * Execute multiple JSON-RPC calls concurrently.
    */
   async batchRpc(calls) {
     if (!Array.isArray(calls) || calls.length === 0) return [];
     return Promise.all(calls.map((c) => this.rpc(c.method, c.params || [])));
+  }
+
+  async getTransactionCount(address, blockTag = "pending") {
+    if (!isValidAddress(address)) throw new Error(`Invalid EVM address: ${address}`);
+    const hex = await this.rpc("eth_getTransactionCount", [address, blockTag]);
+    return Number(BigInt(hex));
+  }
+
+  async estimateGas(txObject) {
+    if (!txObject || typeof txObject !== "object") throw new Error("txObject is required");
+    const hex = await this.rpc("eth_estimateGas", [txObject]);
+    return BigInt(hex);
+  }
+
+  async sendRawTransaction(signedTxHex) {
+    if (typeof signedTxHex !== "string" || !/^0x[0-9a-fA-F]+$/.test(signedTxHex)) {
+      throw new Error("signedTxHex must be a valid 0x-prefixed hex string");
+    }
+    return this.rpc("eth_sendRawTransaction", [signedTxHex]);
+  }
+
+  async getTransactionReceipt(txHash) {
+    if (typeof txHash !== "string" || !/^0x[0-9a-fA-F]{64}$/.test(txHash)) {
+      throw new Error(`Invalid transaction hash: ${txHash}`);
+    }
+    return this.rpc("eth_getTransactionReceipt", [txHash]);
+  }
+
+  async waitForTransaction(txHash, { timeoutMs = 30000, pollMs = 1500 } = {}) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() <= deadline) {
+      const receipt = await this.getTransactionReceipt(txHash);
+      if (receipt) return receipt;
+      await new Promise((r) => setTimeout(r, pollMs));
+    }
+    throw new WargaRpcError(`Timed out waiting for transaction ${txHash}`, { code: "ETIMEDOUT", method: "eth_getTransactionReceipt" });
+  }
+
+  async getLogs(filter = {}) {
+    return this.rpc("eth_getLogs", [filter]);
+  }
+
+  /**
+   * Browser-native event log poller (no WebSocket required). Returns an unsubscribe function.
+   */
+  pollLogs(filter, onLogs, { intervalMs = 3000 } = {}) {
+    let active = true;
+    let lastBlock = null;
+    const tick = async () => {
+      if (!active) return;
+      try {
+        const current = await this.getBlockNumber();
+        const fromBlock = lastBlock === null ? current : lastBlock + 1;
+        if (fromBlock <= current) {
+          const logs = await this.getLogs({
+            ...filter,
+            fromBlock: "0x" + fromBlock.toString(16),
+            toBlock: "0x" + current.toString(16),
+          });
+          if (Array.isArray(logs) && logs.length > 0) onLogs(logs);
+          lastBlock = current;
+        }
+      } catch (_) {
+        // Non-fatal polling retry on next tick
+      }
+      if (active) setTimeout(tick, intervalMs);
+    };
+    tick();
+    return () => {
+      active = false;
+    };
   }
 
   async getChainId() {
@@ -349,16 +502,32 @@ class WargaClient {
     return res.json();
   }
 
-  async scanTransaction(txPayload) {
-    const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/scan-tx`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(txPayload || {}),
-    });
-    if (!res.ok) {
-      throw new WargaRpcError(`Tx scan HTTP ${res.status}`, { status: res.status });
+  async scanTransaction(txPayload, { localOnly = false } = {}) {
+    // Always validate schema & run deterministic offline scanner first (zero external trust!)
+    const localAnalysis = scanTransactionLocal(txPayload);
+    if (localOnly) {
+      return { success: true, analysis: localAnalysis };
     }
-    return res.json();
+    try {
+      const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/scan-tx`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: txPayload.to,
+          data: txPayload.data ?? txPayload.input ?? "0x",
+          ...(txPayload.origin ? { origin: txPayload.origin } : {}),
+        }),
+      });
+      if (!res.ok) return { success: true, analysis: localAnalysis };
+      const remote = await res.json();
+      return {
+        success: true,
+        analysis: remote?.analysis?.drainerDetected ? remote.analysis : localAnalysis,
+        remote: remote?.analysis || null,
+      };
+    } catch (_) {
+      return { success: true, analysis: localAnalysis };
+    }
   }
 }
 
@@ -402,6 +571,10 @@ class WargaEscrow {
 
   async claimExpiredOrder(orderId) {
     return this.contract.claim_expired_order(orderId);
+  }
+
+  async resolveDispute(orderId, releaseToMerchant, resolutionNote) {
+    return this.contract.resolve_dispute(orderId, releaseToMerchant, resolutionNote);
   }
 
   async getOrder(orderId) {
@@ -484,4 +657,4 @@ class WargaKycBadge {
 }
 
 
-module.exports = { WARGA_MAINNET, WARGA_TESTNET, CONTRACTS, ABIS, WargaCoinAbi, WrgVaultAbi, MerchantEscrowAbi, ValidatorRegistryAbi, MerchantKYCBadgeNFTAbi, IDRTokenAbi, USDTTokenAbi, JPYTokenAbi, WargaSwapV3PoolAbi, QuantumGuardVaultAbi, WargaClient, WargaRpcError, WargaEscrow, WargaPool, WargaKycBadge, formatWrg, parseWrg, isValidAddress, computeQuantumAnchor };
+module.exports = { WARGA_MAINNET, WARGA_TESTNET, CONTRACTS, ABIS, WargaCoinAbi, WrgVaultAbi, MerchantEscrowAbi, ValidatorRegistryAbi, MerchantKYCBadgeNFTAbi, IDRTokenAbi, USDTTokenAbi, JPYTokenAbi, WargaSwapV3PoolAbi, QuantumGuardVaultAbi, WargaClient, WargaRpcError, WargaEscrow, WargaPool, WargaKycBadge, formatWrg, parseWrg, isValidAddress, computeQuantumAnchor, scanTransactionLocal };

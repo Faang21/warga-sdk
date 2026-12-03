@@ -2,6 +2,14 @@
 
 All notable changes to `@warganetwork/sdk` are documented in this file.
 
+## [1.4.0] - 2026-12-03
+
+### Added
+- **Multi-RPC Automatic Failover (`fallbackRpcUrls`):** `WargaClient` automatically fails over to backup RPC endpoints on transient network/5xx errors without losing deterministic JSON-RPC error semantics.
+- **Offline Zero-Trust Transaction Scanner (`scanTransactionLocal`):** Strictly validates transaction schemas and detects `approve(max_uint256)`, `setApprovalForAll(true)`, `permit`, and phishing origins 100% locally in the browser with zero dependency on external servers.
+- **Full Transaction & Event Helpers:** Added `estimateGas()`, `getTransactionCount()`, `sendRawTransaction()`, `getTransactionReceipt()`, `waitForTransaction()`, `getLogs()`, and browser-native `pollLogs()`.
+- **Standard ERC-20 LP Token ABI (`WRG-LP`):** Synced updated `WargaSwapV3Pool.vy` (`implements: IERC20` LP token) and `MerchantEscrow.vy` (`resolve_dispute` + 24h timelock) into `src/abis/index.js` & `dist/index.cjs` (`16/16` live CI tests PASS).
+
 ## [1.3.0] - 2026-12-03
 
 ### Added

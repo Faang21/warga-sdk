@@ -20,6 +20,7 @@ import {
   parseWrg,
   isValidAddress,
   computeQuantumAnchor,
+  scanTransactionLocal,
 } from "../src/index.js";
 import hardhatConfig from "../examples/hardhat/hardhat.config.js";
 import {
@@ -236,7 +237,7 @@ test("WargaClient auto-retries transient HTTP 503 errors and executes batchRpc()
 test("High-level wrappers (WargaEscrow, WargaPool, WargaKycBadge) & v2 ABI coverage", async () => {
   // Verify v2 hardened functions exist in ABIs
   const escFuncs = ABIS.MerchantEscrow.filter((e) => e.type === "function").map((e) => e.name);
-  assert.ok(escFuncs.includes("claim_expired_order") && escFuncs.includes("open_dispute") && escFuncs.includes("propose_operator"));
+  assert.ok(escFuncs.includes("claim_expired_order") && escFuncs.includes("open_dispute") && escFuncs.includes("resolve_dispute") && escFuncs.includes("propose_operator"));
 
   const idrFuncs = ABIS.IDRToken.filter((e) => e.type === "function").map((e) => e.name);
   assert.ok(idrFuncs.includes("set_daily_mint_limit") && idrFuncs.includes("propose_owner"));
@@ -270,4 +271,73 @@ test("High-level wrappers (WargaEscrow, WargaPool, WargaKycBadge) & v2 ABI cover
   const v = await badge.verifyBadge(1);
   assert.equal(v.isErc5192, true);
   assert.equal(v.isLocked, true);
+});
+
+
+test("WargaClient fails over cleanly to fallbackRpcUrls when primary RPC is down", async () => {
+  const seenUrls = [];
+  const failoverFetch = async (url, opts) => {
+    seenUrls.push(url);
+    if (url === "https://primary-down.invalid/rpc") {
+      return { ok: false, status: 503, json: async () => ({}) };
+    }
+    const body = JSON.parse(opts.body);
+    return { ok: true, status: 200, json: async () => ({ jsonrpc: "2.0", id: body.id, result: "0xd756a" }) };
+  };
+
+  const client = new WargaClient({
+    rpcUrl: "https://primary-down.invalid/rpc",
+    fallbackRpcUrls: ["https://backup-ok.invalid/rpc"],
+    fetch: failoverFetch,
+    retries: 0,
+  });
+  assert.equal(await client.getChainId(), 882026);
+  assert.deepEqual(seenUrls, ["https://primary-down.invalid/rpc", "https://backup-ok.invalid/rpc"]);
+});
+
+test("Offline scanTransactionLocal validates schema strictly and detects drainers with zero backend calls", () => {
+  assert.throws(() => scanTransactionLocal({ to: "bad-address", data: "0x" }), /Invalid transaction recipient/);
+  assert.throws(() => scanTransactionLocal({ to: CONTRACTS.WargaCoin, data: "not-hex" }), /Invalid hex calldata/);
+
+  const unlimitedApprove = "0x095ea7b3" + "0".repeat(24) + "11".repeat(20) + "f".repeat(64);
+  const res1 = scanTransactionLocal({ to: CONTRACTS.WargaCoin, data: unlimitedApprove });
+  assert.equal(res1.isSafe, false);
+  assert.equal(res1.drainerDetected, true);
+  assert.equal(res1.riskLevel, "HIGH");
+  assert.equal(res1.source, "local-offline");
+
+  const setApprovalTrue = "0xa22cb465" + "0".repeat(24) + "22".repeat(20) + "0".repeat(63) + "1";
+  const res2 = scanTransactionLocal({ to: CONTRACTS.MerchantKYCBadgeNFT, data: setApprovalTrue });
+  assert.equal(res2.riskLevel, "CRITICAL");
+  assert.equal(res2.drainerDetected, true);
+
+  const safeTransfer = scanTransactionLocal({ to: CONTRACTS.WargaCoin, data: "0x" });
+  assert.equal(safeTransfer.isSafe, true);
+  assert.equal(safeTransfer.riskLevel, "LOW");
+});
+
+test("WargaClient tx lifecycle helpers (estimateGas, sendRawTransaction, waitForTransaction) & ERC-20 LP ABI", async () => {
+  const poolFuncs = ABIS.WargaSwapV3Pool.filter((e) => e.type === "function").map((e) => e.name);
+  for (const fn of ["transfer", "approve", "transferFrom", "balanceOf", "totalSupply"]) {
+    assert.ok(poolFuncs.includes(fn), `Missing standard ERC-20 LP function ${fn} on WargaSwapV3Pool`);
+  }
+
+  let polls = 0;
+  const mockTxFetch = async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (body.method === "eth_estimateGas") return { ok: true, json: async () => ({ jsonrpc: "2.0", id: body.id, result: "0x5208" }) };
+    if (body.method === "eth_sendRawTransaction") return { ok: true, json: async () => ({ jsonrpc: "2.0", id: body.id, result: "0x" + "ab".repeat(32) }) };
+    if (body.method === "eth_getTransactionReceipt") {
+      polls++;
+      return { ok: true, json: async () => ({ jsonrpc: "2.0", id: body.id, result: polls >= 2 ? { status: "0x1", blockNumber: "0x1d1d2fd" } : null }) };
+    }
+    return { ok: true, json: async () => ({ jsonrpc: "2.0", id: body.id, result: "0x1" }) };
+  };
+
+  const client = new WargaClient({ fetch: mockTxFetch, fallbackRpcUrls: [] });
+  assert.equal(await client.estimateGas({ to: CONTRACTS.WargaCoin }), 21000n);
+  const hash = await client.sendRawTransaction("0xdeadbeef");
+  const receipt = await client.waitForTransaction(hash, { timeoutMs: 2000, pollMs: 10 });
+  assert.equal(receipt.status, "0x1");
+  assert.equal(polls, 2);
 });

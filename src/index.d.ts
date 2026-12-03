@@ -60,6 +60,7 @@ export declare class WargaRpcError extends Error {
 
 export interface WargaClientOptions {
   rpcUrl?: string;
+  fallbackRpcUrls?: string[];
   apiBaseUrl?: string;
   testnet?: boolean;
   timeoutMs?: number;
@@ -78,9 +79,17 @@ export declare function formatWrg(wei: bigint | string | number, maxDecimals?: n
 export declare function parseWrg(amount: string | number): bigint;
 export declare function isValidAddress(address: string): boolean;
 export declare function computeQuantumAnchor(secretPreimage: string | Uint8Array): Promise<string>;
+export declare function scanTransactionLocal(tx: { to?: string; data?: string; input?: string; origin?: string; domain?: string }): {
+  isSafe: boolean;
+  riskLevel: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+  drainerDetected: boolean;
+  reasons: string[];
+  source: "local-offline";
+};
 
 export declare class WargaClient {
   rpcUrl: string;
+  fallbackRpcUrls: string[];
   apiBaseUrl: string;
   timeoutMs: number;
   retries: number;
@@ -92,12 +101,19 @@ export declare class WargaClient {
   getBlockNumber(): Promise<number>;
   getGasPrice(): Promise<bigint>;
   getBalance(address: string, blockTag?: string): Promise<BalanceResult>;
+  getTransactionCount(address: string, blockTag?: string): Promise<number>;
+  estimateGas(txObject: Record<string, unknown>): Promise<bigint>;
+  sendRawTransaction(signedTxHex: string): Promise<string>;
+  getTransactionReceipt(txHash: string): Promise<Record<string, unknown> | null>;
+  waitForTransaction(txHash: string, opts?: { timeoutMs?: number; pollMs?: number }): Promise<Record<string, unknown>>;
+  getLogs(filter?: Record<string, unknown>): Promise<unknown[]>;
+  pollLogs(filter: Record<string, unknown>, onLogs: (logs: unknown[]) => void, opts?: { intervalMs?: number }): () => void;
   lookupWallet(query: string): Promise<Record<string, unknown>>;
   getPqcStatus(): Promise<Record<string, unknown>>;
   getPqcPubKey(): Promise<Record<string, unknown>>;
   getPqcAttestation(): Promise<Record<string, unknown>>;
   verifyMLDSA65(message: string, signatureHex: string, publicKeyHex?: string | null): Promise<Record<string, unknown>>;
-  scanTransaction(txPayload: Record<string, unknown>): Promise<Record<string, unknown>>;
+  scanTransaction(txPayload: Record<string, unknown>, opts?: { localOnly?: boolean }): Promise<Record<string, unknown>>;
 }
 
 export declare class WargaEscrow {
@@ -110,6 +126,7 @@ export declare class WargaEscrow {
   releaseEscrow(orderId: string): Promise<any>;
   refundEscrow(orderId: string, reason: string): Promise<any>;
   claimExpiredOrder(orderId: string): Promise<any>;
+  resolveDispute(orderId: string, releaseToMerchant: boolean, resolutionNote: string): Promise<any>;
   getOrder(orderId: string): Promise<any>;
 }
 

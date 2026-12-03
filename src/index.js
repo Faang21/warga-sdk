@@ -178,6 +178,72 @@ export async function computeQuantumAnchor(secretPreimage) {
 }
 
 /**
+ * Pure offline, zero-dependency transaction drainer / phishing heuristic scanner.
+ * Runs 100% locally in browser or Node.js with strict input schema validation (no backend required).
+ */
+export function scanTransactionLocal(tx) {
+  if (!tx || typeof tx !== "object") {
+    throw new Error("Transaction payload must be a non-null object");
+  }
+  if (tx.to !== undefined && tx.to !== null && !isValidAddress(tx.to)) {
+    throw new Error(`Invalid transaction recipient address: ${tx.to}`);
+  }
+  const rawData = String(tx.data ?? tx.input ?? "0x").trim();
+  if (!/^0x[0-9a-fA-F]*$/.test(rawData) || rawData.length % 2 !== 0) {
+    throw new Error("Invalid hex calldata in transaction payload");
+  }
+
+  const data = rawData.toLowerCase();
+  const reasons = [];
+  let riskLevel = "LOW";
+  let drainerDetected = false;
+
+  // 1. Unlimited ERC-20 approve(address,uint256) selector: 0x095ea7b3
+  if (data.startsWith("0x095ea7b3") && data.length >= 138) {
+    const amountHex = data.slice(74, 138);
+    if (/^f{10,}/i.test(amountHex) || amountHex.includes("ffffffffffffffffffff")) {
+      riskLevel = "HIGH";
+      drainerDetected = true;
+      reasons.push("Unlimited ERC-20 allowance approval detected (approve max uint256)");
+    }
+  }
+
+  // 2. Full NFT collection control setApprovalForAll(address,bool) selector: 0xa22cb465
+  if (data.startsWith("0xa22cb465") && data.length >= 138) {
+    const approvedWord = data.slice(74, 138);
+    if (!/^0+$/.test(approvedWord)) {
+      riskLevel = "CRITICAL";
+      drainerDetected = true;
+      reasons.push("Full NFT collection operator approval detected (setApprovalForAll=true)");
+    }
+  }
+
+  // 3. Gasless ERC-2612 permit(...) selector: 0xd5054bfd
+  if (data.startsWith("0xd5054bfd")) {
+    if (riskLevel === "LOW") riskLevel = "MEDIUM";
+    reasons.push("ERC-2612 gasless permit signature detected — verify spender & deadline carefully");
+  }
+
+  // 4. Known phishing domain keyword patterns
+  const origin = String(tx.origin ?? tx.domain ?? "").toLowerCase();
+  for (const kw of ["free-airdrop", "claim-gift", "bonus-wrg-drain", "login-metamask-verify", "recovery-phrase"]) {
+    if (origin.includes(kw)) {
+      riskLevel = "CRITICAL";
+      drainerDetected = true;
+      reasons.push(`Suspicious phishing origin pattern detected: ${kw}`);
+    }
+  }
+
+  return {
+    isSafe: !drainerDetected,
+    riskLevel,
+    drainerDetected,
+    reasons,
+    source: "local-offline",
+  };
+}
+
+/**
  * Pure zero-dependency JSON-RPC & Explorer REST client for Warga Network Layer-1.
  * Browser-native (zero Node.js built-ins), works in Chrome/Safari/Firefox, Edge Workers, Deno, Bun, and Node >= 18.
  */
@@ -185,6 +251,11 @@ export class WargaClient {
   constructor(options = {}) {
     const net = options.testnet ? WARGA_TESTNET : WARGA_MAINNET;
     this.rpcUrl = options.rpcUrl || net.rpcUrls.default.http[0];
+    this.fallbackRpcUrls = Array.isArray(options.fallbackRpcUrls)
+      ? options.fallbackRpcUrls.filter(Boolean)
+      : options.testnet
+        ? []
+        : ["https://warganetwork.org/rpc2", "https://umkmrumahan.com/rpc"];
     this.apiBaseUrl = (options.apiBaseUrl || "https://warganetwork.org").replace(/\/+$/, "");
     this.timeoutMs = options.timeoutMs || 10000;
     this.retries = options.retries ?? 2;
@@ -227,36 +298,118 @@ export class WargaClient {
   }
 
   async rpc(method, params = []) {
-    const res = await this._fetchWithRetry(
-      this.rpcUrl,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          jsonrpc: "2.0",
-          id: this._rpcId++,
-          method,
-          params,
-        }),
-      },
-      method
-    );
-    const data = await res.json();
-    if (data.error) {
-      throw new WargaRpcError(data.error.message || `RPC error ${data.error.code}`, {
-        code: data.error.code,
-        method,
-      });
+    const endpoints = [this.rpcUrl, ...this.fallbackRpcUrls.filter((u) => u !== this.rpcUrl)];
+    const payload = JSON.stringify({
+      jsonrpc: "2.0",
+      id: this._rpcId++,
+      method,
+      params,
+    });
+
+    let lastErr;
+    for (let i = 0; i < endpoints.length; i++) {
+      try {
+        const res = await this._fetchWithRetry(
+          endpoints[i],
+          { method: "POST", headers: { "Content-Type": "application/json" }, body: payload },
+          method
+        );
+        const data = await res.json();
+        if (data.error) {
+          throw new WargaRpcError(data.error.message || `RPC error ${data.error.code}`, {
+            code: data.error.code,
+            method,
+          });
+        }
+        return data.result;
+      } catch (err) {
+        lastErr = err;
+        // Deterministic JSON-RPC application error (e.g., -32601, revert) should NOT fail over
+        if (err instanceof WargaRpcError && typeof err.code === "number") {
+          throw err;
+        }
+      }
     }
-    return data.result;
+    throw lastErr;
   }
 
   /**
-   * Execute multiple JSON-RPC calls concurrently or as a JSON-RPC 2.0 batch.
+   * Execute multiple JSON-RPC calls concurrently.
    */
   async batchRpc(calls) {
     if (!Array.isArray(calls) || calls.length === 0) return [];
     return Promise.all(calls.map((c) => this.rpc(c.method, c.params || [])));
+  }
+
+  async getTransactionCount(address, blockTag = "pending") {
+    if (!isValidAddress(address)) throw new Error(`Invalid EVM address: ${address}`);
+    const hex = await this.rpc("eth_getTransactionCount", [address, blockTag]);
+    return Number(BigInt(hex));
+  }
+
+  async estimateGas(txObject) {
+    if (!txObject || typeof txObject !== "object") throw new Error("txObject is required");
+    const hex = await this.rpc("eth_estimateGas", [txObject]);
+    return BigInt(hex);
+  }
+
+  async sendRawTransaction(signedTxHex) {
+    if (typeof signedTxHex !== "string" || !/^0x[0-9a-fA-F]+$/.test(signedTxHex)) {
+      throw new Error("signedTxHex must be a valid 0x-prefixed hex string");
+    }
+    return this.rpc("eth_sendRawTransaction", [signedTxHex]);
+  }
+
+  async getTransactionReceipt(txHash) {
+    if (typeof txHash !== "string" || !/^0x[0-9a-fA-F]{64}$/.test(txHash)) {
+      throw new Error(`Invalid transaction hash: ${txHash}`);
+    }
+    return this.rpc("eth_getTransactionReceipt", [txHash]);
+  }
+
+  async waitForTransaction(txHash, { timeoutMs = 30000, pollMs = 1500 } = {}) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() <= deadline) {
+      const receipt = await this.getTransactionReceipt(txHash);
+      if (receipt) return receipt;
+      await new Promise((r) => setTimeout(r, pollMs));
+    }
+    throw new WargaRpcError(`Timed out waiting for transaction ${txHash}`, { code: "ETIMEDOUT", method: "eth_getTransactionReceipt" });
+  }
+
+  async getLogs(filter = {}) {
+    return this.rpc("eth_getLogs", [filter]);
+  }
+
+  /**
+   * Browser-native event log poller (no WebSocket required). Returns an unsubscribe function.
+   */
+  pollLogs(filter, onLogs, { intervalMs = 3000 } = {}) {
+    let active = true;
+    let lastBlock = null;
+    const tick = async () => {
+      if (!active) return;
+      try {
+        const current = await this.getBlockNumber();
+        const fromBlock = lastBlock === null ? current : lastBlock + 1;
+        if (fromBlock <= current) {
+          const logs = await this.getLogs({
+            ...filter,
+            fromBlock: "0x" + fromBlock.toString(16),
+            toBlock: "0x" + current.toString(16),
+          });
+          if (Array.isArray(logs) && logs.length > 0) onLogs(logs);
+          lastBlock = current;
+        }
+      } catch (_) {
+        // Non-fatal polling retry on next tick
+      }
+      if (active) setTimeout(tick, intervalMs);
+    };
+    tick();
+    return () => {
+      active = false;
+    };
   }
 
   async getChainId() {
@@ -337,16 +490,32 @@ export class WargaClient {
     return res.json();
   }
 
-  async scanTransaction(txPayload) {
-    const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/scan-tx`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(txPayload || {}),
-    });
-    if (!res.ok) {
-      throw new WargaRpcError(`Tx scan HTTP ${res.status}`, { status: res.status });
+  async scanTransaction(txPayload, { localOnly = false } = {}) {
+    // Always validate schema & run deterministic offline scanner first (zero external trust!)
+    const localAnalysis = scanTransactionLocal(txPayload);
+    if (localOnly) {
+      return { success: true, analysis: localAnalysis };
     }
-    return res.json();
+    try {
+      const res = await this.fetchImpl(`${this.apiBaseUrl}/api/pqc/scan-tx`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: txPayload.to,
+          data: txPayload.data ?? txPayload.input ?? "0x",
+          ...(txPayload.origin ? { origin: txPayload.origin } : {}),
+        }),
+      });
+      if (!res.ok) return { success: true, analysis: localAnalysis };
+      const remote = await res.json();
+      return {
+        success: true,
+        analysis: remote?.analysis?.drainerDetected ? remote.analysis : localAnalysis,
+        remote: remote?.analysis || null,
+      };
+    } catch (_) {
+      return { success: true, analysis: localAnalysis };
+    }
   }
 }
 
@@ -363,4 +532,5 @@ export default {
   parseWrg,
   isValidAddress,
   computeQuantumAnchor,
+  scanTransactionLocal,
 };
