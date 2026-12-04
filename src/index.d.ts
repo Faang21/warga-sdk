@@ -138,6 +138,9 @@ export declare class WargaPool {
   getReserves(): Promise<[bigint, bigint]>;
   quoteSwap(tokenIn: string, amountInWei: bigint, slippageBps?: number): Promise<{ amountOut: bigint; minAmountOut: bigint }>;
   swap(tokenIn: string, amountInWei: bigint, minAmountOutWei: bigint, recipient: string): Promise<any>;
+  addLiquidity(amount0Desired: bigint, amount1Desired: bigint, amount0Min: bigint, amount1Min: bigint, recipient: string): Promise<any>;
+  removeLiquidity(liquidityWei: bigint, amount0Min: bigint, amount1Min: bigint, recipient: string): Promise<any>;
+  getLpBalance(account: string): Promise<bigint>;
 }
 
 export declare class WargaKycBadge {
@@ -147,4 +150,42 @@ export declare class WargaKycBadge {
   verifyBadge(tokenId: bigint | number): Promise<{ isErc5192: boolean; isLocked: boolean; owner: string; uri: string }>;
   mintBadge(recipient: string, storeId: string, storeName: string, kycHash: string, metadataUri: string): Promise<any>;
   revokeBadge(tokenId: bigint | number): Promise<any>;
+}
+
+export declare class WargaQuantumVault {
+  contract: any;
+  constructor(contract: any);
+  static create(ethersContractCtor: any, signerOrProvider: any, address: string): WargaQuantumVault;
+  getState(): Promise<{
+    owner: string;
+    pendingOwner: string;
+    currentAnchor: string;
+    minCommitBlocks: bigint;
+    nonce: bigint;
+    paused: boolean;
+  }>;
+  computeCommitHash(
+    secretPreimage: Uint8Array | string,
+    nextPqAnchor: string,
+    recipient: string,
+    token: string,
+    amountWei: bigint,
+    committer: string,
+    vaultNonce: bigint | number
+  ): Promise<string>;
+  computeRotateCommitHash(
+    secretPreimage: Uint8Array | string,
+    nextPqAnchor: string,
+    committer: string,
+    vaultNonce: bigint | number
+  ): Promise<string>;
+  commitWithdrawal(commitHash: string): Promise<any>;
+  revealAndExecute(
+    secretPreimage: Uint8Array | string,
+    nextPqAnchor: string,
+    recipient: string,
+    token: string,
+    amountWei: bigint
+  ): Promise<any>;
+  rotateAnchor(secretPreimage: Uint8Array | string, nextPqAnchor: string): Promise<any>;
 }

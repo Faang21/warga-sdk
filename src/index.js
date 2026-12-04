@@ -519,7 +519,7 @@ export class WargaClient {
   }
 }
 
-export { WargaEscrow, WargaPool, WargaKycBadge } from "./helpers.js";
+export { WargaEscrow, WargaPool, WargaKycBadge, WargaQuantumVault } from "./helpers.js";
 
 export default {
   WARGA_MAINNET,

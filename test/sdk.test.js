@@ -16,6 +16,7 @@ import {
   WargaEscrow,
   WargaPool,
   WargaKycBadge,
+  WargaQuantumVault,
   formatWrg,
   parseWrg,
   isValidAddress,
@@ -340,4 +341,37 @@ test("WargaClient tx lifecycle helpers (estimateGas, sendRawTransaction, waitFor
   const receipt = await client.waitForTransaction(hash, { timeoutMs: 2000, pollMs: 10 });
   assert.equal(receipt.status, "0x1");
   assert.equal(polls, 2);
+});
+
+test("WargaQuantumVault helper & v2.0.0-rc2 anti-frontrun rotate_anchor + 2-step owner ABI coverage", async () => {
+  const qFuncs = ABIS.QuantumGuardVault.filter((e) => e.type === "function").map((e) => e.name);
+  for (const fn of ["compute_commit_hash", "compute_rotate_commit_hash", "commit_withdrawal", "reveal_and_execute", "rotate_anchor", "propose_owner", "accept_owner", "toggle_pause"]) {
+    assert.ok(qFuncs.includes(fn), `Missing QuantumGuardVault v2.0.0-rc2 function ${fn}`);
+  }
+  const qEvents = ABIS.QuantumGuardVault.filter((e) => e.type === "event").map((e) => e.name);
+  assert.ok(qEvents.includes("VaultPauseToggled") && qEvents.includes("OwnerProposed") && qEvents.includes("OwnerTransferred"));
+
+  const qv = new WargaQuantumVault({
+    owner: async () => CONTRACTS.WrgVault,
+    pending_owner: async () => "0x0000000000000000000000000000000000000000",
+    current_pq_anchor: async () => "0x" + "aa".repeat(32),
+    min_commit_blocks: async () => 2n,
+    nonce: async () => 1n,
+    paused: async () => false,
+    compute_rotate_commit_hash: async () => "0x" + "bb".repeat(32),
+    commit_withdrawal: async (h) => ({ committed: h }),
+    rotate_anchor: async (_s, next) => ({ rotatedTo: next }),
+  });
+  const st = await qv.getState();
+  assert.equal(st.minCommitBlocks, 2n);
+  assert.equal(st.nonce, 1n);
+  const rc = await qv.computeRotateCommitHash("0x1234", "0x" + "cc".repeat(32), CONTRACTS.WrgVault, 1n);
+  assert.equal(rc, "0x" + "bb".repeat(32));
+  assert.equal((await qv.commitWithdrawal(rc)).committed, rc);
+  assert.equal((await qv.rotateAnchor("0x1234", "0x" + "cc".repeat(32))).rotatedTo, "0x" + "cc".repeat(32));
+
+  // Verify CJS bundle also exports WargaQuantumVault
+  const require = createRequire(import.meta.url);
+  const cjs = require("../dist/index.cjs");
+  assert.equal(typeof cjs.WargaQuantumVault, "function");
 });

@@ -1,8 +1,7 @@
 "use strict";
-// Auto-generated CommonJS bundle for @warganetwork/sdk v1.4.0
+// Auto-generated CommonJS bundle for @warganetwork/sdk v1.4.1 (dual ESM + CJS support)
 
-// Auto-generated pure-JS browser-compatible ABI bundle (Vyper 0.4.3+commit.bff19ea2 — v2.0.0-rc1)
-// Pure JavaScript ESM exports — works natively in browsers, Edge runtimes, and Node.js.
+// Auto-generated pure browser-native Vyper 0.4.3 ABIs (synced with warga-contracts v2.0.0-rc2)
 
 const WargaCoinAbi = Object.freeze([{"name":"Transfer","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"receiver","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Approval","inputs":[{"name":"owner","type":"address","indexed":true},{"name":"spender","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"FeeBurned","inputs":[{"name":"burner","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"EmergencyPauseToggled","inputs":[{"name":"paused","type":"bool","indexed":false}],"anonymous":false,"type":"event"},{"name":"GovernanceProposed","inputs":[{"name":"currentGovernance","type":"address","indexed":true},{"name":"pendingGovernance","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"GovernanceUpdated","inputs":[{"name":"previousGovernance","type":"address","indexed":true},{"name":"newGovernance","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"stateMutability":"nonpayable","type":"function","name":"transfer","inputs":[{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"transferFrom","inputs":[{"name":"src","type":"address"},{"name":"dst","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"approve","inputs":[{"name":"spender","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"burn","inputs":[{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"propose_governance_multisig","inputs":[{"name":"_new_governance","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_governance_multisig","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"view","type":"function","name":"name","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"symbol","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"decimals","inputs":[],"outputs":[{"name":"","type":"uint8"}]},{"stateMutability":"view","type":"function","name":"totalSupply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"MAX_SUPPLY","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"POC_ECOSYSTEM_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"TREASURY_LP_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"VALIDATOR_STAKING_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"CORE_STRATEGIC_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"balanceOf","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"allowance","inputs":[{"name":"arg0","type":"address"},{"name":"arg1","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"governance_multisig","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_governance_multisig","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"total_burned","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_poc_ecosystem_vault","type":"address"},{"name":"_treasury_lp_vault","type":"address"},{"name":"_validator_treasury","type":"address"},{"name":"_core_strategic_vault","type":"address"},{"name":"_governance_multisig","type":"address"}],"outputs":[]}]);
 
@@ -22,7 +21,7 @@ const JPYTokenAbi = Object.freeze([{"name":"Transfer","inputs":[{"name":"sender"
 
 const WargaSwapV3PoolAbi = Object.freeze([{"name":"Transfer","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"receiver","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Approval","inputs":[{"name":"owner","type":"address","indexed":true},{"name":"spender","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"LiquidityAdded","inputs":[{"name":"provider","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount0","type":"uint256","indexed":false},{"name":"amount1","type":"uint256","indexed":false},{"name":"liquidity","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"LiquidityRemoved","inputs":[{"name":"provider","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount0","type":"uint256","indexed":false},{"name":"amount1","type":"uint256","indexed":false},{"name":"liquidity","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Swap","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"tokenIn","type":"address","indexed":true},{"name":"amountIn","type":"uint256","indexed":false},{"name":"amountOut","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Sync","inputs":[{"name":"reserve0","type":"uint256","indexed":false},{"name":"reserve1","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"PoolPauseToggled","inputs":[{"name":"paused","type":"bool","indexed":false}],"anonymous":false,"type":"event"},{"name":"OwnerProposed","inputs":[{"name":"currentOwner","type":"address","indexed":true},{"name":"pendingOwner","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"OwnerTransferred","inputs":[{"name":"previousOwner","type":"address","indexed":true},{"name":"newOwner","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"stateMutability":"nonpayable","type":"function","name":"transfer","inputs":[{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"approve","inputs":[{"name":"spender","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"transferFrom","inputs":[{"name":"src","type":"address"},{"name":"dst","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"lp_balance","inputs":[{"name":"account","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"total_supply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"get_reserves","inputs":[],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"get_amount_out","inputs":[{"name":"token_in","type":"address"},{"name":"amount_in","type":"uint256"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"add_liquidity","inputs":[{"name":"amount0_desired","type":"uint256"},{"name":"amount1_desired","type":"uint256"},{"name":"amount0_min","type":"uint256"},{"name":"amount1_min","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"remove_liquidity","inputs":[{"name":"liquidity","type":"uint256"},{"name":"amount0_min","type":"uint256"},{"name":"amount1_min","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"},{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"swap","inputs":[{"name":"token_in","type":"address"},{"name":"amount_in","type":"uint256"},{"name":"min_amount_out","type":"uint256"},{"name":"recipient","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"propose_owner","inputs":[{"name":"new_owner","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_owner","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"recover_stray_token","inputs":[{"name":"token","type":"address"},{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[]},{"stateMutability":"view","type":"function","name":"FEE_BPS","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"BPS_DENOM","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"MINIMUM_LIQUIDITY","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"DEAD_ADDRESS","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"name","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"symbol","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"decimals","inputs":[],"outputs":[{"name":"","type":"uint8"}]},{"stateMutability":"view","type":"function","name":"totalSupply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"balanceOf","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"allowance","inputs":[{"name":"arg0","type":"address"},{"name":"arg1","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"token0","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"token1","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"reserve0","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"reserve1","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_token0","type":"address"},{"name":"_token1","type":"address"}],"outputs":[]}]);
 
-const QuantumGuardVaultAbi = Object.freeze([{"name":"Deposit","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"WithdrawalCommitted","inputs":[{"name":"commit_hash","type":"bytes32","indexed":true},{"name":"committer","type":"address","indexed":true},{"name":"commit_block","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"QuantumWithdrawalExecuted","inputs":[{"name":"nonce","type":"uint256","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"token","type":"address","indexed":false},{"name":"amount","type":"uint256","indexed":false},{"name":"new_pq_anchor","type":"bytes32","indexed":false}],"anonymous":false,"type":"event"},{"name":"QuantumAnchorRotated","inputs":[{"name":"nonce","type":"uint256","indexed":true},{"name":"new_pq_anchor","type":"bytes32","indexed":false}],"anonymous":false,"type":"event"},{"stateMutability":"payable","type":"fallback"},{"stateMutability":"view","type":"function","name":"compute_commit_hash","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"},{"name":"recipient","type":"address"},{"name":"token","type":"address"},{"name":"amount","type":"uint256"},{"name":"committer","type":"address"},{"name":"vault_nonce","type":"uint256"}],"outputs":[{"name":"","type":"bytes32"}]},{"stateMutability":"nonpayable","type":"function","name":"commit_withdrawal","inputs":[{"name":"commit_hash","type":"bytes32"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"reveal_and_execute","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"},{"name":"recipient","type":"address"},{"name":"token","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"rotate_anchor","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"view","type":"function","name":"owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"current_pq_anchor","inputs":[],"outputs":[{"name":"","type":"bytes32"}]},{"stateMutability":"view","type":"function","name":"min_commit_blocks","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"nonce","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"pending_commits","inputs":[{"name":"arg0","type":"bytes32"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"committer","type":"address"},{"name":"commit_block","type":"uint256"},{"name":"consumed","type":"bool"}]}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_initial_pq_anchor","type":"bytes32"},{"name":"_min_commit_blocks","type":"uint256"}],"outputs":[]}]);
+const QuantumGuardVaultAbi = Object.freeze([{"name":"Deposit","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"WithdrawalCommitted","inputs":[{"name":"commit_hash","type":"bytes32","indexed":true},{"name":"committer","type":"address","indexed":true},{"name":"commit_block","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"QuantumWithdrawalExecuted","inputs":[{"name":"nonce","type":"uint256","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"token","type":"address","indexed":false},{"name":"amount","type":"uint256","indexed":false},{"name":"new_pq_anchor","type":"bytes32","indexed":false}],"anonymous":false,"type":"event"},{"name":"QuantumAnchorRotated","inputs":[{"name":"nonce","type":"uint256","indexed":true},{"name":"new_pq_anchor","type":"bytes32","indexed":false}],"anonymous":false,"type":"event"},{"name":"VaultPauseToggled","inputs":[{"name":"paused","type":"bool","indexed":false}],"anonymous":false,"type":"event"},{"name":"OwnerProposed","inputs":[{"name":"currentOwner","type":"address","indexed":true},{"name":"pendingOwner","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"OwnerTransferred","inputs":[{"name":"previousOwner","type":"address","indexed":true},{"name":"newOwner","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"stateMutability":"payable","type":"fallback"},{"stateMutability":"view","type":"function","name":"compute_commit_hash","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"},{"name":"recipient","type":"address"},{"name":"token","type":"address"},{"name":"amount","type":"uint256"},{"name":"committer","type":"address"},{"name":"vault_nonce","type":"uint256"}],"outputs":[{"name":"","type":"bytes32"}]},{"stateMutability":"view","type":"function","name":"compute_rotate_commit_hash","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"},{"name":"committer","type":"address"},{"name":"vault_nonce","type":"uint256"}],"outputs":[{"name":"","type":"bytes32"}]},{"stateMutability":"nonpayable","type":"function","name":"commit_withdrawal","inputs":[{"name":"commit_hash","type":"bytes32"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"reveal_and_execute","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"},{"name":"recipient","type":"address"},{"name":"token","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"rotate_anchor","inputs":[{"name":"secret_preimage","type":"bytes"},{"name":"next_pq_anchor","type":"bytes32"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"propose_owner","inputs":[{"name":"new_owner","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_owner","inputs":[],"outputs":[]},{"stateMutability":"view","type":"function","name":"owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"current_pq_anchor","inputs":[],"outputs":[{"name":"","type":"bytes32"}]},{"stateMutability":"view","type":"function","name":"min_commit_blocks","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"nonce","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"pending_commits","inputs":[{"name":"arg0","type":"bytes32"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"committer","type":"address"},{"name":"commit_block","type":"uint256"},{"name":"consumed","type":"bool"}]}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_initial_pq_anchor","type":"bytes32"},{"name":"_min_commit_blocks","type":"uint256"}],"outputs":[]}]);
 
 const ABIS = Object.freeze({
   WargaCoin: WargaCoinAbi,
@@ -620,6 +619,18 @@ class WargaPool {
   async swap(tokenIn, amountInWei, minAmountOutWei, recipient) {
     return this.contract.swap(tokenIn, amountInWei, minAmountOutWei, recipient);
   }
+
+  async addLiquidity(amount0Desired, amount1Desired, amount0Min, amount1Min, recipient) {
+    return this.contract.add_liquidity(amount0Desired, amount1Desired, amount0Min, amount1Min, recipient);
+  }
+
+  async removeLiquidity(liquidityWei, amount0Min, amount1Min, recipient) {
+    return this.contract.remove_liquidity(liquidityWei, amount0Min, amount1Min, recipient);
+  }
+
+  async getLpBalance(account) {
+    return this.contract.balanceOf(account);
+  }
 }
 
 /**
@@ -656,5 +667,83 @@ class WargaKycBadge {
   }
 }
 
+/**
+ * High-level helper wrapper for QuantumGuardVault.vy v2.1 (Two-Phase SHA-256 Commit-Reveal
+ * on BOTH withdrawals AND anti-frontrun anchor rotations, plus 2-step ownership handover).
+ */
+class WargaQuantumVault {
+  constructor(contract) {
+    if (!contract) {
+      throw new Error("Pass an initialized QuantumGuardVault contract instance.");
+    }
+    this.contract = contract;
+  }
 
-module.exports = { WARGA_MAINNET, WARGA_TESTNET, CONTRACTS, ABIS, WargaCoinAbi, WrgVaultAbi, MerchantEscrowAbi, ValidatorRegistryAbi, MerchantKYCBadgeNFTAbi, IDRTokenAbi, USDTTokenAbi, JPYTokenAbi, WargaSwapV3PoolAbi, QuantumGuardVaultAbi, WargaClient, WargaRpcError, WargaEscrow, WargaPool, WargaKycBadge, formatWrg, parseWrg, isValidAddress, computeQuantumAnchor, scanTransactionLocal };
+  static create(ethersContractCtor, signerOrProvider, address) {
+    if (!address) {
+      throw new Error("Pass the deployed QuantumGuardVault contract address.");
+    }
+    return new WargaQuantumVault(new ethersContractCtor(address, ABIS.QuantumGuardVault, signerOrProvider));
+  }
+
+  async getState() {
+    const [owner, pendingOwner, currentAnchor, minCommitBlocks, nonce, paused] = await Promise.all([
+      this.contract.owner(),
+      this.contract.pending_owner(),
+      this.contract.current_pq_anchor(),
+      this.contract.min_commit_blocks(),
+      this.contract.nonce(),
+      this.contract.paused(),
+    ]);
+    return { owner, pendingOwner, currentAnchor, minCommitBlocks, nonce, paused };
+  }
+
+  async computeCommitHash(secretPreimage, nextPqAnchor, recipient, token, amountWei, committer, vaultNonce) {
+    return this.contract.compute_commit_hash(secretPreimage, nextPqAnchor, recipient, token, amountWei, committer, vaultNonce);
+  }
+
+  async computeRotateCommitHash(secretPreimage, nextPqAnchor, committer, vaultNonce) {
+    return this.contract.compute_rotate_commit_hash(secretPreimage, nextPqAnchor, committer, vaultNonce);
+  }
+
+  async commitWithdrawal(commitHash) {
+    return this.contract.commit_withdrawal(commitHash);
+  }
+
+  async revealAndExecute(secretPreimage, nextPqAnchor, recipient, token, amountWei) {
+    return this.contract.reveal_and_execute(secretPreimage, nextPqAnchor, recipient, token, amountWei);
+  }
+
+  async rotateAnchor(secretPreimage, nextPqAnchor) {
+    return this.contract.rotate_anchor(secretPreimage, nextPqAnchor);
+  }
+}
+
+
+module.exports = {
+  WARGA_MAINNET,
+  WARGA_TESTNET,
+  CONTRACTS,
+  ABIS,
+  WargaCoinAbi,
+  WrgVaultAbi,
+  MerchantEscrowAbi,
+  ValidatorRegistryAbi,
+  MerchantKYCBadgeNFTAbi,
+  IDRTokenAbi,
+  USDTTokenAbi,
+  JPYTokenAbi,
+  WargaSwapV3PoolAbi,
+  QuantumGuardVaultAbi,
+  WargaClient,
+  WargaRpcError,
+  WargaEscrow,
+  WargaPool,
+  WargaKycBadge,
+  WargaQuantumVault,
+  formatWrg,
+  parseWrg,
+  isValidAddress,
+  computeQuantumAnchor,
+  scanTransactionLocal,
+};

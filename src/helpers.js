@@ -87,6 +87,18 @@ export class WargaPool {
   async swap(tokenIn, amountInWei, minAmountOutWei, recipient) {
     return this.contract.swap(tokenIn, amountInWei, minAmountOutWei, recipient);
   }
+
+  async addLiquidity(amount0Desired, amount1Desired, amount0Min, amount1Min, recipient) {
+    return this.contract.add_liquidity(amount0Desired, amount1Desired, amount0Min, amount1Min, recipient);
+  }
+
+  async removeLiquidity(liquidityWei, amount0Min, amount1Min, recipient) {
+    return this.contract.remove_liquidity(liquidityWei, amount0Min, amount1Min, recipient);
+  }
+
+  async getLpBalance(account) {
+    return this.contract.balanceOf(account);
+  }
 }
 
 /**
@@ -120,5 +132,57 @@ export class WargaKycBadge {
 
   async revokeBadge(tokenId) {
     return this.contract.revokeBadge(tokenId);
+  }
+}
+
+/**
+ * High-level helper wrapper for QuantumGuardVault.vy v2.1 (Two-Phase SHA-256 Commit-Reveal
+ * on BOTH withdrawals AND anti-frontrun anchor rotations, plus 2-step ownership handover).
+ */
+export class WargaQuantumVault {
+  constructor(contract) {
+    if (!contract) {
+      throw new Error("Pass an initialized QuantumGuardVault contract instance.");
+    }
+    this.contract = contract;
+  }
+
+  static create(ethersContractCtor, signerOrProvider, address) {
+    if (!address) {
+      throw new Error("Pass the deployed QuantumGuardVault contract address.");
+    }
+    return new WargaQuantumVault(new ethersContractCtor(address, ABIS.QuantumGuardVault, signerOrProvider));
+  }
+
+  async getState() {
+    const [owner, pendingOwner, currentAnchor, minCommitBlocks, nonce, paused] = await Promise.all([
+      this.contract.owner(),
+      this.contract.pending_owner(),
+      this.contract.current_pq_anchor(),
+      this.contract.min_commit_blocks(),
+      this.contract.nonce(),
+      this.contract.paused(),
+    ]);
+    return { owner, pendingOwner, currentAnchor, minCommitBlocks, nonce, paused };
+  }
+
+  async computeCommitHash(secretPreimage, nextPqAnchor, recipient, token, amountWei, committer, vaultNonce) {
+    return this.contract.compute_commit_hash(secretPreimage, nextPqAnchor, recipient, token, amountWei, committer, vaultNonce);
+  }
+
+  async computeRotateCommitHash(secretPreimage, nextPqAnchor, committer, vaultNonce) {
+    return this.contract.compute_rotate_commit_hash(secretPreimage, nextPqAnchor, committer, vaultNonce);
+  }
+
+  async commitWithdrawal(commitHash) {
+    return this.contract.commit_withdrawal(commitHash);
+  }
+
+  async revealAndExecute(secretPreimage, nextPqAnchor, recipient, token, amountWei) {
+    return this.contract.reveal_and_execute(secretPreimage, nextPqAnchor, recipient, token, amountWei);
+  }
+
+  async rotateAnchor(secretPreimage, nextPqAnchor) {
+    return this.contract.rotate_anchor(secretPreimage, nextPqAnchor);
   }
 }

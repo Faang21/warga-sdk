@@ -1,6 +1,6 @@
 {
   "name": "@warganetwork/sdk",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Browser-native, zero-dependency JS/TS client SDK (ESM + CJS) and verified Vyper 0.4.3 contract ABIs for Warga Network Layer-1 (Chain ID 882026) and WargaPay Web3.",
   "type": "module",
   "sideEffects": false,

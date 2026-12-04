@@ -1,13 +1,41 @@
 /**
- * Zero-dependency build script producing a single-file CommonJS bundle (dist/index.cjs)
- * from the browser-native ESM sources (src/abis/index.js + src/index.js + src/helpers.js).
+ * Zero-dependency build script that:
+ * 1. Regenerates browser-native src/abis/index.js from all 10 compiled Vyper 0.4.3 *.abi.json files.
+ * 2. Produces a single-file CommonJS bundle (dist/index.cjs) for dual ESM + CJS compatibility.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const abiSrc = fs.readFileSync(path.join(ROOT, "src/abis/index.js"), "utf8");
+const ABI_NAMES = [
+  "WargaCoin",
+  "WrgVault",
+  "MerchantEscrow",
+  "ValidatorRegistry",
+  "MerchantKYCBadgeNFT",
+  "IDRToken",
+  "USDTToken",
+  "JPYToken",
+  "WargaSwapV3Pool",
+  "QuantumGuardVault",
+];
+
+// 1. Rebuild browser-native src/abis/index.js (pure JS, zero runtime filesystem imports)
+const abiLines = [
+  "// Auto-generated pure browser-native Vyper 0.4.3 ABIs (synced with warga-contracts v2.0.0-rc2)",
+];
+for (const name of ABI_NAMES) {
+  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, `src/abis/${name}.abi.json`), "utf8"));
+  abiLines.push(`export const ${name}Abi = Object.freeze(${JSON.stringify(raw)});`);
+}
+abiLines.push(
+  `export const ABIS = Object.freeze({\n${ABI_NAMES.map((n) => `  ${n}: ${n}Abi,`).join("\n")}\n});\n`
+);
+const abiSrc = abiLines.join("\n\n");
+fs.writeFileSync(path.join(ROOT, "src/abis/index.js"), abiSrc, "utf8");
+
+// 2. Rebuild single-file CommonJS bundle dist/index.cjs
 const idxSrc = fs.readFileSync(path.join(ROOT, "src/index.js"), "utf8");
 const hlpSrc = fs.readFileSync(path.join(ROOT, "src/helpers.js"), "utf8");
 
@@ -26,7 +54,7 @@ const cjsHlp = hlpSrc
   .replace(/^export class /gm, "class ");
 
 const cjsOut = `"use strict";
-// Auto-generated CommonJS bundle for @warganetwork/sdk v1.3.0 (dual ESM + CJS support)
+// Auto-generated CommonJS bundle for @warganetwork/sdk v1.4.1 (dual ESM + CJS support)
 
 ${cjsAbis}
 
@@ -54,6 +82,7 @@ module.exports = {
   WargaEscrow,
   WargaPool,
   WargaKycBadge,
+  WargaQuantumVault,
   formatWrg,
   parseWrg,
   isValidAddress,
@@ -64,4 +93,5 @@ module.exports = {
 
 fs.mkdirSync(path.join(ROOT, "dist"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "dist/index.cjs"), cjsOut, "utf8");
+console.log("Built src/abis/index.js:", Buffer.byteLength(abiSrc, "utf8"), "bytes");
 console.log("Built dist/index.cjs:", Buffer.byteLength(cjsOut, "utf8"), "bytes");

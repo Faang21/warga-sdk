@@ -2,6 +2,13 @@
 
 All notable changes to `@warganetwork/sdk` are documented in this file.
 
+## [1.4.1] - 2026-12-04
+
+### Added
+- **Synced `warga-contracts` `v2.0.0-rc2` ABIs:** Updated inlined `QuantumGuardVault` ABI (`compute_rotate_commit_hash`, two-phase commit-reveal anti-frontrun `rotate_anchor`, 2-step `propose_owner`/`accept_owner`, `VaultPauseToggled`) and `WargaSwapV3Pool` ABI (runtime fee-on-transfer guard & full NatSpec).
+- **New High-Level `WargaQuantumVault` Helper + Extended `WargaPool`:** Added `WargaQuantumVault` (`getState`, `computeCommitHash`, `computeRotateCommitHash`, `commitWithdrawal`, `revealAndExecute`, `rotateAnchor`) plus `WargaPool.addLiquidity()`, `removeLiquidity()`, and `getLpBalance()` with complete TypeScript definitions (`src/index.d.ts`).
+- **Automated ABI Re-inlining & Expanded Test Suite (`17/17` live tests PASS):** `npm run build` now regenerates both `src/abis/index.js` and `dist/index.cjs` deterministically from `src/abis/*.abi.json`.
+
 ## [1.4.0] - 2026-12-03
 
 ### Added
