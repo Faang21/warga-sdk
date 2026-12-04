@@ -28,31 +28,70 @@ import {
   WargaEscrow,
   WargaPool,
   WargaKycBadge,
+  WargaQuantumVault,
+  WargaMultiCurrencyVault,
+  WargaBridgeVault,
+  WargaTokenRegistry,
+  WargaRegionalToken,
   CONTRACTS,
   ABIS,
   WargaRpcError,
 } from "@warganetwork/sdk";
 
 // CommonJS (Node.js)
-const { WargaClient, WargaEscrow, WargaPool, CONTRACTS, ABIS } = require("@warganetwork/sdk");
+const {
+  WargaClient,
+  WargaMultiCurrencyVault,
+  WargaBridgeVault,
+  WargaTokenRegistry,
+  CONTRACTS,
+  ABIS,
+} = require("@warganetwork/sdk");
 ```
 
-### High-Level Contract Helpers (`WargaEscrow`, `WargaPool`, `WargaKycBadge`)
+### High-Level Contract Helpers (`v1.5.0` — Vault, Bridge, Registry, Escrow, Pool, KYC, Quantum)
 
 ```js
 import { ethers } from "ethers";
-import { WargaEscrow, WargaPool, WargaKycBadge, parseWrg } from "@warganetwork/sdk";
+import {
+  WargaClient,
+  WargaMultiCurrencyVault,
+  WargaBridgeVault,
+  WargaTokenRegistry,
+  WargaRegionalToken,
+  WargaEscrow,
+  WargaPool,
+  WargaKycBadge,
+  CONTRACTS,
+  parseWrg,
+} from "@warganetwork/sdk";
 
+// 1. Live Multi-Source FX + AMM Oracle & 13-Token TokenList
+const client = new WargaClient();
+const oracle = await client.getLiveOracleRates(); // OpenER + ECB + Indodax + Binance + AMM
+const tokenList = await client.getTokenList();    // 13 verified L1 tokens with logoURI & flagURI
+
+// 2. Unified Autonomous 13-Currency Swap Vault (USDC -> MYR / IDR / THB / SGD / WRG)
+const multiVault = WargaMultiCurrencyVault.create(ethers.Contract, signer);
+const { netOut } = await multiVault.quoteSwap(CONTRACTS.USDCToken, CONTRACTS.MYRToken, 100_000000n);
+const minOut = (netOut * 9950n) / 10000n; // 0.50% slippage guard
+await multiVault.swapExactIn(CONTRACTS.USDCToken, CONTRACTS.MYRToken, 100_000000n, minOut, signer.address, Math.floor(Date.now() / 1000) + 600);
+
+// 3. Autonomous 1:1 Cross-Chain Bridge Vault (Arbitrum / BSC / Polygon <-> Warga L1)
+const bridge = WargaBridgeVault.create(ethers.Contract, signer);
+await bridge.lockForBridge(CONTRACTS.USDCToken, 100_000000n, 882026, signer.address);
+
+// 4. On-Chain Token & Logo Registry + Regional Token Metadata
+const registry = WargaTokenRegistry.create(ethers.Contract, provider);
+const myrMeta = await WargaRegionalToken.create(ethers.Contract, provider, CONTRACTS.MYRToken).getMetadata();
+
+// 5. Escrow, AMM Pool & Soulbound e-KYC Badge
 const escrow = WargaEscrow.create(ethers.Contract, signer);
 await escrow.lockOrder(ethers.id("ORD-001"), merchantAddr, parseWrg("50000"));
-// If undisputed & past expiry, buyer reclaims funds directly:
-// await escrow.claimExpiredOrder(ethers.id("ORD-001"));
-
 const pool = WargaPool.create(ethers.Contract, provider);
-const { amountOut, minAmountOut } = await pool.quoteSwap(CONTRACTS.WargaCoin, parseWrg("100"), 50);
-
+const { amountOut } = await pool.quoteSwap(CONTRACTS.WargaCoin, parseWrg("100"), 50);
 const badge = WargaKycBadge.create(ethers.Contract, provider);
-const { isErc5192, isLocked, owner } = await badge.verifyBadge(1);
+const { isErc5192, isLocked } = await badge.verifyBadge(1);
 ```
 
 ## Quick Start & Structured Error Handling
@@ -145,25 +184,45 @@ const [isErc5192, isLocked] = await Promise.all([
 // Full verify & minter script: examples/kyc-badge/check-and-mint-badge.js
 ```
 
-## Verified Contract Addresses (`Chain ID 882026`)
+## Verified Contract Addresses (`Chain ID 882026` — Synced with `warga-contracts v2.1.0`)
 
-| Contract | Address | Source Code |
+### Core Protocol, Autonomous Vaults & Cross-Chain Bridge
+
+| Contract | Address | Source Code (`Vyper 0.4.3`) |
 | :--- | :--- | :--- |
 | `WargaCoin` (`WRG`) | `0x71c7656ec7ab88b098defb751b7401b5f6d8976f` | [WargaCoin.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaCoin.vy) |
+| `WargaMultiCurrencyVault` | `0xf5ae069f0ca51cab83ef4a57769f90164e206e65` | [WargaMultiCurrencyVault.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaMultiCurrencyVault.vy) |
+| `WargaBridgeVault` | `0xa0612232b5afdc09315b5a20394e38586c78bed6` | [WargaBridgeVault.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaBridgeVault.vy) |
+| `WargaTokenRegistry` | `0x4d272b4ae298ce31bed33a1f821e5250322b38dd` | [WargaTokenRegistry.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaTokenRegistry.vy) |
+| `WargaSwapV3Pool` | `0xc6e96ec9b017e3c924e6a0332a89e839dffcbbe7` | [WargaSwapV3Pool.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaSwapV3Pool.vy) |
 | `WrgVault` | `0xb59057f75ab910c587993d84a56da7c5b8442fdc` | [WrgVault.vy](https://github.com/Faang21/warga-contracts/blob/main/WrgVault.vy) |
 | `MerchantEscrow` | `0x8fab0a68e8f0722c20f1285c30fb97d735e575fe` | [MerchantEscrow.vy](https://github.com/Faang21/warga-contracts/blob/main/MerchantEscrow.vy) |
 | `MerchantKYCBadgeNFT` | `0x05c622c9664b2876e0dd69fcbb20f0aaef3becc1` | [MerchantKYCBadgeNFT.vy](https://github.com/Faang21/warga-contracts/blob/main/MerchantKYCBadgeNFT.vy) |
-| `WargaSwapV3Pool` | `0xc6e96ec9b017e3c924e6a0332a89e839dffcbbe7` | [WargaSwapV3Pool.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaSwapV3Pool.vy) |
 | `ValidatorRegistry` | `0x069ccee0cb1fc3ee67eb0772188b1fdd1103df9e` | [ValidatorRegistry.vy](https://github.com/Faang21/warga-contracts/blob/main/ValidatorRegistry.vy) |
-| `IDRToken` | `0x4044b274536c7e4d371cfe47f9c3dd4d7811b26c` | [IDRToken.vy](https://github.com/Faang21/warga-contracts/blob/main/IDRToken.vy) |
-| `USDTToken` | `0x99ed79a6435be307d025d61831c8688b2a7ff7cb` | [USDTToken.vy](https://github.com/Faang21/warga-contracts/blob/main/USDTToken.vy) |
-| `JPYToken` | `0xbae92c718537c5e4eb8b230bc060af4a43450536` | [JPYToken.vy](https://github.com/Faang21/warga-contracts/blob/main/JPYToken.vy) |
+| `QuantumGuardVault` | *(Per-vault deploy via `ABIS.QuantumGuardVault`)* | [QuantumGuardVault.vy](https://github.com/Faang21/warga-contracts/blob/main/QuantumGuardVault.vy) |
 
-> **Network Scope Note:** The addresses above are live genesis-deployed contracts on **Warga Network L1 (Chain ID `882026`)** (verifiable via `eth_getCode` against `https://warganetwork.org/rpc`). **Arbitrum One** deployment addresses will be published here only after independent third-party audit completion of `warga-contracts` `v2.0.0-rc1` (and will use native Arbitrum USDC/USDT instead of custodial fiat wrappers).
+### Multi-Currency ASEAN / APAC & Stablecoin Settlement Contracts (`12` Settlement Tokens + `WRG`)
+
+| Contract | Currency / Region | Address | Source Code (`Vyper 0.4.3`) |
+| :--- | :--- | :--- | :--- |
+| `IDRToken` | `IDR` 🇮🇩 Indonesia | `0x4044b274536c7e4d371cfe47f9c3dd4d7811b26c` | [IDRToken.vy](https://github.com/Faang21/warga-contracts/blob/main/IDRToken.vy) |
+| `USDTToken` | `USDT` Global USD | `0x99ed79a6435be307d025d61831c8688b2a7ff7cb` | [USDTToken.vy](https://github.com/Faang21/warga-contracts/blob/main/USDTToken.vy) |
+| `USDCToken` | `USDC` Global USD | `0xf2882d309c0c8711df113ab8336627936183cd38` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
+| `JPYToken` | `JPY` 🇯🇵 Japan | `0xbae92c718537c5e4eb8b230bc060af4a43450536` | [JPYToken.vy](https://github.com/Faang21/warga-contracts/blob/main/JPYToken.vy) |
+| `MYRToken` | `MYR` 🇲🇾 Malaysia | `0x485fcbabe014fbb9b0b05942d8121d3d08cef15a` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
+| `THBToken` | `THB` 🇹🇭 Thailand | `0x22d8a9d24ba4088435e38fd32f007da8a734cfc0` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
+| `SGDToken` | `SGD` 🇸🇬 Singapore | `0x8b5bb89e1c68c9b82d4fbce502d1c80d4dfe19e3` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
+| `AUDToken` | `AUD` 🇦🇺 Australia | `0xacfb55cf63212e8c38e43465b2367939438fb94a` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
+| `VNDToken` | `VND` 🇻🇳 Vietnam | `0x8e77b07cc64aba56a6fc5ff8578174685e96d6d8` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
+| `KHRToken` | `KHR` 🇰🇭 Cambodia | `0xd0ba1b489822955e996569d16f2caa62c1267c60` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
+| `BNDToken` | `BND` 🇧🇳 Brunei | `0x2dfd24cd7d46754e67c811eec033dc742ac3023b` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
+| `PHPToken` | `PHP` 🇵🇭 Philippines | `0xd0641e4ec24da458ee124ae5ac075b9459a4b274` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
+
+> **Network Scope Note:** All 21 deployed contract addresses above are live on **Warga Network L1 (Chain ID `882026`)** and empirically verifiable via `eth_getCode` against `https://warganetwork.org/rpc` (and standby DR node DC-2). **Arbitrum One** deployment addresses will be added after independent third-party audit completion of `warga-contracts v2.1.0`.
 
 ## Developer Resources Included
 
-- **Uniswap-Standard TokenList:** [`tokenlist/warga.tokenlist.json`](tokenlist/warga.tokenlist.json) (`WRG`, `IDR`, `USDT`, `JPY` — `Chain ID 882026`, `18` decimals)
+- **Uniswap-Standard TokenList (`13` Tokens):** [`tokenlist/warga.tokenlist.json`](tokenlist/warga.tokenlist.json) (`WRG`, `IDR`, `USDT`, `USDC`, `JPY`, `MYR`, `THB`, `SGD`, `AUD`, `VND`, `KHR`, `BND`, `PHP` — `Chain ID 882026`, with verified `logoURI` & `flagURI`)
 - **OpenAPI 3.0.3 Public API Spec (Postman / Swagger ready, 8 live endpoints incl. NIST FIPS 204 ML-DSA-65):** [`openapi/warga-public-api.yaml`](openapi/warga-public-api.yaml)
 - **Post-Quantum NIST FIPS 204 (`ML-DSA-65`) + `QuantumGuardVault` Example:** [`examples/quantum/mldsa65-sign-and-verify.js`](examples/quantum/mldsa65-sign-and-verify.js)
 - **Examples:** [`examples/escrow/`](examples/escrow/lock-and-release.js), [`examples/swap/`](examples/swap/quote-and-swap.js), [`examples/kyc-badge/`](examples/kyc-badge/check-and-mint-badge.js), [`examples/hardhat/`](examples/hardhat/hardhat.config.js), [`examples/foundry/`](examples/foundry/foundry.toml), [`examples/merchant-webhook/`](examples/merchant-webhook/verify-webhook.js)
