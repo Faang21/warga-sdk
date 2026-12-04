@@ -46,7 +46,7 @@ test("dual ESM + CommonJS parity: dist/index.cjs matches src/index.js exports", 
   const cjs = require(path.join(ROOT, "dist/index.cjs"));
   assert.equal(cjs.WARGA_MAINNET.id, WARGA_MAINNET.id);
   assert.equal(cjs.CONTRACTS.WargaCoin, CONTRACTS.WargaCoin);
-  assert.equal(Object.keys(cjs.ABIS).length, 10);
+  assert.equal(Object.keys(cjs.ABIS).length, 14);
   assert.equal(cjs.formatWrg(cjs.parseWrg("12.5")), "12.5");
   assert.equal(typeof cjs.WargaClient, "function");
   assert.equal(typeof cjs.WargaRpcError, "function");
@@ -65,13 +65,15 @@ test("network constants match Warga Network L1 Mainnet (882026) and Testnet (202
   assert.equal(WARGA_TESTNET.testnet, true);
 });
 
-test("all 9 deployed contract addresses and Vyper 0.4.3 ABIs are valid", () => {
+test("all 21 deployed contract addresses and 14 Vyper 0.4.3 ABIs are valid", () => {
   const names = Object.keys(CONTRACTS);
-  assert.equal(names.length, 9);
+  assert.equal(names.length, 21);
+  const regionalSet = new Set(["USDCToken","MYRToken","THBToken","SGDToken","AUDToken","VNDToken","KHRToken","BNDToken","PHPToken"]);
   for (const name of names) {
     assert.equal(isValidAddress(CONTRACTS[name]), true, `Invalid address for ${name}`);
-    assert.equal(Array.isArray(ABIS[name]), true, `Missing ABI array for ${name}`);
-    assert.ok(ABIS[name].length > 5, `ABI too small for ${name}`);
+    const abiKey = regionalSet.has(name) ? "WargaRegionalToken" : name;
+    assert.equal(Array.isArray(ABIS[abiKey]), true, `Missing ABI array for ${abiKey}`);
+    assert.ok(ABIS[abiKey].length > 5, `ABI too small for ${abiKey}`);
   }
   const wrgFuncs = ABIS.WargaCoin.filter((e) => e.type === "function").map((e) => e.name);
   assert.equal(wrgFuncs.includes("mint"), false, "WargaCoin ABI must not expose mint()");
@@ -123,18 +125,27 @@ test("WargaClient handles JSON-RPC calls, structured WargaRpcError, and invalid 
   );
 });
 
-test("Uniswap TokenList (tokenlist/warga.tokenlist.json) matches live contracts & 18 decimals", () => {
+test("Uniswap TokenList (tokenlist/warga.tokenlist.json) matches all 13 live contracts & metadata", () => {
   const list = JSON.parse(fs.readFileSync(path.join(ROOT, "tokenlist/warga.tokenlist.json"), "utf8"));
-  assert.equal(list.tokens.length, 4);
+  assert.equal(list.tokens.length, 13);
   const expectedMap = {
     WRG: CONTRACTS.WargaCoin,
     IDR: CONTRACTS.IDRToken,
     USDT: CONTRACTS.USDTToken,
+    USDC: CONTRACTS.USDCToken,
     JPY: CONTRACTS.JPYToken,
+    MYR: CONTRACTS.MYRToken,
+    THB: CONTRACTS.THBToken,
+    SGD: CONTRACTS.SGDToken,
+    AUD: CONTRACTS.AUDToken,
+    VND: CONTRACTS.VNDToken,
+    KHR: CONTRACTS.KHRToken,
+    BND: CONTRACTS.BNDToken,
+    PHP: CONTRACTS.PHPToken,
   };
   for (const tok of list.tokens) {
     assert.equal(tok.chainId, 882026);
-    assert.equal(tok.decimals, 18);
+    assert.ok(tok.decimals === 18 || tok.decimals === 6, `Unexpected decimals for ${tok.symbol}`);
     assert.equal(tok.address.toLowerCase(), expectedMap[tok.symbol].toLowerCase());
     assert.ok(tok.logoURI.startsWith("https://warganetwork.org/"));
   }
@@ -374,4 +385,56 @@ test("WargaQuantumVault helper & v2.0.0-rc2 anti-frontrun rotate_anchor + 2-step
   const require = createRequire(import.meta.url);
   const cjs = require("../dist/index.cjs");
   assert.equal(typeof cjs.WargaQuantumVault, "function");
+});
+
+test("v1.5.0: All 14 Vyper 0.4.3 ABIs, MultiCurrencyVault, BridgeVault, Registry, RegionalToken & 13-token TokenList", async () => {
+  const {
+    WargaMultiCurrencyVault,
+    WargaBridgeVault,
+    WargaTokenRegistry,
+    WargaRegionalToken,
+  } = await import("../src/index.js");
+
+  assert.equal(Object.keys(ABIS).length, 14);
+  for (const name of ["WargaMultiCurrencyVault", "WargaBridgeVault", "WargaRegionalToken", "WargaTokenRegistry"]) {
+    assert.ok(Array.isArray(ABIS[name]) && ABIS[name].length > 5, `Missing ABI for ${name}`);
+  }
+  assert.equal(CONTRACTS.WargaMultiCurrencyVault, "0xf5ae069f0ca51cab83ef4a57769f90164e206e65");
+  assert.equal(CONTRACTS.WargaBridgeVault, "0xa0612232b5afdc09315b5a20394e38586c78bed6");
+  assert.equal(CONTRACTS.WargaTokenRegistry, "0x4d272b4ae298ce31bed33a1f821e5250322b38dd");
+  assert.equal(CONTRACTS.MYRToken, "0x485fcbabe014fbb9b0b05942d8121d3d08cef15a");
+
+  const mv = new WargaMultiCurrencyVault({
+    quote_swap: async () => [415000000000000000000n, 1250000000000000000n, 200000000000000000n],
+  });
+  const q = await mv.quoteSwap(CONTRACTS.USDCToken, CONTRACTS.MYRToken, 100_000000n);
+  assert.equal(q.netOut, 415000000000000000000n);
+
+  const bv = new WargaBridgeVault({
+    processed_deposits: async () => true,
+  });
+  assert.equal(await bv.isDepositProcessed("0x" + "11".repeat(32)), true);
+
+  const reg = new WargaTokenRegistry({
+    token_count: async () => 13n,
+  });
+  assert.equal(await reg.getTokenCount(), 13n);
+
+  const rt = new WargaRegionalToken({
+    name: async () => "Warga Ringgit Malaysia",
+    symbol: async () => "MYR",
+    country_code: async () => "MY",
+    logo_uri: async () => "https://warganetwork.org/assets/tokens/myr.png",
+    flag_uri: async () => "https://warganetwork.org/assets/tokens/myr.png",
+    token_uri: async () => '{"symbol":"MYR"}',
+  });
+  const md = await rt.getMetadata();
+  assert.equal(md.symbol, "MYR");
+
+  const require = createRequire(import.meta.url);
+  const cjs = require("../dist/index.cjs");
+  assert.equal(typeof cjs.WargaMultiCurrencyVault, "function");
+  assert.equal(typeof cjs.WargaBridgeVault, "function");
+  assert.equal(typeof cjs.WargaTokenRegistry, "function");
+  assert.equal(typeof cjs.WargaRegionalToken, "function");
 });

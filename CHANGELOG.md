@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 — 2026-12-04
+- **Synced with `warga-contracts v2.1.0` (`14` verified Vyper `0.4.3` contracts):**
+  - Added full browser-native ABIs & `CONTRACTS` addresses for `WargaMultiCurrencyVault`, `WargaBridgeVault`, `WargaRegionalToken`, `WargaTokenRegistry`, and all 9 ASEAN/APAC regional settlement tokens (`USDC`, `MYR`, `THB`, `SGD`, `AUD`, `VND`, `KHR`, `BND`, `PHP`).
+  - Added high-level helpers: `WargaMultiCurrencyVault`, `WargaBridgeVault`, `WargaTokenRegistry`, and `WargaRegionalToken` (exported in both ESM and CJS `dist/index.cjs`).
+  - Added `WargaClient.getLiveOracleRates()` and `WargaClient.getTokenList()`.
+  - Updated `tokenlist/warga.tokenlist.json` to all 13 official L1 tokens with verified `logoURI` and `flagURI`.
+
+
 All notable changes to `@warganetwork/sdk` are documented in this file.
 
 ## [1.4.1] - 2026-12-04

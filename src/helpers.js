@@ -186,3 +186,111 @@ export class WargaQuantumVault {
     return this.contract.rotate_anchor(secretPreimage, nextPqAnchor);
   }
 }
+
+/**
+ * High-level helper wrapper for WargaMultiCurrencyVault.vy v2.1 (13-currency autonomous swap vault
+ * with live oracle staleness/deviation circuit breakers, slippage protection, and QuantumGuard commit-reveal).
+ */
+export class WargaMultiCurrencyVault {
+  constructor(contract) {
+    if (!contract) throw new Error("Pass an initialized WargaMultiCurrencyVault contract instance.");
+    this.contract = contract;
+  }
+
+  static create(ethersContractCtor, signerOrProvider, address = CONTRACTS.WargaMultiCurrencyVault) {
+    return new WargaMultiCurrencyVault(new ethersContractCtor(address, ABIS.WargaMultiCurrencyVault, signerOrProvider));
+  }
+
+  async quoteSwap(tokenIn, tokenOut, amountInWei) {
+    const [netOut, feeTotal, burnAmt] = await this.contract.quote_swap(tokenIn, tokenOut, amountInWei);
+    return { netOut: BigInt(netOut), feeTotal: BigInt(feeTotal), burnAmount: BigInt(burnAmt) };
+  }
+
+  async swapExactIn(tokenIn, tokenOut, amountInWei, minAmountOutWei, recipient, deadline) {
+    return this.contract.swap_exact_in(tokenIn, tokenOut, amountInWei, minAmountOutWei, recipient, deadline);
+  }
+
+  async commitQuantumSwap(commitmentBytes32) {
+    return this.contract.commit_quantum_swap(commitmentBytes32);
+  }
+
+  async revealAndSwap(recipient, tokenIn, tokenOut, amountInWei, minAmountOutWei, deadline, saltBytes32) {
+    return this.contract.reveal_and_swap(recipient, tokenIn, tokenOut, amountInWei, minAmountOutWei, deadline, saltBytes32);
+  }
+}
+
+/**
+ * High-level helper wrapper for WargaBridgeVault.vy v2.1 (autonomous 1:1 cross-chain lock & release vault
+ * deployable on Arbitrum One, BSC, Polygon, Base, Ethereum, and Warga Network L1).
+ */
+export class WargaBridgeVault {
+  constructor(contract) {
+    if (!contract) throw new Error("Pass an initialized WargaBridgeVault contract instance.");
+    this.contract = contract;
+  }
+
+  static create(ethersContractCtor, signerOrProvider, address = CONTRACTS.WargaBridgeVault) {
+    return new WargaBridgeVault(new ethersContractCtor(address, ABIS.WargaBridgeVault, signerOrProvider));
+  }
+
+  async lockForBridge(token, amountWei, targetChainId, recipient) {
+    return this.contract.lock_for_bridge(token, amountWei, targetChainId, recipient);
+  }
+
+  async releaseFromBridge(depositId, token, recipient, amountWei, sourceChainId, pqcAttestationHash) {
+    return this.contract.release_from_bridge(depositId, token, recipient, amountWei, sourceChainId, pqcAttestationHash);
+  }
+
+  async isDepositProcessed(depositId) {
+    return this.contract.processed_deposits(depositId);
+  }
+}
+
+/**
+ * High-level helper wrapper for WargaTokenRegistry.vy v2.1 (on-chain 13-token logo & flag directory).
+ */
+export class WargaTokenRegistry {
+  constructor(contract) {
+    if (!contract) throw new Error("Pass an initialized WargaTokenRegistry contract instance.");
+    this.contract = contract;
+  }
+
+  static create(ethersContractCtor, signerOrProvider, address = CONTRACTS.WargaTokenRegistry) {
+    return new WargaTokenRegistry(new ethersContractCtor(address, ABIS.WargaTokenRegistry, signerOrProvider));
+  }
+
+  async getTokenBySymbol(symbol) {
+    return this.contract.get_token_by_symbol(symbol);
+  }
+
+  async getTokenCount() {
+    return this.contract.token_count();
+  }
+}
+
+/**
+ * High-level helper wrapper for WargaRegionalToken.vy v2.1 (ASEAN/APAC ERC-20 with on-chain logo_uri & flag_uri).
+ */
+export class WargaRegionalToken {
+  constructor(contract) {
+    if (!contract) throw new Error("Pass an initialized WargaRegionalToken contract instance.");
+    this.contract = contract;
+  }
+
+  static create(ethersContractCtor, signerOrProvider, address) {
+    if (!address) throw new Error("Pass a deployed WargaRegionalToken contract address (e.g. CONTRACTS.MYRToken).");
+    return new WargaRegionalToken(new ethersContractCtor(address, ABIS.WargaRegionalToken, signerOrProvider));
+  }
+
+  async getMetadata() {
+    const [name, symbol, countryCode, logoUri, flagUri, tokenUri] = await Promise.all([
+      this.contract.name(),
+      this.contract.symbol(),
+      this.contract.country_code(),
+      this.contract.logo_uri(),
+      this.contract.flag_uri(),
+      this.contract.token_uri(),
+    ]);
+    return { name, symbol, countryCode, logoUri, flagUri, tokenUri };
+  }
+}

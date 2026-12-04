@@ -19,11 +19,15 @@ const ABI_NAMES = [
   "JPYToken",
   "WargaSwapV3Pool",
   "QuantumGuardVault",
+  "WargaMultiCurrencyVault",
+  "WargaBridgeVault",
+  "WargaRegionalToken",
+  "WargaTokenRegistry",
 ];
 
 // 1. Rebuild browser-native src/abis/index.js (pure JS, zero runtime filesystem imports)
 const abiLines = [
-  "// Auto-generated pure browser-native Vyper 0.4.3 ABIs (synced with warga-contracts v2.0.0-rc2)",
+  "// Auto-generated pure browser-native Vyper 0.4.3 ABIs (synced with warga-contracts v2.1.0)",
 ];
 for (const name of ABI_NAMES) {
   const raw = JSON.parse(fs.readFileSync(path.join(ROOT, `src/abis/${name}.abi.json`), "utf8"));
@@ -54,7 +58,7 @@ const cjsHlp = hlpSrc
   .replace(/^export class /gm, "class ");
 
 const cjsOut = `"use strict";
-// Auto-generated CommonJS bundle for @warganetwork/sdk v1.4.1 (dual ESM + CJS support)
+// Auto-generated CommonJS bundle for @warganetwork/sdk v1.5.0 (dual ESM + CJS support)
 
 ${cjsAbis}
 
@@ -77,12 +81,20 @@ module.exports = {
   JPYTokenAbi,
   WargaSwapV3PoolAbi,
   QuantumGuardVaultAbi,
+  WargaMultiCurrencyVaultAbi,
+  WargaBridgeVaultAbi,
+  WargaRegionalTokenAbi,
+  WargaTokenRegistryAbi,
   WargaClient,
   WargaRpcError,
   WargaEscrow,
   WargaPool,
   WargaKycBadge,
   WargaQuantumVault,
+  WargaMultiCurrencyVault,
+  WargaBridgeVault,
+  WargaTokenRegistry,
+  WargaRegionalToken,
   formatWrg,
   parseWrg,
   isValidAddress,

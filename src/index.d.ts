@@ -189,3 +189,37 @@ export declare class WargaQuantumVault {
   ): Promise<any>;
   rotateAnchor(secretPreimage: Uint8Array | string, nextPqAnchor: string): Promise<any>;
 }
+
+export declare class WargaMultiCurrencyVault {
+  contract: any;
+  constructor(contract: any);
+  static create(ethersContractCtor: any, signerOrProvider: any, address?: string): WargaMultiCurrencyVault;
+  quoteSwap(tokenIn: string, tokenOut: string, amountInWei: bigint): Promise<{ netOut: bigint; feeTotal: bigint; burnAmount: bigint }>;
+  swapExactIn(tokenIn: string, tokenOut: string, amountInWei: bigint, minAmountOutWei: bigint, recipient: string, deadline: bigint | number): Promise<any>;
+  commitQuantumSwap(commitmentBytes32: string): Promise<any>;
+  revealAndSwap(recipient: string, tokenIn: string, tokenOut: string, amountInWei: bigint, minAmountOutWei: bigint, deadline: bigint | number, saltBytes32: string): Promise<any>;
+}
+
+export declare class WargaBridgeVault {
+  contract: any;
+  constructor(contract: any);
+  static create(ethersContractCtor: any, signerOrProvider: any, address?: string): WargaBridgeVault;
+  lockForBridge(token: string, amountWei: bigint, targetChainId: bigint | number, recipient: string): Promise<any>;
+  releaseFromBridge(depositId: string, token: string, recipient: string, amountWei: bigint, sourceChainId: bigint | number, pqcAttestationHash: string): Promise<any>;
+  isDepositProcessed(depositId: string): Promise<boolean>;
+}
+
+export declare class WargaTokenRegistry {
+  contract: any;
+  constructor(contract: any);
+  static create(ethersContractCtor: any, signerOrProvider: any, address?: string): WargaTokenRegistry;
+  getTokenBySymbol(symbol: string): Promise<any>;
+  getTokenCount(): Promise<bigint>;
+}
+
+export declare class WargaRegionalToken {
+  contract: any;
+  constructor(contract: any);
+  static create(ethersContractCtor: any, signerOrProvider: any, address: string): WargaRegionalToken;
+  getMetadata(): Promise<{ name: string; symbol: string; countryCode: string; logoUri: string; flagUri: string; tokenUri: string }>;
+}

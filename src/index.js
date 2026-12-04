@@ -10,6 +10,10 @@ import {
   JPYTokenAbi,
   WargaSwapV3PoolAbi,
   QuantumGuardVaultAbi,
+  WargaMultiCurrencyVaultAbi,
+  WargaBridgeVaultAbi,
+  WargaRegionalTokenAbi,
+  WargaTokenRegistryAbi,
 } from "./abis/index.js";
 
 export {
@@ -24,6 +28,10 @@ export {
   JPYTokenAbi,
   WargaSwapV3PoolAbi,
   QuantumGuardVaultAbi,
+  WargaMultiCurrencyVaultAbi,
+  WargaBridgeVaultAbi,
+  WargaRegionalTokenAbi,
+  WargaTokenRegistryAbi,
 };
 
 /**
@@ -94,6 +102,18 @@ export const CONTRACTS = Object.freeze({
   USDTToken: "0x99ed79a6435be307d025d61831c8688b2a7ff7cb",
   JPYToken: "0xbae92c718537c5e4eb8b230bc060af4a43450536",
   WargaSwapV3Pool: "0xc6e96ec9b017e3c924e6a0332a89e839dffcbbe7",
+  WargaMultiCurrencyVault: "0xf5ae069f0ca51cab83ef4a57769f90164e206e65",
+  WargaBridgeVault: "0xa0612232b5afdc09315b5a20394e38586c78bed6",
+  WargaTokenRegistry: "0x4d272b4ae298ce31bed33a1f821e5250322b38dd",
+  USDCToken: "0xf2882d309c0c8711df113ab8336627936183cd38",
+  MYRToken: "0x485fcbabe014fbb9b0b05942d8121d3d08cef15a",
+  THBToken: "0x22d8a9d24ba4088435e38fd32f007da8a734cfc0",
+  SGDToken: "0x8b5bb89e1c68c9b82d4fbce502d1c80d4dfe19e3",
+  AUDToken: "0xacfb55cf63212e8c38e43465b2367939438fb94a",
+  VNDToken: "0x8e77b07cc64aba56a6fc5ff8578174685e96d6d8",
+  KHRToken: "0xd0ba1b489822955e996569d16f2caa62c1267c60",
+  BNDToken: "0x2dfd24cd7d46754e67c811eec033dc742ac3023b",
+  PHPToken: "0xd0641e4ec24da458ee124ae5ac075b9459a4b274",
 });
 
 /**
@@ -517,9 +537,33 @@ export class WargaClient {
       return { success: true, analysis: localAnalysis };
     }
   }
+  async getLiveOracleRates() {
+    const res = await this.fetchImpl(`${this.apiBaseUrl}/api/dex/oracle/rates`);
+    if (!res.ok) {
+      throw new WargaRpcError(`Live Oracle HTTP ${res.status}`, { status: res.status });
+    }
+    return res.json();
+  }
+
+  async getTokenList() {
+    const res = await this.fetchImpl(`${this.apiBaseUrl}/tokenlist.json`);
+    if (!res.ok) {
+      throw new WargaRpcError(`TokenList HTTP ${res.status}`, { status: res.status });
+    }
+    return res.json();
+  }
 }
 
-export { WargaEscrow, WargaPool, WargaKycBadge, WargaQuantumVault } from "./helpers.js";
+export {
+  WargaEscrow,
+  WargaPool,
+  WargaKycBadge,
+  WargaQuantumVault,
+  WargaMultiCurrencyVault,
+  WargaBridgeVault,
+  WargaTokenRegistry,
+  WargaRegionalToken,
+} from "./helpers.js";
 
 export default {
   WARGA_MAINNET,
