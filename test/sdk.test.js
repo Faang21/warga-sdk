@@ -65,9 +65,9 @@ test("network constants match Warga Network L1 Mainnet (882026) and Testnet (202
   assert.equal(WARGA_TESTNET.testnet, true);
 });
 
-test("all 21 deployed contract addresses and 14 Vyper 0.4.3 ABIs are valid", () => {
+test("all 22 deployed contract addresses and 14 Vyper 0.4.3 ABIs are valid", () => {
   const names = Object.keys(CONTRACTS);
-  assert.equal(names.length, 21);
+  assert.equal(names.length, 22);
   const regionalSet = new Set(["USDCToken","MYRToken","THBToken","SGDToken","AUDToken","VNDToken","KHRToken","BNDToken","PHPToken"]);
   for (const name of names) {
     assert.equal(isValidAddress(CONTRACTS[name]), true, `Invalid address for ${name}`);

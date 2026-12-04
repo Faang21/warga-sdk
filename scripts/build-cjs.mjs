@@ -58,7 +58,7 @@ const cjsHlp = hlpSrc
   .replace(/^export class /gm, "class ");
 
 const cjsOut = `"use strict";
-// Auto-generated CommonJS bundle for @warganetwork/sdk v1.5.0 (dual ESM + CJS support)
+// Auto-generated CommonJS bundle for @warganetwork/sdk v1.5.1 (dual ESM + CJS support)
 
 ${cjsAbis}
 

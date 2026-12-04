@@ -199,7 +199,7 @@ const [isErc5192, isLocked] = await Promise.all([
 | `MerchantEscrow` | `0x8fab0a68e8f0722c20f1285c30fb97d735e575fe` | [MerchantEscrow.vy](https://github.com/Faang21/warga-contracts/blob/main/MerchantEscrow.vy) |
 | `MerchantKYCBadgeNFT` | `0x05c622c9664b2876e0dd69fcbb20f0aaef3becc1` | [MerchantKYCBadgeNFT.vy](https://github.com/Faang21/warga-contracts/blob/main/MerchantKYCBadgeNFT.vy) |
 | `ValidatorRegistry` | `0x069ccee0cb1fc3ee67eb0772188b1fdd1103df9e` | [ValidatorRegistry.vy](https://github.com/Faang21/warga-contracts/blob/main/ValidatorRegistry.vy) |
-| `QuantumGuardVault` | *(Per-vault deploy via `ABIS.QuantumGuardVault`)* | [QuantumGuardVault.vy](https://github.com/Faang21/warga-contracts/blob/main/QuantumGuardVault.vy) |
+| `QuantumGuardVault` | `0x3b4bf11dc77385f73842e4953545234f9cd8c1d6` | [QuantumGuardVault.vy](https://github.com/Faang21/warga-contracts/blob/main/QuantumGuardVault.vy) |
 
 ### Multi-Currency ASEAN / APAC & Stablecoin Settlement Contracts (`12` Settlement Tokens + `WRG`)
 

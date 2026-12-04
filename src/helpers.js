@@ -44,6 +44,18 @@ export class WargaEscrow {
     return this.contract.resolve_dispute(orderId, releaseToMerchant, resolutionNote);
   }
 
+  async submitDisputeEvidence(orderId, evidenceHashBytes32) {
+    return this.contract.submit_dispute_evidence(orderId, evidenceHashBytes32);
+  }
+
+  async resolveDisputeSplit(orderId, merchantAmountWei, resolutionNote) {
+    return this.contract.resolve_dispute_split(orderId, merchantAmountWei, resolutionNote);
+  }
+
+  async claimAbandonedDispute(orderId) {
+    return this.contract.claim_abandoned_dispute(orderId);
+  }
+
   async getOrder(orderId) {
     return this.contract.orders(orderId);
   }
@@ -201,6 +213,18 @@ export class WargaMultiCurrencyVault {
     return new WargaMultiCurrencyVault(new ethersContractCtor(address, ABIS.WargaMultiCurrencyVault, signerOrProvider));
   }
 
+  async depositLiquidity(token, amountWei) {
+    return this.contract.deposit_liquidity(token, amountWei);
+  }
+
+  async withdrawLiquidity(token, sharesWei, minAmountOutWei = 1n) {
+    return this.contract.withdraw_liquidity(token, sharesWei, minAmountOutWei);
+  }
+
+  async submitOraclePrice(token, roundId, priceUsdE8) {
+    return this.contract.submit_oracle_price(token, roundId, priceUsdE8);
+  }
+
   async quoteSwap(tokenIn, tokenOut, amountInWei) {
     const [netOut, feeTotal, burnAmt] = await this.contract.quote_swap(tokenIn, tokenOut, amountInWei);
     return { netOut: BigInt(netOut), feeTotal: BigInt(feeTotal), burnAmount: BigInt(burnAmt) };
@@ -237,8 +261,16 @@ export class WargaBridgeVault {
     return this.contract.lock_for_bridge(token, amountWei, targetChainId, recipient);
   }
 
-  async releaseFromBridge(depositId, token, recipient, amountWei, sourceChainId, pqcAttestationHash) {
-    return this.contract.release_from_bridge(depositId, token, recipient, amountWei, sourceChainId, pqcAttestationHash);
+  async attestRelease(depositId, token, recipient, amountWei, sourceChainId, pqcAttestationHash) {
+    return this.contract.attest_release(depositId, token, recipient, amountWei, sourceChainId, pqcAttestationHash);
+  }
+
+  async finalizeRelease(depositId) {
+    return this.contract.finalize_release(depositId);
+  }
+
+  async vetoRelease(depositId, reason) {
+    return this.contract.veto_release(depositId, reason);
   }
 
   async isDepositProcessed(depositId) {

@@ -16,6 +16,11 @@
         "name": "daily_release_limit",
         "type": "uint256",
         "indexed": false
+      },
+      {
+        "name": "large_release_threshold",
+        "type": "uint256",
+        "indexed": false
       }
     ],
     "anonymous": false,
@@ -62,6 +67,72 @@
       {
         "name": "nonce",
         "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "ReleaseAttested",
+    "inputs": [
+      {
+        "name": "deposit_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "relayer",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "attestations",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "quorum_required",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "ReleaseQueuedForChallenge",
+    "inputs": [
+      {
+        "name": "deposit_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "unlock_at",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "ReleaseVetoed",
+    "inputs": [
+      {
+        "name": "deposit_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "guardian",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "reason",
+        "type": "string",
         "indexed": false
       }
     ],
@@ -133,23 +204,6 @@
     "type": "event"
   },
   {
-    "name": "RelayerUpdated",
-    "inputs": [
-      {
-        "name": "previous_relayer",
-        "type": "address",
-        "indexed": true
-      },
-      {
-        "name": "new_relayer",
-        "type": "address",
-        "indexed": true
-      }
-    ],
-    "anonymous": false,
-    "type": "event"
-  },
-  {
     "name": "GovernanceProposed",
     "inputs": [
       {
@@ -211,6 +265,10 @@
       {
         "name": "_daily_release_limit",
         "type": "uint256"
+      },
+      {
+        "name": "_large_release_threshold",
+        "type": "uint256"
       }
     ],
     "outputs": []
@@ -263,7 +321,7 @@
   {
     "stateMutability": "nonpayable",
     "type": "function",
-    "name": "release_from_bridge",
+    "name": "attest_release",
     "inputs": [
       {
         "name": "_deposit_id",
@@ -290,16 +348,37 @@
         "type": "bytes32"
       }
     ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "finalize_release",
+    "inputs": [
+      {
+        "name": "_deposit_id",
+        "type": "bytes32"
+      }
+    ],
     "outputs": []
   },
   {
     "stateMutability": "nonpayable",
     "type": "function",
-    "name": "set_relayer_quorum",
+    "name": "veto_release",
     "inputs": [
       {
-        "name": "_new_relayer",
-        "type": "address"
+        "name": "_deposit_id",
+        "type": "bytes32"
+      },
+      {
+        "name": "_reason",
+        "type": "string"
       }
     ],
     "outputs": []
@@ -364,6 +443,18 @@
   {
     "stateMutability": "view",
     "type": "function",
+    "name": "MAX_CHALLENGE_PERIOD",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
     "name": "governance",
     "inputs": [],
     "outputs": [
@@ -388,7 +479,7 @@
   {
     "stateMutability": "view",
     "type": "function",
-    "name": "relayer_quorum",
+    "name": "guardian",
     "inputs": [],
     "outputs": [
       {
@@ -418,6 +509,64 @@
       {
         "name": "",
         "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "is_relayer",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "relayers",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "relayer_threshold",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "challenge_period",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
       }
     ]
   },
@@ -471,6 +620,23 @@
     "stateMutability": "view",
     "type": "function",
     "name": "daily_release_limit",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "large_release_threshold",
     "inputs": [
       {
         "name": "arg0",
@@ -553,6 +719,82 @@
     ]
   },
   {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "pending_releases",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "token",
+            "type": "address"
+          },
+          {
+            "name": "recipient",
+            "type": "address"
+          },
+          {
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "name": "source_chain_id",
+            "type": "uint256"
+          },
+          {
+            "name": "pqc_attestation_hash",
+            "type": "bytes32"
+          },
+          {
+            "name": "attestations",
+            "type": "uint256"
+          },
+          {
+            "name": "quorum_reached_at",
+            "type": "uint256"
+          },
+          {
+            "name": "executed",
+            "type": "bool"
+          },
+          {
+            "name": "vetoed",
+            "type": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "release_attested",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "bytes32"
+      },
+      {
+        "name": "arg1",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
     "stateMutability": "nonpayable",
     "type": "constructor",
     "inputs": [
@@ -561,12 +803,24 @@
         "type": "address"
       },
       {
-        "name": "_relayer_quorum",
+        "name": "_guardian",
         "type": "address"
       },
       {
         "name": "_fee_treasury",
         "type": "address"
+      },
+      {
+        "name": "_relayers",
+        "type": "address[]"
+      },
+      {
+        "name": "_relayer_threshold",
+        "type": "uint256"
+      },
+      {
+        "name": "_challenge_period",
+        "type": "uint256"
       }
     ],
     "outputs": []

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.1 — 2026-12-04
+- **Synced with `warga-contracts v2.2.0` (External Technical Review Hardening):**
+  - Updated ABIs & helpers for **`WargaBridgeVault` v2.2** (M-of-N Multi-Relayer `attestRelease`, Optimistic Challenge Window `finalizeRelease`, Guardian `vetoRelease`).
+  - Updated ABIs & helpers for **`WargaMultiCurrencyVault` v2.2** (M-of-N Multi-Oracle `submitOraclePrice`, ERC-4626 LP share `depositLiquidity` & ALWAYS-OPEN `withdrawLiquidity` with `0.20%` fee accrual).
+  - Updated ABIs & helpers for **`MerchantEscrow` v2.2** (`submitDisputeEvidence`, `resolveDisputeSplit`, 14-day permissionless `claimAbandonedDispute`).
+  - Added canonical live L1 address for **`CONTRACTS.QuantumGuardVault`** (`0x3b4bf11dc77385f73842e4953545234f9cd8c1d6`).
+
+
 ## 1.5.0 — 2026-12-04
 - **Synced with `warga-contracts v2.1.0` (`14` verified Vyper `0.4.3` contracts):**
   - Added full browser-native ABIs & `CONTRACTS` addresses for `WargaMultiCurrencyVault`, `WargaBridgeVault`, `WargaRegionalToken`, `WargaTokenRegistry`, and all 9 ASEAN/APAC regional settlement tokens (`USDC`, `MYR`, `THB`, `SGD`, `AUD`, `VND`, `KHR`, `BND`, `PHP`).

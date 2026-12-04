@@ -102,6 +102,7 @@ export const CONTRACTS = Object.freeze({
   USDTToken: "0x99ed79a6435be307d025d61831c8688b2a7ff7cb",
   JPYToken: "0xbae92c718537c5e4eb8b230bc060af4a43450536",
   WargaSwapV3Pool: "0xc6e96ec9b017e3c924e6a0332a89e839dffcbbe7",
+  QuantumGuardVault: "0x3b4bf11dc77385f73842e4953545234f9cd8c1d6",
   WargaMultiCurrencyVault: "0xf5ae069f0ca51cab83ef4a57769f90164e206e65",
   WargaBridgeVault: "0xa0612232b5afdc09315b5a20394e38586c78bed6",
   WargaTokenRegistry: "0x4d272b4ae298ce31bed33a1f821e5250322b38dd",

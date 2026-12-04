@@ -22,11 +22,48 @@
     "type": "event"
   },
   {
-    "name": "OraclePriceUpdated",
+    "name": "OraclePriceSubmitted",
     "inputs": [
       {
         "name": "token",
         "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "oracle",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "round_id",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "price_usd_e8",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "votes",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "OraclePriceCommitted",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "round_id",
+        "type": "uint256",
         "indexed": true
       },
       {
@@ -58,6 +95,43 @@
       },
       {
         "name": "amount",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "shares_minted",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "new_reserve",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "LiquidityWithdrawn",
+    "inputs": [
+      {
+        "name": "provider",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "shares_burned",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "amount_out",
         "type": "uint256",
         "indexed": false
       },
@@ -167,6 +241,28 @@
     "type": "event"
   },
   {
+    "name": "TreasuryFeeClaimed",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "treasury",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
     "name": "GovernanceProposed",
     "inputs": [
       {
@@ -239,18 +335,27 @@
   {
     "stateMutability": "nonpayable",
     "type": "function",
-    "name": "update_oracle_price",
+    "name": "submit_oracle_price",
     "inputs": [
       {
         "name": "_token",
         "type": "address"
       },
       {
+        "name": "_round_id",
+        "type": "uint256"
+      },
+      {
         "name": "_new_price_usd_e8",
         "type": "uint256"
       }
     ],
-    "outputs": []
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
   },
   {
     "stateMutability": "nonpayable",
@@ -263,6 +368,31 @@
       },
       {
         "name": "_amount",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "withdraw_liquidity",
+    "inputs": [
+      {
+        "name": "_token",
+        "type": "address"
+      },
+      {
+        "name": "_shares",
+        "type": "uint256"
+      },
+      {
+        "name": "_min_amount_out",
         "type": "uint256"
       }
     ],
@@ -399,6 +529,23 @@
   {
     "stateMutability": "nonpayable",
     "type": "function",
+    "name": "claim_treasury_fees",
+    "inputs": [
+      {
+        "name": "_token",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
     "name": "set_token_paused",
     "inputs": [
       {
@@ -477,6 +624,18 @@
   {
     "stateMutability": "view",
     "type": "function",
+    "name": "TREASURY_SHARE_BPS",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
     "name": "BURN_SHARE_BPS",
     "inputs": [],
     "outputs": [
@@ -537,7 +696,7 @@
   {
     "stateMutability": "view",
     "type": "function",
-    "name": "oracle_updater",
+    "name": "treasury",
     "inputs": [],
     "outputs": [
       {
@@ -549,12 +708,46 @@
   {
     "stateMutability": "view",
     "type": "function",
-    "name": "treasury",
-    "inputs": [],
+    "name": "is_oracle",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "oracles",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "uint256"
+      }
+    ],
     "outputs": [
       {
         "name": "",
         "type": "address"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "oracle_threshold",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
       }
     ]
   },
@@ -665,6 +858,23 @@
   {
     "stateMutability": "view",
     "type": "function",
+    "name": "treasury_fees",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
     "name": "lp_shares",
     "inputs": [
       {
@@ -725,6 +935,65 @@
       {
         "name": "arg0",
         "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "latest_round_id",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "oracle_round_voted",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "address"
+      },
+      {
+        "name": "arg1",
+        "type": "uint256"
+      },
+      {
+        "name": "arg2",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "oracle_proposal_votes",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "bytes32"
       }
     ],
     "outputs": [
@@ -845,8 +1114,12 @@
         "type": "address"
       },
       {
-        "name": "_oracle_updater",
-        "type": "address"
+        "name": "_oracles",
+        "type": "address[]"
+      },
+      {
+        "name": "_oracle_threshold",
+        "type": "uint256"
       },
       {
         "name": "_treasury",

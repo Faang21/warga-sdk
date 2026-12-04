@@ -1,581 +1,742 @@
 [
-    {
-        "name":  "EscrowLocked",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "buyer",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "merchant",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "amount",
-                           "type":  "uint256",
-                           "indexed":  false
-                       },
-                       {
-                           "name":  "expires_at",
-                           "type":  "uint256",
-                           "indexed":  false
-                       }
-                   ],
-        "anonymous":  false,
-        "type":  "event"
-    },
-    {
-        "name":  "EscrowReleasedByBuyer",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "buyer",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "merchant",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "amount",
-                           "type":  "uint256",
-                           "indexed":  false
-                       }
-                   ],
-        "anonymous":  false,
-        "type":  "event"
-    },
-    {
-        "name":  "EscrowRefundedByMerchant",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "merchant",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "buyer",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "amount",
-                           "type":  "uint256",
-                           "indexed":  false
-                       },
-                       {
-                           "name":  "reason",
-                           "type":  "string",
-                           "indexed":  false
-                       }
-                   ],
-        "anonymous":  false,
-        "type":  "event"
-    },
-    {
-        "name":  "EscrowExpiredClaimed",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "buyer",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "amount",
-                           "type":  "uint256",
-                           "indexed":  false
-                       }
-                   ],
-        "anonymous":  false,
-        "type":  "event"
-    },
-    {
-        "name":  "EscrowDisputed",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "opened_by",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "disputed_at",
-                           "type":  "uint256",
-                           "indexed":  false
-                       },
-                       {
-                           "name":  "reason",
-                           "type":  "string",
-                           "indexed":  false
-                       }
-                   ],
-        "anonymous":  false,
-        "type":  "event"
-    },
-    {
-        "name":  "DisputeResolvedByOperator",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "operator",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "recipient",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "amount",
-                           "type":  "uint256",
-                           "indexed":  false
-                       },
-                       {
-                           "name":  "released_to_merchant",
-                           "type":  "bool",
-                           "indexed":  false
-                       },
-                       {
-                           "name":  "resolution_note",
-                           "type":  "string",
-                           "indexed":  false
-                       }
-                   ],
-        "anonymous":  false,
-        "type":  "event"
-    },
-    {
-        "name":  "OperatorProposed",
-        "inputs":  [
-                       {
-                           "name":  "current_operator",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "pending_operator",
-                           "type":  "address",
-                           "indexed":  true
-                       }
-                   ],
-        "anonymous":  false,
-        "type":  "event"
-    },
-    {
-        "name":  "OperatorTransferred",
-        "inputs":  [
-                       {
-                           "name":  "previous_operator",
-                           "type":  "address",
-                           "indexed":  true
-                       },
-                       {
-                           "name":  "new_operator",
-                           "type":  "address",
-                           "indexed":  true
-                       }
-                   ],
-        "anonymous":  false,
-        "type":  "event"
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
-        "name":  "lock_order",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32"
-                       },
-                       {
-                           "name":  "merchant",
-                           "type":  "address"
-                       },
-                       {
-                           "name":  "amount",
-                           "type":  "uint256"
-                       }
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "bool"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
-        "name":  "lock_order_with_timeout",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32"
-                       },
-                       {
-                           "name":  "merchant",
-                           "type":  "address"
-                       },
-                       {
-                           "name":  "amount",
-                           "type":  "uint256"
-                       },
-                       {
-                           "name":  "timeout_sec",
-                           "type":  "uint256"
-                       }
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "bool"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
-        "name":  "release_escrow",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32"
-                       }
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "bool"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
-        "name":  "refund_escrow",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32"
-                       },
-                       {
-                           "name":  "reason",
-                           "type":  "string"
-                       }
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "bool"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
-        "name":  "claim_expired_order",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32"
-                       }
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "bool"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
-        "name":  "open_dispute",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32"
-                       },
-                       {
-                           "name":  "reason",
-                           "type":  "string"
-                       }
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "bool"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
-        "name":  "resolve_dispute",
-        "inputs":  [
-                       {
-                           "name":  "order_id",
-                           "type":  "bytes32"
-                       },
-                       {
-                           "name":  "release_to_merchant",
-                           "type":  "bool"
-                       },
-                       {
-                           "name":  "resolution_note",
-                           "type":  "string"
-                       }
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "bool"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
-        "name":  "propose_operator",
-        "inputs":  [
-                       {
-                           "name":  "new_operator",
-                           "type":  "address"
-                       }
-                   ],
-        "outputs":  [
-
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
-        "name":  "accept_operator",
-        "inputs":  [
-
-                   ],
-        "outputs":  [
-
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "function",
-        "name":  "recover_stray_token",
-        "inputs":  [
-                       {
-                           "name":  "token",
-                           "type":  "address"
-                       },
-                       {
-                           "name":  "to",
-                           "type":  "address"
-                       },
-                       {
-                           "name":  "amount",
-                           "type":  "uint256"
-                       }
-                   ],
-        "outputs":  [
-
-                    ]
-    },
-    {
-        "stateMutability":  "view",
-        "type":  "function",
-        "name":  "MIN_TIMEOUT",
-        "inputs":  [
-
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "uint256"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "view",
-        "type":  "function",
-        "name":  "DEFAULT_TIMEOUT",
-        "inputs":  [
-
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "uint256"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "view",
-        "type":  "function",
-        "name":  "MAX_TIMEOUT",
-        "inputs":  [
-
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "uint256"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "view",
-        "type":  "function",
-        "name":  "DISPUTE_TIMELOCK",
-        "inputs":  [
-
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "uint256"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "view",
-        "type":  "function",
-        "name":  "orders",
-        "inputs":  [
-                       {
-                           "name":  "arg0",
-                           "type":  "bytes32"
-                       }
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "tuple",
-                            "components":  [
-                                               {
-                                                   "name":  "buyer",
-                                                   "type":  "address"
-                                               },
-                                               {
-                                                   "name":  "merchant",
-                                                   "type":  "address"
-                                               },
-                                               {
-                                                   "name":  "amount",
-                                                   "type":  "uint256"
-                                               },
-                                               {
-                                                   "name":  "expires_at",
-                                                   "type":  "uint256"
-                                               },
-                                               {
-                                                   "name":  "disputed_at",
-                                                   "type":  "uint256"
-                                               },
-                                               {
-                                                   "name":  "is_active",
-                                                   "type":  "bool"
-                                               },
-                                               {
-                                                   "name":  "is_settled",
-                                                   "type":  "bool"
-                                               },
-                                               {
-                                                   "name":  "is_disputed",
-                                                   "type":  "bool"
-                                               }
-                                           ]
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "view",
-        "type":  "function",
-        "name":  "settlement_token",
-        "inputs":  [
-
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "address"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "view",
-        "type":  "function",
-        "name":  "operator",
-        "inputs":  [
-
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "address"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "view",
-        "type":  "function",
-        "name":  "pending_operator",
-        "inputs":  [
-
-                   ],
-        "outputs":  [
-                        {
-                            "name":  "",
-                            "type":  "address"
-                        }
-                    ]
-    },
-    {
-        "stateMutability":  "nonpayable",
-        "type":  "constructor",
-        "inputs":  [
-                       {
-                           "name":  "_token",
-                           "type":  "address"
-                       },
-                       {
-                           "name":  "_operator",
-                           "type":  "address"
-                       }
-                   ],
-        "outputs":  [
-
-                    ]
-    }
+  {
+    "name": "EscrowLocked",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "buyer",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "merchant",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "expires_at",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "EscrowReleasedByBuyer",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "buyer",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "merchant",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "EscrowRefundedByMerchant",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "merchant",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "buyer",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "reason",
+        "type": "string",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "EscrowExpiredClaimed",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "buyer",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "EscrowDisputed",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "opened_by",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "disputed_at",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "reason",
+        "type": "string",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "DisputeResolvedByOperator",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "operator",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "recipient",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "released_to_merchant",
+        "type": "bool",
+        "indexed": false
+      },
+      {
+        "name": "resolution_note",
+        "type": "string",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "DisputeSplitResolved",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "operator",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "merchant_amount",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "buyer_amount",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "resolution_note",
+        "type": "string",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "DisputeEvidenceSubmitted",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "submitted_by",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "evidence_hash",
+        "type": "bytes32",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "AbandonedDisputeClaimed",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "buyer",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "OperatorProposed",
+    "inputs": [
+      {
+        "name": "current_operator",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "pending_operator",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "name": "OperatorTransferred",
+    "inputs": [
+      {
+        "name": "previous_operator",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "new_operator",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "anonymous": false,
+    "type": "event"
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "lock_order",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32"
+      },
+      {
+        "name": "merchant",
+        "type": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "lock_order_with_timeout",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32"
+      },
+      {
+        "name": "merchant",
+        "type": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256"
+      },
+      {
+        "name": "timeout_sec",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "release_escrow",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "refund_escrow",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32"
+      },
+      {
+        "name": "reason",
+        "type": "string"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "claim_expired_order",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "open_dispute",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32"
+      },
+      {
+        "name": "reason",
+        "type": "string"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "resolve_dispute",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32"
+      },
+      {
+        "name": "release_to_merchant",
+        "type": "bool"
+      },
+      {
+        "name": "resolution_note",
+        "type": "string"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "submit_dispute_evidence",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32"
+      },
+      {
+        "name": "evidence_hash",
+        "type": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "resolve_dispute_split",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32"
+      },
+      {
+        "name": "merchant_amount",
+        "type": "uint256"
+      },
+      {
+        "name": "resolution_note",
+        "type": "string"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "claim_abandoned_dispute",
+    "inputs": [
+      {
+        "name": "order_id",
+        "type": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "propose_operator",
+    "inputs": [
+      {
+        "name": "new_operator",
+        "type": "address"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "accept_operator",
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "function",
+    "name": "recover_stray_token",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "name": "to",
+        "type": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "MIN_TIMEOUT",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "DEFAULT_TIMEOUT",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "MAX_TIMEOUT",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "DISPUTE_TIMELOCK",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "DISPUTE_MAX_DURATION",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "orders",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "buyer",
+            "type": "address"
+          },
+          {
+            "name": "merchant",
+            "type": "address"
+          },
+          {
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "name": "expires_at",
+            "type": "uint256"
+          },
+          {
+            "name": "disputed_at",
+            "type": "uint256"
+          },
+          {
+            "name": "is_active",
+            "type": "bool"
+          },
+          {
+            "name": "is_settled",
+            "type": "bool"
+          },
+          {
+            "name": "is_disputed",
+            "type": "bool"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "buyer_evidence",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "merchant_evidence",
+    "inputs": [
+      {
+        "name": "arg0",
+        "type": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "settlement_token",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "operator",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "stateMutability": "view",
+    "type": "function",
+    "name": "pending_operator",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "stateMutability": "nonpayable",
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "_token",
+        "type": "address"
+      },
+      {
+        "name": "_operator",
+        "type": "address"
+      }
+    ],
+    "outputs": []
+  }
 ]
