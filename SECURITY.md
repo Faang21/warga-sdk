@@ -2,7 +2,7 @@
 
 **Package:** `@warganetwork/sdk` (npm) — `Faang21/warga-sdk`  
 **Entity:** PT UMKM RUMAHAN DIGITAL — Warga Network Layer-1 (`Chain ID 882026`)  
-**Current Release:** `v1.5.1` (Synced with `warga-contracts v2.2.0` Audit-Freeze)
+**Current Release:** `v1.5.2` (Synced with `warga-contracts` + Anti-Tamper TokenList & Expanded Offline Anti-Drainer Hardening)
 
 ---
 
@@ -10,7 +10,7 @@
 
 | SDK Version | Contract Suite Compatibility | Supported | Notes |
 | :---: | :---: | :---: | :--- |
-| **`1.5.x`** (`1.5.1`) | `warga-contracts v2.2.0` (`14` ABIs, `22` live L1 addresses) | ✅ Active | Zero runtime dependencies, dual ESM + CJS, `17/17` CI tests PASS |
+| **`1.5.x`** (`1.5.2`) | `warga-contracts v2.2.0 / v2.3.0` (`14` ABIs, `22` live L1 addresses) | ✅ Active | Zero runtime dependencies, dual ESM + CJS, pinned `VERIFIED_TOKEN_LIST` + `validateTokenList()`, expanded `scanTransactionLocal()` (`approve`, `setApprovalForAll`, `increaseAllowance`, ERC-2612 `permit`, `Permit2`) |
 | `1.4.x` | `warga-contracts v2.0.0-rc2` | ⚠️ Maintenance Only | Upgrade to `>= 1.5.1` for `WargaMultiCurrencyVault`, `WargaBridgeVault`, `MerchantEscrow` v2.2 ABIs |
 | `< 1.4.0` | Legacy | ❌ Unsupported | Upgrade recommended |
 
@@ -20,7 +20,7 @@
 
 - **Zero Runtime Dependencies:** `@warganetwork/sdk` ships with **zero third-party runtime dependencies**, eliminating transitive npm supply-chain and prototype-pollution attack surfaces.
 - **Browser-Native Purity:** Verified automatically in CI (`npm test`) to contain **zero `node:fs` / `node:path` imports** and full ESM/CommonJS bundle parity (`dist/index.cjs`).
-- **ABI & Address Integrity:** All 14 inlined ABIs are compiled directly from `Faang21/warga-contracts` (`v2.2.0`, Vyper `0.4.3`) and verified against live on-chain bytecode via `eth_getCode` on `https://warganetwork.org/rpc`.
+- **ABI, TokenList & Anti-Drainer Integrity:** All 14 inlined ABIs are compiled directly from `Faang21/warga-contracts` (Vyper `0.4.3`), `getTokenList()` strictly pins all verified assets against `CONTRACTS` via `validateTokenList()` (rejecting spoofed remote entries with `TOKENLIST_TAMPERED` and falling back seamlessly to bundled `VERIFIED_TOKEN_LIST`), and `scanTransactionLocal()` evaluates drainer calldata 100% locally before remote advisory checks.
 - **No Private Key Storage or Telemetry:** The SDK never stores, transmits, or logs user private keys, mnemonics, or `QuantumGuardVault` preimages. Signing is delegated exclusively to caller-supplied `ethers` v6 / `viem` signers or browser wallets.
 
 ---

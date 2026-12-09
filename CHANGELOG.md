@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.2 — 2026-12-09
+- **Supply-Chain & Client Hardening (Anti-Tamper TokenList + Offline Fallback + Multi-Chain Registry):**
+  - Added bundled browser-native **`VERIFIED_TOKEN_LIST`** & **`validateTokenList()`**: `WargaClient.getTokenList()` strictly verifies every pinned asset address against `CONTRACTS` (rejecting counterfeit/hijacked API responses with `TOKENLIST_TAMPERED`) and falls back seamlessly to the verified offline list on transport/HTTP errors or `{ localOnly: true }`.
+  - Expanded **`scanTransactionLocal()`** anti-drainer coverage: added detection for unlimited `increaseAllowance(address,uint256)` (`0x39509351`), Permit2 `approve` (`0x87517c45` max uint160) & Permit2 signature selectors (`0x2b67b570`, `0x30f28b7a`), unlimited ERC-2612 `permit` values (`0xd5054bfd`), and `transferOwnership` (`0xf2fde38b`).
+  - Added multi-network presets **`ARBITRUM_ONE`** (`42161`), **`ARBITRUM_SEPOLIA`** (`421614`), **`WARGA_NETWORKS`**, and **`CONTRACTS_BY_CHAIN`** (explicitly marking Arbitrum One contracts `pendingDeployment` behind independent external security audit).
+
 ## 1.5.1 — 2026-12-04
 - **Synced with `warga-contracts v2.2.0` (External Technical Review Hardening):**
   - Updated ABIs & helpers for **`WargaBridgeVault` v2.2** (M-of-N Multi-Relayer `attestRelease`, Optimistic Challenge Window `finalizeRelease`, Guardian `vetoRelease`).
