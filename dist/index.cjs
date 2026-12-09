@@ -1,7 +1,7 @@
 "use strict";
-// Auto-generated CommonJS bundle for @warganetwork/sdk v1.5.1 (dual ESM + CJS support)
+// Auto-generated CommonJS bundle for @warganetwork/sdk v1.5.2 (dual ESM + CJS support)
 
-// Auto-generated pure browser-native Vyper 0.4.3 ABIs (synced with warga-contracts v2.1.0)
+// Auto-generated pure browser-native Vyper 0.4.3 ABIs & verified tokenlist (zero Node builtins)
 
 const WargaCoinAbi = Object.freeze([{"name":"Transfer","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"receiver","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Approval","inputs":[{"name":"owner","type":"address","indexed":true},{"name":"spender","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"FeeBurned","inputs":[{"name":"burner","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"EmergencyPauseToggled","inputs":[{"name":"paused","type":"bool","indexed":false}],"anonymous":false,"type":"event"},{"name":"GovernanceProposed","inputs":[{"name":"currentGovernance","type":"address","indexed":true},{"name":"pendingGovernance","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"GovernanceUpdated","inputs":[{"name":"previousGovernance","type":"address","indexed":true},{"name":"newGovernance","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"stateMutability":"nonpayable","type":"function","name":"transfer","inputs":[{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"transferFrom","inputs":[{"name":"src","type":"address"},{"name":"dst","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"approve","inputs":[{"name":"spender","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"burn","inputs":[{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"propose_governance_multisig","inputs":[{"name":"_new_governance","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_governance_multisig","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"view","type":"function","name":"name","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"symbol","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"decimals","inputs":[],"outputs":[{"name":"","type":"uint8"}]},{"stateMutability":"view","type":"function","name":"totalSupply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"MAX_SUPPLY","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"POC_ECOSYSTEM_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"TREASURY_LP_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"VALIDATOR_STAKING_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"CORE_STRATEGIC_ALLOC","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"balanceOf","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"allowance","inputs":[{"name":"arg0","type":"address"},{"name":"arg1","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"governance_multisig","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_governance_multisig","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"view","type":"function","name":"total_burned","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_poc_ecosystem_vault","type":"address"},{"name":"_treasury_lp_vault","type":"address"},{"name":"_validator_treasury","type":"address"},{"name":"_core_strategic_vault","type":"address"},{"name":"_governance_multisig","type":"address"}],"outputs":[]}]);
 
@@ -30,6 +30,8 @@ const WargaBridgeVaultAbi = Object.freeze([{"name":"BridgeTokenConfigured","inpu
 const WargaRegionalTokenAbi = Object.freeze([{"name":"Transfer","inputs":[{"name":"sender","type":"address","indexed":true},{"name":"receiver","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"Approval","inputs":[{"name":"owner","type":"address","indexed":true},{"name":"spender","type":"address","indexed":true},{"name":"value","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"MintApproved","inputs":[{"name":"caller","type":"address","indexed":true},{"name":"recipient","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"BurnApproved","inputs":[{"name":"burner","type":"address","indexed":true},{"name":"amount","type":"uint256","indexed":false}],"anonymous":false,"type":"event"},{"name":"MetadataUpdated","inputs":[{"name":"logo_uri","type":"string","indexed":false},{"name":"flag_uri","type":"string","indexed":false}],"anonymous":false,"type":"event"},{"name":"OwnershipProposed","inputs":[{"name":"current_owner","type":"address","indexed":true},{"name":"pending_owner","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"CustodianUpdated","inputs":[{"name":"previous_custodian","type":"address","indexed":true},{"name":"new_custodian","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"PauseToggled","inputs":[{"name":"paused","type":"bool","indexed":false}],"anonymous":false,"type":"event"},{"stateMutability":"view","type":"function","name":"token_uri","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"nonpayable","type":"function","name":"transfer","inputs":[{"name":"dst","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"transferFrom","inputs":[{"name":"src","type":"address"},{"name":"dst","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"approve","inputs":[{"name":"spender","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"mint","inputs":[{"name":"to","type":"address"},{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"burn","inputs":[{"name":"amount","type":"uint256"}],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"function","name":"set_metadata_uris","inputs":[{"name":"_logo_uri","type":"string"},{"name":"_flag_uri","type":"string"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"propose_owner","inputs":[{"name":"_new_owner","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_owner","inputs":[],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"toggle_pause","inputs":[],"outputs":[]},{"stateMutability":"view","type":"function","name":"name","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"symbol","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"country_code","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"decimals","inputs":[],"outputs":[{"name":"","type":"uint8"}]},{"stateMutability":"view","type":"function","name":"totalSupply","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"supply_cap","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"logo_uri","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"flag_uri","inputs":[],"outputs":[{"name":"","type":"string"}]},{"stateMutability":"view","type":"function","name":"balanceOf","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"allowance","inputs":[{"name":"arg0","type":"address"},{"name":"arg1","type":"address"}],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_owner","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"paused","inputs":[],"outputs":[{"name":"","type":"bool"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_name","type":"string"},{"name":"_symbol","type":"string"},{"name":"_country_code","type":"string"},{"name":"_decimals","type":"uint8"},{"name":"_logo_uri","type":"string"},{"name":"_flag_uri","type":"string"},{"name":"_supply_cap","type":"uint256"},{"name":"_initial_owner","type":"address"},{"name":"_initial_recipient","type":"address"},{"name":"_initial_supply","type":"uint256"}],"outputs":[]}]);
 
 const WargaTokenRegistryAbi = Object.freeze([{"name":"TokenRegistered","inputs":[{"name":"token_address","type":"address","indexed":true},{"name":"symbol","type":"string","indexed":false},{"name":"country_code","type":"string","indexed":false},{"name":"logo_uri","type":"string","indexed":false},{"name":"flag_uri","type":"string","indexed":false}],"anonymous":false,"type":"event"},{"name":"TokenVerificationUpdated","inputs":[{"name":"token_address","type":"address","indexed":true},{"name":"verified","type":"bool","indexed":false}],"anonymous":false,"type":"event"},{"name":"GovernanceProposed","inputs":[{"name":"current_governance","type":"address","indexed":true},{"name":"pending_governance","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"name":"GovernanceUpdated","inputs":[{"name":"previous_governance","type":"address","indexed":true},{"name":"new_governance","type":"address","indexed":true}],"anonymous":false,"type":"event"},{"stateMutability":"nonpayable","type":"function","name":"register_token","inputs":[{"name":"_token_address","type":"address"},{"name":"_symbol","type":"string"},{"name":"_name","type":"string"},{"name":"_country_code","type":"string"},{"name":"_logo_uri","type":"string"},{"name":"_flag_uri","type":"string"},{"name":"_decimals","type":"uint8"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"set_verified","inputs":[{"name":"_token_address","type":"address"},{"name":"_verified","type":"bool"}],"outputs":[]},{"stateMutability":"view","type":"function","name":"get_token_by_symbol","inputs":[{"name":"_symbol","type":"string"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"token_address","type":"address"},{"name":"symbol","type":"string"},{"name":"name","type":"string"},{"name":"country_code","type":"string"},{"name":"logo_uri","type":"string"},{"name":"flag_uri","type":"string"},{"name":"decimals","type":"uint8"},{"name":"verified","type":"bool"}]}]},{"stateMutability":"nonpayable","type":"function","name":"propose_governance","inputs":[{"name":"_new_governance","type":"address"}],"outputs":[]},{"stateMutability":"nonpayable","type":"function","name":"accept_governance","inputs":[],"outputs":[]},{"stateMutability":"view","type":"function","name":"governance","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"pending_governance","inputs":[],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"token_count","inputs":[],"outputs":[{"name":"","type":"uint256"}]},{"stateMutability":"view","type":"function","name":"token_at","inputs":[{"name":"arg0","type":"uint256"}],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"view","type":"function","name":"metadata_by_address","inputs":[{"name":"arg0","type":"address"}],"outputs":[{"name":"","type":"tuple","components":[{"name":"token_address","type":"address"},{"name":"symbol","type":"string"},{"name":"name","type":"string"},{"name":"country_code","type":"string"},{"name":"logo_uri","type":"string"},{"name":"flag_uri","type":"string"},{"name":"decimals","type":"uint8"},{"name":"verified","type":"bool"}]}]},{"stateMutability":"view","type":"function","name":"address_by_symbol","inputs":[{"name":"arg0","type":"string"}],"outputs":[{"name":"","type":"address"}]},{"stateMutability":"nonpayable","type":"constructor","inputs":[{"name":"_governance","type":"address"}],"outputs":[]}]);
+
+const VERIFIED_TOKEN_LIST = Object.freeze({"name":"Warga Network Official L1 Token List","timestamp":"2026-12-04T06:51:41Z","version":{"major":2,"minor":1,"patch":0},"logoURI":"https://warganetwork.org/assets/tokens/wrg.svg","keywords":["warga-network","umkm-rumahan","asean","apac","vyper","layer-1","882026"],"registryContract":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","tokens":[{"chainId":882026,"address":"0x71c7656ec7ab88b098defb751b7401b5f6d8976f","symbol":"WRG","name":"Warga Coin ($WRG — 100% Fixed Genesis Supply)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/wrg.svg","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/idr.png","countryCode":"ID","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0x4044b274536c7e4d371cfe47f9c3dd4d7811b26c","symbol":"IDR","name":"Warga Rupiah Settlement Wrapper ($IDR)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/idr.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/idr.png","countryCode":"ID","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0x99ed79a6435be307d025d61831c8688b2a7ff7cb","symbol":"USDT","name":"Warga USD Settlement Wrapper ($USDT)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/usdt.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/usdt.png","countryCode":"US","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0xf2882d309c0c8711df113ab8336627936183cd38","symbol":"USDC","name":"Warga USD Coin (USDC)","decimals":6,"logoURI":"https://warganetwork.org/assets/tokens/usdc.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/usdc.png","countryCode":"US","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0xbae92c718537c5e4eb8b230bc060af4a43450536","symbol":"JPY","name":"Warga Yen Settlement Wrapper ($JPY)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/jpy.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/jpy.png","countryCode":"JP","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0x485fcbabe014fbb9b0b05942d8121d3d08cef15a","symbol":"MYR","name":"Warga Ringgit Malaysia (MYR)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/myr.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/myr.png","countryCode":"MY","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0x22d8a9d24ba4088435e38fd32f007da8a734cfc0","symbol":"THB","name":"Warga Baht Thailand (THB)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/thb.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/thb.png","countryCode":"TH","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0x8b5bb89e1c68c9b82d4fbce502d1c80d4dfe19e3","symbol":"SGD","name":"Warga Dolar Singapura (SGD)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/sgd.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/sgd.png","countryCode":"SG","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0xacfb55cf63212e8c38e43465b2367939438fb94a","symbol":"AUD","name":"Warga Dolar Australia (AUD)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/aud.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/aud.png","countryCode":"AU","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0x8e77b07cc64aba56a6fc5ff8578174685e96d6d8","symbol":"VND","name":"Warga Dong Vietnam (VND)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/vnd.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/vnd.png","countryCode":"VN","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0xd0ba1b489822955e996569d16f2caa62c1267c60","symbol":"KHR","name":"Warga Riel Kamboja (KHR)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/khr.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/khr.png","countryCode":"KH","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0x2dfd24cd7d46754e67c811eec033dc742ac3023b","symbol":"BND","name":"Warga Dolar Brunei (BND)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/bnd.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/bnd.png","countryCode":"BN","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}},{"chainId":882026,"address":"0xd0641e4ec24da458ee124ae5ac075b9459a4b274","symbol":"PHP","name":"Warga Peso Filipina (PHP)","decimals":18,"logoURI":"https://warganetwork.org/assets/tokens/php.png","extensions":{"flagURI":"https://warganetwork.org/assets/tokens/php.png","countryCode":"PH","registryAddress":"0x4d272b4ae298ce31bed33a1f821e5250322b38dd","compiler":"vyper-0.4.3","verified":true}}]});
 
 const ABIS = Object.freeze({
   WargaCoin: WargaCoinAbi,
@@ -131,6 +133,106 @@ const CONTRACTS = Object.freeze({
   BNDToken: "0x2dfd24cd7d46754e67c811eec033dc742ac3023b",
   PHPToken: "0xd0641e4ec24da458ee124ae5ac075b9459a4b274",
 });
+
+/**
+ * Arbitrum One Mainnet configuration (target L2 expansion after external security audit).
+ */
+const ARBITRUM_ONE = Object.freeze({
+  id: 42161,
+  chainIdHex: "0xa4b1",
+  name: "Arbitrum One",
+  network: "arbitrum-one",
+  nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+  rpcUrls: {
+    default: { http: ["https://arb1.arbitrum.io/rpc"] },
+    public: { http: ["https://arb1.arbitrum.io/rpc"] },
+  },
+  blockExplorers: {
+    default: { name: "Arbiscan", url: "https://arbiscan.io" },
+  },
+});
+
+/**
+ * Arbitrum Sepolia Testnet configuration.
+ */
+const ARBITRUM_SEPOLIA = Object.freeze({
+  id: 421614,
+  chainIdHex: "0x66eee",
+  name: "Arbitrum Sepolia",
+  network: "arbitrum-sepolia",
+  nativeCurrency: { name: "Sepolia Ether", symbol: "ETH", decimals: 18 },
+  rpcUrls: {
+    default: { http: ["https://sepolia-rollup.arbitrum.io/rpc"] },
+    public: { http: ["https://sepolia-rollup.arbitrum.io/rpc"] },
+  },
+  blockExplorers: {
+    default: { name: "Arbiscan Sepolia", url: "https://sepolia.arbiscan.io" },
+  },
+  testnet: true,
+});
+
+const WARGA_NETWORKS = Object.freeze({
+  882026: WARGA_MAINNET,
+  2027: WARGA_TESTNET,
+  42161: ARBITRUM_ONE,
+  421614: ARBITRUM_SEPOLIA,
+});
+
+const CONTRACTS_BY_CHAIN = Object.freeze({
+  882026: CONTRACTS,
+  42161: Object.freeze({
+    canonicalUSDC: "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+    canonicalUSDT: "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+    pendingDeployment: true,
+    auditGate: "Independent third-party audit required prior to Arbitrum One deployment",
+  }),
+});
+
+const PINNED_TOKEN_ADDRESS_BY_SYMBOL = Object.freeze({
+  WRG: CONTRACTS.WargaCoin.toLowerCase(),
+  IDR: CONTRACTS.IDRToken.toLowerCase(),
+  USDT: CONTRACTS.USDTToken.toLowerCase(),
+  USDC: CONTRACTS.USDCToken.toLowerCase(),
+  JPY: CONTRACTS.JPYToken.toLowerCase(),
+  MYR: CONTRACTS.MYRToken.toLowerCase(),
+  THB: CONTRACTS.THBToken.toLowerCase(),
+  SGD: CONTRACTS.SGDToken.toLowerCase(),
+  AUD: CONTRACTS.AUDToken.toLowerCase(),
+  VND: CONTRACTS.VNDToken.toLowerCase(),
+  KHR: CONTRACTS.KHRToken.toLowerCase(),
+  BND: CONTRACTS.BNDToken.toLowerCase(),
+  PHP: CONTRACTS.PHPToken.toLowerCase(),
+});
+
+/**
+ * Validates any TokenList response against pinned verified L1 contract addresses in CONTRACTS.
+ * Prevents DNS/API compromise from injecting counterfeit token contract addresses.
+ */
+function validateTokenList(tokenList) {
+  if (!tokenList || typeof tokenList !== "object" || !Array.isArray(tokenList.tokens) || tokenList.tokens.length === 0) {
+    throw new WargaRpcError("Invalid TokenList schema: missing tokens array", {
+      code: "TOKENLIST_INVALID",
+    });
+  }
+  for (const tok of tokenList.tokens) {
+    if (!tok || typeof tok !== "object" || !isValidAddress(tok.address)) {
+      throw new WargaRpcError(`Invalid token address in TokenList for ${tok?.symbol || "unknown"}`, {
+        code: "TOKENLIST_INVALID",
+      });
+    }
+    const sym = String(tok.symbol || "").toUpperCase();
+    const expected = PINNED_TOKEN_ADDRESS_BY_SYMBOL[sym];
+    if (expected && (tok.chainId === undefined || tok.chainId === 882026)) {
+      if (tok.address.toLowerCase() !== expected) {
+        throw new WargaRpcError(
+          `TokenList integrity check failed for ${sym}: expected ${expected}, received ${tok.address}`,
+          { code: "TOKENLIST_TAMPERED" }
+        );
+      }
+    }
+  }
+  return tokenList;
+}
 
 /**
  * Structured error thrown by WargaClient on RPC / HTTP / timeout failures.
@@ -254,13 +356,54 @@ function scanTransactionLocal(tx) {
     }
   }
 
-  // 3. Gasless ERC-2612 permit(...) selector: 0xd5054bfd
+  // 3. Gasless ERC-2612 permit(owner,spender,value,deadline,...) selector: 0xd5054bfd
   if (data.startsWith("0xd5054bfd")) {
-    if (riskLevel === "LOW") riskLevel = "MEDIUM";
-    reasons.push("ERC-2612 gasless permit signature detected — verify spender & deadline carefully");
+    if (data.length >= 202) {
+      const valueHex = data.slice(138, 202);
+      if (/^f{10,}/i.test(valueHex) || valueHex.includes("ffffffffffffffffffff")) {
+        riskLevel = "HIGH";
+        drainerDetected = true;
+        reasons.push("Unlimited ERC-2612 permit allowance detected (max uint256)");
+      } else {
+        if (riskLevel === "LOW") riskLevel = "MEDIUM";
+        reasons.push("ERC-2612 gasless permit signature detected — verify spender & deadline carefully");
+      }
+    } else {
+      if (riskLevel === "LOW") riskLevel = "MEDIUM";
+      reasons.push("ERC-2612 gasless permit signature detected — verify spender & deadline carefully");
+    }
   }
 
-  // 4. Known phishing domain keyword patterns
+  // 4. ERC-20 increaseAllowance(address,uint256) selector: 0x39509351
+  if (data.startsWith("0x39509351") && data.length >= 138) {
+    const addedHex = data.slice(74, 138);
+    if (/^f{10,}/i.test(addedHex) || addedHex.includes("ffffffffffffffffffff")) {
+      riskLevel = "HIGH";
+      drainerDetected = true;
+      reasons.push("Unlimited ERC-20 increaseAllowance detected (max uint256)");
+    }
+  }
+
+  // 5. Permit2 approve(token,spender,uint160 amount,uint48 expiration) selector: 0x87517c45 & Permit2 permit selectors
+  if (data.startsWith("0x87517c45") && data.length >= 266) {
+    const amountWord = data.slice(138, 202);
+    if (amountWord.endsWith("ffffffffffffffffffffffffffffffffffffffff") || /f{16,}$/i.test(amountWord)) {
+      riskLevel = "HIGH";
+      drainerDetected = true;
+      reasons.push("Unlimited Permit2 token approval detected (max uint160)");
+    }
+  } else if (data.startsWith("0x2b67b570") || data.startsWith("0x30f28b7a")) {
+    if (riskLevel === "LOW") riskLevel = "MEDIUM";
+    reasons.push("Permit2 signature approval detected — verify spender, amount & expiration carefully");
+  }
+
+  // 6. Governance/contract transferOwnership(address) selector: 0xf2fde38b
+  if (data.startsWith("0xf2fde38b") && data.length >= 74) {
+    if (riskLevel === "LOW") riskLevel = "MEDIUM";
+    reasons.push("Contract transferOwnership call detected — verify new owner address");
+  }
+
+  // 7. Known phishing domain keyword patterns
   const origin = String(tx.origin ?? tx.domain ?? "").toLowerCase();
   for (const kw of ["free-airdrop", "claim-gift", "bonus-wrg-drain", "login-metamask-verify", "recovery-phrase"]) {
     if (origin.includes(kw)) {
@@ -285,7 +428,12 @@ function scanTransactionLocal(tx) {
  */
 class WargaClient {
   constructor(options = {}) {
-    const net = options.testnet ? WARGA_TESTNET : WARGA_MAINNET;
+    const net =
+      options.chainId && WARGA_NETWORKS[options.chainId]
+        ? WARGA_NETWORKS[options.chainId]
+        : options.testnet
+        ? WARGA_TESTNET
+        : WARGA_MAINNET;
     this.rpcUrl = options.rpcUrl || net.rpcUrls.default.http[0];
     this.fallbackRpcUrls = Array.isArray(options.fallbackRpcUrls)
       ? options.fallbackRpcUrls.filter(Boolean)
@@ -561,12 +709,27 @@ class WargaClient {
     return res.json();
   }
 
-  async getTokenList() {
-    const res = await this.fetchImpl(`${this.apiBaseUrl}/tokenlist.json`);
-    if (!res.ok) {
-      throw new WargaRpcError(`TokenList HTTP ${res.status}`, { status: res.status });
+  async getTokenList({ localOnly = false, fallbackOffline = true, strictVerify = true } = {}) {
+    if (localOnly) {
+      return VERIFIED_TOKEN_LIST;
     }
-    return res.json();
+    try {
+      const res = await this.fetchImpl(`${this.apiBaseUrl}/tokenlist.json`);
+      if (!res.ok) {
+        if (fallbackOffline) return VERIFIED_TOKEN_LIST;
+        throw new WargaRpcError(`TokenList HTTP ${res.status}`, { status: res.status });
+      }
+      const remoteList = await res.json();
+      return strictVerify ? validateTokenList(remoteList) : remoteList;
+    } catch (err) {
+      if (err instanceof WargaRpcError && (err.code === "TOKENLIST_TAMPERED" || err.code === "TOKENLIST_INVALID")) {
+        throw err;
+      }
+      if (fallbackOffline) {
+        return VERIFIED_TOKEN_LIST;
+      }
+      throw err;
+    }
   }
 }
 
@@ -903,8 +1066,13 @@ class WargaRegionalToken {
 module.exports = {
   WARGA_MAINNET,
   WARGA_TESTNET,
+  ARBITRUM_ONE,
+  ARBITRUM_SEPOLIA,
+  WARGA_NETWORKS,
   CONTRACTS,
+  CONTRACTS_BY_CHAIN,
   ABIS,
+  VERIFIED_TOKEN_LIST,
   WargaCoinAbi,
   WrgVaultAbi,
   MerchantEscrowAbi,
@@ -934,4 +1102,5 @@ module.exports = {
   isValidAddress,
   computeQuantumAnchor,
   scanTransactionLocal,
+  validateTokenList,
 };
