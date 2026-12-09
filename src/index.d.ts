@@ -23,6 +23,10 @@ export type AbiEntry = Readonly<Record<string, unknown>>;
 
 export declare const WARGA_MAINNET: WargaChainConfig;
 export declare const WARGA_TESTNET: WargaChainConfig;
+export declare const ARBITRUM_ONE: WargaChainConfig;
+export declare const ARBITRUM_SEPOLIA: WargaChainConfig;
+export declare const WARGA_NETWORKS: Readonly<Record<number, WargaChainConfig>>;
+export declare const VERIFIED_TOKEN_LIST: Readonly<Record<string, unknown>>;
 
 export declare const CONTRACTS: Readonly<{
   WargaCoin: string;
@@ -34,7 +38,21 @@ export declare const CONTRACTS: Readonly<{
   USDTToken: string;
   JPYToken: string;
   WargaSwapV3Pool: string;
+  QuantumGuardVault: string;
+  WargaMultiCurrencyVault: string;
+  WargaBridgeVault: string;
+  WargaTokenRegistry: string;
+  USDCToken: string;
+  MYRToken: string;
+  THBToken: string;
+  SGDToken: string;
+  AUDToken: string;
+  VNDToken: string;
+  KHRToken: string;
+  BNDToken: string;
+  PHPToken: string;
 }>;
+export declare const CONTRACTS_BY_CHAIN: Readonly<Record<number, Readonly<Record<string, unknown>>>>;
 
 export declare const WargaCoinAbi: readonly AbiEntry[];
 export declare const WrgVaultAbi: readonly AbiEntry[];
@@ -62,6 +80,7 @@ export interface WargaClientOptions {
   rpcUrl?: string;
   fallbackRpcUrls?: string[];
   apiBaseUrl?: string;
+  chainId?: number;
   testnet?: boolean;
   timeoutMs?: number;
   retries?: number;
@@ -114,7 +133,11 @@ export declare class WargaClient {
   getPqcAttestation(): Promise<Record<string, unknown>>;
   verifyMLDSA65(message: string, signatureHex: string, publicKeyHex?: string | null): Promise<Record<string, unknown>>;
   scanTransaction(txPayload: Record<string, unknown>, opts?: { localOnly?: boolean }): Promise<Record<string, unknown>>;
+  getLiveOracleRates(): Promise<Record<string, unknown>>;
+  getTokenList(opts?: { localOnly?: boolean; fallbackOffline?: boolean; strictVerify?: boolean }): Promise<Record<string, unknown>>;
 }
+
+export declare function validateTokenList<T extends Record<string, unknown>>(tokenList: T): T;
 
 export declare class WargaEscrow {
   contract: any;

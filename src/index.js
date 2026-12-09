@@ -1,5 +1,6 @@
 import {
   ABIS,
+  VERIFIED_TOKEN_LIST,
   WargaCoinAbi,
   WrgVaultAbi,
   MerchantEscrowAbi,
@@ -18,6 +19,7 @@ import {
 
 export {
   ABIS,
+  VERIFIED_TOKEN_LIST,
   WargaCoinAbi,
   WrgVaultAbi,
   MerchantEscrowAbi,
@@ -116,6 +118,106 @@ export const CONTRACTS = Object.freeze({
   BNDToken: "0x2dfd24cd7d46754e67c811eec033dc742ac3023b",
   PHPToken: "0xd0641e4ec24da458ee124ae5ac075b9459a4b274",
 });
+
+/**
+ * Arbitrum One Mainnet configuration (target L2 expansion after external security audit).
+ */
+export const ARBITRUM_ONE = Object.freeze({
+  id: 42161,
+  chainIdHex: "0xa4b1",
+  name: "Arbitrum One",
+  network: "arbitrum-one",
+  nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+  rpcUrls: {
+    default: { http: ["https://arb1.arbitrum.io/rpc"] },
+    public: { http: ["https://arb1.arbitrum.io/rpc"] },
+  },
+  blockExplorers: {
+    default: { name: "Arbiscan", url: "https://arbiscan.io" },
+  },
+});
+
+/**
+ * Arbitrum Sepolia Testnet configuration.
+ */
+export const ARBITRUM_SEPOLIA = Object.freeze({
+  id: 421614,
+  chainIdHex: "0x66eee",
+  name: "Arbitrum Sepolia",
+  network: "arbitrum-sepolia",
+  nativeCurrency: { name: "Sepolia Ether", symbol: "ETH", decimals: 18 },
+  rpcUrls: {
+    default: { http: ["https://sepolia-rollup.arbitrum.io/rpc"] },
+    public: { http: ["https://sepolia-rollup.arbitrum.io/rpc"] },
+  },
+  blockExplorers: {
+    default: { name: "Arbiscan Sepolia", url: "https://sepolia.arbiscan.io" },
+  },
+  testnet: true,
+});
+
+export const WARGA_NETWORKS = Object.freeze({
+  882026: WARGA_MAINNET,
+  2027: WARGA_TESTNET,
+  42161: ARBITRUM_ONE,
+  421614: ARBITRUM_SEPOLIA,
+});
+
+export const CONTRACTS_BY_CHAIN = Object.freeze({
+  882026: CONTRACTS,
+  42161: Object.freeze({
+    canonicalUSDC: "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+    canonicalUSDT: "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+    pendingDeployment: true,
+    auditGate: "Independent third-party audit required prior to Arbitrum One deployment",
+  }),
+});
+
+const PINNED_TOKEN_ADDRESS_BY_SYMBOL = Object.freeze({
+  WRG: CONTRACTS.WargaCoin.toLowerCase(),
+  IDR: CONTRACTS.IDRToken.toLowerCase(),
+  USDT: CONTRACTS.USDTToken.toLowerCase(),
+  USDC: CONTRACTS.USDCToken.toLowerCase(),
+  JPY: CONTRACTS.JPYToken.toLowerCase(),
+  MYR: CONTRACTS.MYRToken.toLowerCase(),
+  THB: CONTRACTS.THBToken.toLowerCase(),
+  SGD: CONTRACTS.SGDToken.toLowerCase(),
+  AUD: CONTRACTS.AUDToken.toLowerCase(),
+  VND: CONTRACTS.VNDToken.toLowerCase(),
+  KHR: CONTRACTS.KHRToken.toLowerCase(),
+  BND: CONTRACTS.BNDToken.toLowerCase(),
+  PHP: CONTRACTS.PHPToken.toLowerCase(),
+});
+
+/**
+ * Validates any TokenList response against pinned verified L1 contract addresses in CONTRACTS.
+ * Prevents DNS/API compromise from injecting counterfeit token contract addresses.
+ */
+export function validateTokenList(tokenList) {
+  if (!tokenList || typeof tokenList !== "object" || !Array.isArray(tokenList.tokens) || tokenList.tokens.length === 0) {
+    throw new WargaRpcError("Invalid TokenList schema: missing tokens array", {
+      code: "TOKENLIST_INVALID",
+    });
+  }
+  for (const tok of tokenList.tokens) {
+    if (!tok || typeof tok !== "object" || !isValidAddress(tok.address)) {
+      throw new WargaRpcError(`Invalid token address in TokenList for ${tok?.symbol || "unknown"}`, {
+        code: "TOKENLIST_INVALID",
+      });
+    }
+    const sym = String(tok.symbol || "").toUpperCase();
+    const expected = PINNED_TOKEN_ADDRESS_BY_SYMBOL[sym];
+    if (expected && (tok.chainId === undefined || tok.chainId === 882026)) {
+      if (tok.address.toLowerCase() !== expected) {
+        throw new WargaRpcError(
+          `TokenList integrity check failed for ${sym}: expected ${expected}, received ${tok.address}`,
+          { code: "TOKENLIST_TAMPERED" }
+        );
+      }
+    }
+  }
+  return tokenList;
+}
 
 /**
  * Structured error thrown by WargaClient on RPC / HTTP / timeout failures.
@@ -239,13 +341,54 @@ export function scanTransactionLocal(tx) {
     }
   }
 
-  // 3. Gasless ERC-2612 permit(...) selector: 0xd5054bfd
+  // 3. Gasless ERC-2612 permit(owner,spender,value,deadline,...) selector: 0xd5054bfd
   if (data.startsWith("0xd5054bfd")) {
-    if (riskLevel === "LOW") riskLevel = "MEDIUM";
-    reasons.push("ERC-2612 gasless permit signature detected — verify spender & deadline carefully");
+    if (data.length >= 202) {
+      const valueHex = data.slice(138, 202);
+      if (/^f{10,}/i.test(valueHex) || valueHex.includes("ffffffffffffffffffff")) {
+        riskLevel = "HIGH";
+        drainerDetected = true;
+        reasons.push("Unlimited ERC-2612 permit allowance detected (max uint256)");
+      } else {
+        if (riskLevel === "LOW") riskLevel = "MEDIUM";
+        reasons.push("ERC-2612 gasless permit signature detected — verify spender & deadline carefully");
+      }
+    } else {
+      if (riskLevel === "LOW") riskLevel = "MEDIUM";
+      reasons.push("ERC-2612 gasless permit signature detected — verify spender & deadline carefully");
+    }
   }
 
-  // 4. Known phishing domain keyword patterns
+  // 4. ERC-20 increaseAllowance(address,uint256) selector: 0x39509351
+  if (data.startsWith("0x39509351") && data.length >= 138) {
+    const addedHex = data.slice(74, 138);
+    if (/^f{10,}/i.test(addedHex) || addedHex.includes("ffffffffffffffffffff")) {
+      riskLevel = "HIGH";
+      drainerDetected = true;
+      reasons.push("Unlimited ERC-20 increaseAllowance detected (max uint256)");
+    }
+  }
+
+  // 5. Permit2 approve(token,spender,uint160 amount,uint48 expiration) selector: 0x87517c45 & Permit2 permit selectors
+  if (data.startsWith("0x87517c45") && data.length >= 266) {
+    const amountWord = data.slice(138, 202);
+    if (amountWord.endsWith("ffffffffffffffffffffffffffffffffffffffff") || /f{16,}$/i.test(amountWord)) {
+      riskLevel = "HIGH";
+      drainerDetected = true;
+      reasons.push("Unlimited Permit2 token approval detected (max uint160)");
+    }
+  } else if (data.startsWith("0x2b67b570") || data.startsWith("0x30f28b7a")) {
+    if (riskLevel === "LOW") riskLevel = "MEDIUM";
+    reasons.push("Permit2 signature approval detected — verify spender, amount & expiration carefully");
+  }
+
+  // 6. Governance/contract transferOwnership(address) selector: 0xf2fde38b
+  if (data.startsWith("0xf2fde38b") && data.length >= 74) {
+    if (riskLevel === "LOW") riskLevel = "MEDIUM";
+    reasons.push("Contract transferOwnership call detected — verify new owner address");
+  }
+
+  // 7. Known phishing domain keyword patterns
   const origin = String(tx.origin ?? tx.domain ?? "").toLowerCase();
   for (const kw of ["free-airdrop", "claim-gift", "bonus-wrg-drain", "login-metamask-verify", "recovery-phrase"]) {
     if (origin.includes(kw)) {
@@ -270,7 +413,12 @@ export function scanTransactionLocal(tx) {
  */
 export class WargaClient {
   constructor(options = {}) {
-    const net = options.testnet ? WARGA_TESTNET : WARGA_MAINNET;
+    const net =
+      options.chainId && WARGA_NETWORKS[options.chainId]
+        ? WARGA_NETWORKS[options.chainId]
+        : options.testnet
+        ? WARGA_TESTNET
+        : WARGA_MAINNET;
     this.rpcUrl = options.rpcUrl || net.rpcUrls.default.http[0];
     this.fallbackRpcUrls = Array.isArray(options.fallbackRpcUrls)
       ? options.fallbackRpcUrls.filter(Boolean)
@@ -546,12 +694,27 @@ export class WargaClient {
     return res.json();
   }
 
-  async getTokenList() {
-    const res = await this.fetchImpl(`${this.apiBaseUrl}/tokenlist.json`);
-    if (!res.ok) {
-      throw new WargaRpcError(`TokenList HTTP ${res.status}`, { status: res.status });
+  async getTokenList({ localOnly = false, fallbackOffline = true, strictVerify = true } = {}) {
+    if (localOnly) {
+      return VERIFIED_TOKEN_LIST;
     }
-    return res.json();
+    try {
+      const res = await this.fetchImpl(`${this.apiBaseUrl}/tokenlist.json`);
+      if (!res.ok) {
+        if (fallbackOffline) return VERIFIED_TOKEN_LIST;
+        throw new WargaRpcError(`TokenList HTTP ${res.status}`, { status: res.status });
+      }
+      const remoteList = await res.json();
+      return strictVerify ? validateTokenList(remoteList) : remoteList;
+    } catch (err) {
+      if (err instanceof WargaRpcError && (err.code === "TOKENLIST_TAMPERED" || err.code === "TOKENLIST_INVALID")) {
+        throw err;
+      }
+      if (fallbackOffline) {
+        return VERIFIED_TOKEN_LIST;
+      }
+      throw err;
+    }
   }
 }
 
@@ -569,8 +732,13 @@ export {
 export default {
   WARGA_MAINNET,
   WARGA_TESTNET,
+  ARBITRUM_ONE,
+  ARBITRUM_SEPOLIA,
+  WARGA_NETWORKS,
   CONTRACTS,
+  CONTRACTS_BY_CHAIN,
   ABIS,
+  VERIFIED_TOKEN_LIST,
   WargaClient,
   WargaRpcError,
   formatWrg,
@@ -578,4 +746,5 @@ export default {
   isValidAddress,
   computeQuantumAnchor,
   scanTransactionLocal,
+  validateTokenList,
 };
