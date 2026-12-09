@@ -438,3 +438,71 @@ test("v1.5.0: All 14 Vyper 0.4.3 ABIs, MultiCurrencyVault, BridgeVault, Registry
   assert.equal(typeof cjs.WargaTokenRegistry, "function");
   assert.equal(typeof cjs.WargaRegionalToken, "function");
 });
+
+test("v1.5.2: Pinned getTokenList integrity verification, offline fallback & multi-network registry", async () => {
+  const {
+    ARBITRUM_ONE,
+    ARBITRUM_SEPOLIA,
+    WARGA_NETWORKS,
+    CONTRACTS_BY_CHAIN,
+    VERIFIED_TOKEN_LIST,
+    validateTokenList,
+  } = await import("../src/index.js");
+
+  assert.equal(ARBITRUM_ONE.id, 42161);
+  assert.equal(ARBITRUM_SEPOLIA.id, 421614);
+  assert.equal(WARGA_NETWORKS[882026].id, 882026);
+  assert.equal(CONTRACTS_BY_CHAIN[42161].pendingDeployment, true);
+  assert.equal(VERIFIED_TOKEN_LIST.tokens.length, 13);
+  assert.equal(validateTokenList(VERIFIED_TOKEN_LIST).tokens.length, 13);
+
+  // Spoofed USDT address from compromised API MUST be rejected!
+  const spoofedClient = new WargaClient({
+    fetch: async () => ({
+      ok: true,
+      json: async () => ({
+        tokens: [{ chainId: 882026, symbol: "USDT", address: "0x000000000000000000000000000000000000dead" }],
+      }),
+    }),
+  });
+  await assert.rejects(
+    () => spoofedClient.getTokenList(),
+    (err) => err instanceof WargaRpcError && err.code === "TOKENLIST_TAMPERED"
+  );
+
+  // Offline / HTTP 503 fallback gracefully returns VERIFIED_TOKEN_LIST
+  const offlineClient = new WargaClient({
+    fetch: async () => ({ ok: false, status: 503, json: async () => ({}) }),
+  });
+  const fallbackList = await offlineClient.getTokenList();
+  assert.equal(fallbackList.tokens.length, 13);
+  assert.equal((await offlineClient.getTokenList({ localOnly: true })).tokens[0].symbol, "WRG");
+
+  // Expanded anti-drainer coverage: increaseAllowance max uint256, Permit2 unlimited approve, unlimited permit
+  const incDrain = scanTransactionLocal({
+    to: CONTRACTS.IDRToken,
+    data: "0x39509351" + "0".repeat(24) + "11".repeat(20) + "f".repeat(64),
+  });
+  assert.equal(incDrain.drainerDetected, true);
+  assert.equal(incDrain.riskLevel, "HIGH");
+
+  const permit2Max = scanTransactionLocal({
+    to: CONTRACTS.USDCToken,
+    data: "0x87517c45" + "0".repeat(24) + "22".repeat(20) + "0".repeat(24) + "33".repeat(20) + "0".repeat(24) + "f".repeat(40) + "0".repeat(64),
+  });
+  assert.equal(permit2Max.drainerDetected, true);
+  assert.equal(permit2Max.riskLevel, "HIGH");
+
+  const permitMax = scanTransactionLocal({
+    to: CONTRACTS.USDCToken,
+    data: "0xd5054bfd" + "0".repeat(64) + "0".repeat(64) + "f".repeat(64),
+  });
+  assert.equal(permitMax.drainerDetected, true);
+  assert.equal(permitMax.riskLevel, "HIGH");
+
+  // Verify CJS parity for new v1.5.2 exports
+  const cjs = require("../dist/index.cjs");
+  assert.equal(cjs.ARBITRUM_ONE.id, 42161);
+  assert.equal(cjs.VERIFIED_TOKEN_LIST.tokens.length, 13);
+  assert.equal(typeof cjs.validateTokenList, "function");
+});
