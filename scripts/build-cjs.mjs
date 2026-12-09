@@ -27,12 +27,14 @@ const ABI_NAMES = [
 
 // 1. Rebuild browser-native src/abis/index.js (pure JS, zero runtime filesystem imports)
 const abiLines = [
-  "// Auto-generated pure browser-native Vyper 0.4.3 ABIs (synced with warga-contracts v2.1.0)",
+  "// Auto-generated pure browser-native Vyper 0.4.3 ABIs & verified tokenlist (zero Node builtins)",
 ];
 for (const name of ABI_NAMES) {
   const raw = JSON.parse(fs.readFileSync(path.join(ROOT, `src/abis/${name}.abi.json`), "utf8"));
   abiLines.push(`export const ${name}Abi = Object.freeze(${JSON.stringify(raw)});`);
 }
+const rawTokenList = JSON.parse(fs.readFileSync(path.join(ROOT, "tokenlist/warga.tokenlist.json"), "utf8"));
+abiLines.push(`export const VERIFIED_TOKEN_LIST = Object.freeze(${JSON.stringify(rawTokenList)});`);
 abiLines.push(
   `export const ABIS = Object.freeze({\n${ABI_NAMES.map((n) => `  ${n}: ${n}Abi,`).join("\n")}\n});\n`
 );
@@ -58,7 +60,7 @@ const cjsHlp = hlpSrc
   .replace(/^export class /gm, "class ");
 
 const cjsOut = `"use strict";
-// Auto-generated CommonJS bundle for @warganetwork/sdk v1.5.1 (dual ESM + CJS support)
+// Auto-generated CommonJS bundle for @warganetwork/sdk v1.5.2 (dual ESM + CJS support)
 
 ${cjsAbis}
 
@@ -69,8 +71,13 @@ ${cjsHlp}
 module.exports = {
   WARGA_MAINNET,
   WARGA_TESTNET,
+  ARBITRUM_ONE,
+  ARBITRUM_SEPOLIA,
+  WARGA_NETWORKS,
   CONTRACTS,
+  CONTRACTS_BY_CHAIN,
   ABIS,
+  VERIFIED_TOKEN_LIST,
   WargaCoinAbi,
   WrgVaultAbi,
   MerchantEscrowAbi,
@@ -100,6 +107,7 @@ module.exports = {
   isValidAddress,
   computeQuantumAnchor,
   scanTransactionLocal,
+  validateTokenList,
 };
 `;
 
