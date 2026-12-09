@@ -49,7 +49,7 @@ const {
 } = require("@warganetwork/sdk");
 ```
 
-### High-Level Contract Helpers (`v1.5.1` — Vault, Bridge, Registry, Escrow v2.2, Pool, KYC, Quantum)
+### High-Level Contract Helpers (`v1.5.2` — Pinned TokenList, Expanded Anti-Drainer, Vault, Bridge, Registry, Escrow, Pool, KYC, Quantum)
 
 ```js
 import { ethers } from "ethers";
@@ -184,7 +184,7 @@ const [isErc5192, isLocked] = await Promise.all([
 // Full verify & minter script: examples/kyc-badge/check-and-mint-badge.js
 ```
 
-## Verified Contract Addresses (`Chain ID 882026` — Synced with `warga-contracts v2.2.0`)
+## Verified Contract Addresses (`Chain ID 882026` — Synced with `warga-contracts v2.3.0`)
 
 ### Core Protocol, Autonomous Vaults & Cross-Chain Bridge
 
@@ -218,7 +218,7 @@ const [isErc5192, isLocked] = await Promise.all([
 | `BNDToken` | `BND` 🇧🇳 Brunei | `0x2dfd24cd7d46754e67c811eec033dc742ac3023b` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
 | `PHPToken` | `PHP` 🇵🇭 Philippines | `0xd0641e4ec24da458ee124ae5ac075b9459a4b274` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
 
-> **Network Scope Note:** All 22 deployed contract addresses above (10 core protocol contracts + 12 settlement tokens) are live on **Warga Network L1 (Chain ID `882026`)** and empirically verifiable via `eth_getCode` against `https://warganetwork.org/rpc` (and standby DR node DC-2). **Arbitrum One** deployment addresses will be added after independent third-party audit completion of `warga-contracts v2.2.0`.
+> **Network Scope Note:** All 22 deployed contract addresses above (10 core protocol contracts + 12 settlement tokens) are live on **Warga Network L1 (Chain ID `882026`)** and empirically verifiable via `eth_getCode` against `https://warganetwork.org/rpc` (and standby DR node DC-2). **Arbitrum One** (`ARBITRUM_ONE` / `CONTRACTS_BY_CHAIN[42161]`) deployment addresses will be added after independent third-party audit completion of `warga-contracts v2.3.0`.
 
 ## Developer Resources Included
 
@@ -243,8 +243,8 @@ npm run test:live
 
 ## Security & Audit
 
-- Smart Contract Suite & Titanoboa 17.5k Invariant Fuzzing CI (`16/16 PASS`): https://github.com/Faang21/warga-contracts
-- Sanitized Security Audit Report (`v2.2.0`): https://github.com/Faang21/warga-contracts/blob/main/SECURITY_AUDIT.md
+- Smart Contract Suite & Titanoboa 17.5k+ Invariant Fuzzing CI (`18/18 PASS`): https://github.com/Faang21/warga-contracts
+- Sanitized Security Audit Report (`v2.3.0`): https://github.com/Faang21/warga-contracts/blob/main/SECURITY_AUDIT.md
 - Formal Threat Model, Custodial Boundary & OpSec Policy: https://github.com/Faang21/warga-contracts/blob/main/THREAT_MODEL.md
 - SDK Security Policy & Responsible Disclosure: [`SECURITY.md`](SECURITY.md)
 - Developer Portal: https://warganetwork.org/developer
