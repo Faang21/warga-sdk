@@ -11,6 +11,14 @@
 
 Works natively in **modern browsers**, **Cloudflare Workers / Edge runtimes**, **Deno**, **Bun**, **Node.js `>= 18`**, **`ethers` v6**, and **`viem`**.
 
+## 🌐 BNB Smart Chain (BSC) Mainnet Deployment
+
+| Asset / Contract | Network | Contract Address | Explorer & Liquidity |
+| :--- | :--- | :--- | :--- |
+| **WargaCoin (`$WRG`)** | BNB Smart Chain (Chain ID `56`) | `0x2c5756e699C897a68A6390040c5FdD3Aa04bc76e` | [View on BscScan](https://bscscan.com/token/0x2c5756e699C897a68A6390040c5FdD3Aa04bc76e) |
+
+> **Dual-Chain Architecture:** Warga Network bridges real-world Indonesian MSME transactions on [umkmrumahan.com](https://umkmrumahan.com) with live BEP-20 `$WRG` liquidity on **BNB Smart Chain (Chain ID `56`)** and our 14-contract Vyper `0.4.3` settlement suite on **Warga Network L1 (Chain ID `882026`)**.
+
 ## Installation
 
 Install from the official [npm registry](https://www.npmjs.com/package/@warganetwork/sdk):
@@ -77,7 +85,7 @@ const { netOut } = await multiVault.quoteSwap(CONTRACTS.USDCToken, CONTRACTS.MYR
 const minOut = (netOut * 9950n) / 10000n; // 0.50% slippage guard
 await multiVault.swapExactIn(CONTRACTS.USDCToken, CONTRACTS.MYRToken, 100_000000n, minOut, signer.address, Math.floor(Date.now() / 1000) + 600);
 
-// 3. Autonomous 1:1 Cross-Chain Bridge Vault (Arbitrum / BSC / Polygon <-> Warga L1)
+// 3. Autonomous 1:1 Cross-Chain Bridge Vault (BSC / Ethereum / Polygon <-> Warga L1)
 const bridge = WargaBridgeVault.create(ethers.Contract, signer);
 await bridge.lockForBridge(CONTRACTS.USDCToken, 100_000000n, 882026, signer.address);
 
@@ -218,7 +226,7 @@ const [isErc5192, isLocked] = await Promise.all([
 | `BNDToken` | `BND` 🇧🇳 Brunei | `0x2dfd24cd7d46754e67c811eec033dc742ac3023b` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
 | `PHPToken` | `PHP` 🇵🇭 Philippines | `0xd0641e4ec24da458ee124ae5ac075b9459a4b274` | [WargaRegionalToken.vy](https://github.com/Faang21/warga-contracts/blob/main/WargaRegionalToken.vy) |
 
-> **Network Scope Note:** All 22 deployed contract addresses above (10 core protocol contracts + 12 settlement tokens) are live on **Warga Network L1 (Chain ID `882026`)** and empirically verifiable via `eth_getCode` against `https://warganetwork.org/rpc` (and standby DR node DC-2). **Arbitrum One** (`ARBITRUM_ONE` / `CONTRACTS_BY_CHAIN[42161]`) deployment addresses will be added after independent third-party audit completion of `warga-contracts v2.3.0`.
+> **Network Scope Note:** All 22 deployed contract addresses above (10 core protocol contracts + 12 settlement tokens) are live on **Warga Network L1 (Chain ID `882026`)** and empirically verifiable via `eth_getCode` against `https://warganetwork.org/rpc` (and standby DR node DC-2). **BNB Smart Chain (BSC Mainnet, Chain ID `56`)** BEP-20 `$WRG` is live at `0x2c5756e699C897a68A6390040c5FdD3Aa04bc76e` ([BscScan](https://bscscan.com/token/0x2c5756e699C897a68A6390040c5FdD3Aa04bc76e)); full BSC multi-chain escrow & vault addresses will be added after independent third-party audit completion of `warga-contracts v2.3.0`.
 
 ## Developer Resources Included
 

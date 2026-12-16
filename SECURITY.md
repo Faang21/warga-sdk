@@ -30,7 +30,7 @@
 1. **Always Verify Contract Addresses & Chain ID:** Confirm `Chain ID === 882026` (Warga Network L1) and cross-check `CONTRACTS` against [`Faang21/warga-contracts`](https://github.com/Faang21/warga-contracts) before signing high-value transactions.
 2. **Enforce Slippage & Deadlines:** When calling `WargaMultiCurrencyVault` or `WargaSwapV3Pool` helpers, always pass explicit non-zero `minAmountOut` and tight transaction `deadline` values.
 3. **Custodial vs. Non-Custodial Awareness:** Review the explicit custodial boundary in [`warga-contracts/THREAT_MODEL.md`](https://github.com/Faang21/warga-contracts/blob/main/THREAT_MODEL.md) when integrating regional fiat-backed settlement tokens.
-4. **Pre-External Audit Notice:** Neither `@warganetwork/sdk` nor `warga-contracts v2.2.0` has yet undergone an independent third-party audit. Treat current releases as pre-audit candidates until independent third-party audit completion prior to **Arbitrum One** mainnet deployment.
+4. **Pre-External Audit Notice:** Neither `@warganetwork/sdk` nor `warga-contracts v2.3.0` has yet undergone an independent third-party audit. Treat current releases as pre-audit candidates until independent third-party audit completion prior to full multi-chain escrow & vault deployment on **BNB Smart Chain (BSC)** (alongside live BEP-20 `$WRG` `0x2c5756e699C897a68A6390040c5FdD3Aa04bc76e`).
 
 ---
 

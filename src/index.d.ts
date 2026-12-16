@@ -23,6 +23,8 @@ export type AbiEntry = Readonly<Record<string, unknown>>;
 
 export declare const WARGA_MAINNET: WargaChainConfig;
 export declare const WARGA_TESTNET: WargaChainConfig;
+export declare const BSC_MAINNET: WargaChainConfig;
+export declare const BSC_TESTNET: WargaChainConfig;
 export declare const ARBITRUM_ONE: WargaChainConfig;
 export declare const ARBITRUM_SEPOLIA: WargaChainConfig;
 export declare const WARGA_NETWORKS: Readonly<Record<number, WargaChainConfig>>;

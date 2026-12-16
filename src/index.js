@@ -120,7 +120,44 @@ export const CONTRACTS = Object.freeze({
 });
 
 /**
- * Arbitrum One Mainnet configuration (target L2 expansion after external security audit).
+ * BNB Smart Chain (BSC) Mainnet configuration (live BEP-20 $WRG liquidity).
+ */
+export const BSC_MAINNET = Object.freeze({
+  id: 56,
+  chainIdHex: "0x38",
+  name: "BNB Smart Chain",
+  network: "bsc-mainnet",
+  nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+  rpcUrls: {
+    default: { http: ["https://bsc-dataseed.binance.org"] },
+    public: { http: ["https://bsc-dataseed.binance.org"] },
+  },
+  blockExplorers: {
+    default: { name: "BscScan", url: "https://bscscan.com" },
+  },
+});
+
+/**
+ * BNB Smart Chain (BSC) Testnet configuration.
+ */
+export const BSC_TESTNET = Object.freeze({
+  id: 97,
+  chainIdHex: "0x61",
+  name: "BNB Smart Chain Testnet",
+  network: "bsc-testnet",
+  nativeCurrency: { name: "tBNB", symbol: "tBNB", decimals: 18 },
+  rpcUrls: {
+    default: { http: ["https://data-seed-prebsc-1-s1.binance.org:8545"] },
+    public: { http: ["https://data-seed-prebsc-1-s1.binance.org:8545"] },
+  },
+  blockExplorers: {
+    default: { name: "BscScan Testnet", url: "https://testnet.bscscan.com" },
+  },
+  testnet: true,
+});
+
+/**
+ * Arbitrum One Mainnet configuration (optional EVM preset, retained for backward compatibility).
  */
 export const ARBITRUM_ONE = Object.freeze({
   id: 42161,
@@ -159,17 +196,26 @@ export const ARBITRUM_SEPOLIA = Object.freeze({
 export const WARGA_NETWORKS = Object.freeze({
   882026: WARGA_MAINNET,
   2027: WARGA_TESTNET,
+  56: BSC_MAINNET,
+  97: BSC_TESTNET,
   42161: ARBITRUM_ONE,
   421614: ARBITRUM_SEPOLIA,
 });
 
 export const CONTRACTS_BY_CHAIN = Object.freeze({
   882026: CONTRACTS,
+  56: Object.freeze({
+    WargaCoin: "0x2c5756e699C897a68A6390040c5FdD3Aa04bc76e",
+    canonicalUSDT: "0x55d398326f99059fF775485246999027B3197955",
+    canonicalUSDC: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+    wrgLive: true,
+    auditGate: "BEP-20 $WRG live on BSC Mainnet; full escrow/vault suite gated behind independent third-party audit",
+  }),
   42161: Object.freeze({
     canonicalUSDC: "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
     canonicalUSDT: "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
     pendingDeployment: true,
-    auditGate: "Independent third-party audit required prior to Arbitrum One deployment",
+    auditGate: "Independent third-party audit required prior to multi-chain deployment",
   }),
 });
 
@@ -732,6 +778,8 @@ export {
 export default {
   WARGA_MAINNET,
   WARGA_TESTNET,
+  BSC_MAINNET,
+  BSC_TESTNET,
   ARBITRUM_ONE,
   ARBITRUM_SEPOLIA,
   WARGA_NETWORKS,
